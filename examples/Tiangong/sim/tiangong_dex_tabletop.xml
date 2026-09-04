@@ -1,0 +1,116 @@
+<!-- Tiangong dexterous-hand tabletop: block stacking + simple scale.
+     Hand joints are reduced (6 DoF) for month-1 MVP; swap with full TienKung with_hands URDF later. -->
+<mujoco model="tiangong_dex_tabletop">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <default>
+    <joint damping="0.8" armature="0.008"/>
+    <geom friction="1.2 0.005 0.0001" condim="4"/>
+  </default>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.25 0.28 0.32" rgb2="0.35 0.38 0.42"/>
+    <material name="grid" texture="grid" texrepeat="4 4"/>
+    <material name="table" rgba="0.55 0.5 0.45 1"/>
+    <material name="block_a" rgba="0.85 0.25 0.2 1"/>
+    <material name="block_b" rgba="0.2 0.45 0.85 1"/>
+    <material name="scale" rgba="0.75 0.75 0.78 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2.2" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="2 2 0.05" material="grid"/>
+    <body name="table" pos="0.55 0 0.4">
+      <geom type="box" size="0.4 0.35 0.02" material="table"/>
+    </body>
+
+    <body name="torso" pos="0 0 0.75">
+      <geom type="box" size="0.12 0.08 0.18" rgba="0.4 0.4 0.45 1"/>
+      <body name="r_shoulder" pos="0.12 0 0.12">
+        <joint name="r_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.5 2.5"/>
+        <geom type="capsule" fromto="0 0 0 0.18 0 0" size="0.03"/>
+        <body name="r_elbow" pos="0.18 0 0">
+          <joint name="r_elbow" type="hinge" axis="0 1 0" range="-2.4 0.1"/>
+          <geom type="capsule" fromto="0 0 0 0.16 0 0" size="0.025"/>
+          <body name="r_wrist" pos="0.16 0 0">
+            <joint name="r_wrist_yaw" type="hinge" axis="0 0 1" range="-1.2 1.2"/>
+            <geom type="sphere" size="0.028"/>
+            <body name="palm" pos="0.05 0 0">
+              <geom type="box" size="0.035 0.04 0.012" rgba="0.3 0.3 0.35 1"/>
+              <camera name="wrist_cam" pos="0 0 0.06" xyaxes="0 -1 0 0 0 1" fovy="60"/>
+              <site name="ee_site" pos="0.03 0 0" size="0.008" rgba="0 1 0 0.5"/>
+              <!-- Reduced dex fingers (3 fingers x 2 joints) -->
+              <body name="thumb" pos="0.02 0.03 0">
+                <joint name="thumb_1" type="hinge" axis="0 1 0" range="0 1.2"/>
+                <geom type="capsule" fromto="0 0 0 0.03 0 0" size="0.008"/>
+                <body name="thumb_tip" pos="0.03 0 0">
+                  <joint name="thumb_2" type="hinge" axis="0 1 0" range="0 1.2"/>
+                  <geom type="capsule" fromto="0 0 0 0.025 0 0" size="0.007"/>
+                </body>
+              </body>
+              <body name="index" pos="0.035 0.01 0">
+                <joint name="index_1" type="hinge" axis="0 1 0" range="0 1.4"/>
+                <geom type="capsule" fromto="0 0 0 0.035 0 0" size="0.007"/>
+                <body name="index_tip" pos="0.035 0 0">
+                  <joint name="index_2" type="hinge" axis="0 1 0" range="0 1.4"/>
+                  <geom type="capsule" fromto="0 0 0 0.028 0 0" size="0.006"/>
+                </body>
+              </body>
+              <body name="middle" pos="0.035 -0.015 0">
+                <joint name="middle_1" type="hinge" axis="0 1 0" range="0 1.4"/>
+                <geom type="capsule" fromto="0 0 0 0.035 0 0" size="0.007"/>
+                <body name="middle_tip" pos="0.035 0 0">
+                  <joint name="middle_2" type="hinge" axis="0 1 0" range="0 1.4"/>
+                  <geom type="capsule" fromto="0 0 0 0.028 0 0" size="0.006"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <camera name="primary" pos="1.15 -0.55 1.15" xyaxes="0.65 0.75 0 -0.35 0.3 0.89" fovy="50"/>
+
+    <!-- Blocks for stacking -->
+    <body name="block_red" pos="0.52 -0.08 0.48">
+      <freejoint/>
+      <geom type="box" size="0.03 0.03 0.03" material="block_a" mass="0.05"/>
+    </body>
+    <body name="block_blue" pos="0.60 0.05 0.48">
+      <freejoint/>
+      <geom type="box" size="0.03 0.03 0.03" material="block_b" mass="0.05"/>
+    </body>
+
+    <!-- Simple scale plate; mass on plate is read via contact/sensor in env wrapper -->
+    <body name="scale" pos="0.70 0.12 0.43">
+      <geom type="box" size="0.08 0.08 0.01" material="scale" mass="0.2"/>
+      <site name="scale_site" pos="0 0 0.02" size="0.02" rgba="1 1 0 0.3"/>
+    </body>
+
+    <!-- Pourable particle proxy (single capsule "scoop content") -->
+    <body name="scoop_content" pos="0.45 0.12 0.55">
+      <freejoint/>
+      <geom type="sphere" size="0.015" rgba="0.9 0.85 0.4 1" mass="0.02"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="act_r_shoulder_pitch" joint="r_shoulder_pitch" kp="80"/>
+    <position name="act_r_elbow" joint="r_elbow" kp="60"/>
+    <position name="act_r_wrist_yaw" joint="r_wrist_yaw" kp="40"/>
+    <position name="act_thumb_1" joint="thumb_1" kp="20"/>
+    <position name="act_thumb_2" joint="thumb_2" kp="15"/>
+    <position name="act_index_1" joint="index_1" kp="20"/>
+    <position name="act_index_2" joint="index_2" kp="15"/>
+    <position name="act_middle_1" joint="middle_1" kp="20"/>
+    <position name="act_middle_2" joint="middle_2" kp="15"/>
+  </actuator>
+
+  <sensor>
+    <framepos name="ee_pos" objtype="site" objname="ee_site"/>
+    <framequat name="ee_quat" objtype="site" objname="ee_site"/>
+    <framepos name="scale_pos" objtype="site" objname="scale_site"/>
+  </sensor>
+</mujoco>

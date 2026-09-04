@@ -1,0 +1,20 @@
+Loading LIBERO banks ...
+[LiberoPhaseBank/train] episodes=384 phase-samples=464 objects=10
+[LiberoPhaseBank/val] episodes=195 phase-samples=240 objects=10
+object-swap eval examples: 45
+
+==== LIBERO training direct (Direct next-frame) ====
+[direct] ep  5 loss 0.0091 mse 0.0076 loc_acc 0.500 (A 0.978/B 0.022) swap 0.778
+[direct] ep 10 loss 0.0036 mse 0.0034 loc_acc 0.500 (A 0.978/B 0.022) swap 0.644
+[direct] ep 15 loss 0.0021 mse 0.0023 loc_acc 0.500 (A 0.978/B 0.022) swap 0.667
+[direct] ep 20 loss 0.0016 mse 0.0018 loc_acc 0.500 (A 0.978/B 0.022) swap 0.867
+[direct] ep 25 loss 0.0014 mse 0.0016 loc_acc 0.500 (A 0.978/B 0.022) swap 0.956
+[direct] ep 30 loss 0.0012 mse 0.0015 loc_acc 0.500 (A 1.000/B 0.000) swap 0.933
+[direct] ep 35 loss 0.0011 mse 0.0014 loc_acc 0.500 (A 1.000/B 0.000) swap 0.956
+[direct] ep 40 loss 0.0011 mse 0.0013 loc_acc 0.500 (A 1.000/B 0.000) swap 0.956
+[direct] ep 45 loss 0.0011 mse 0.0013 loc_acc 0.500 (A 1.000/B 0.000) swap 0.956
+[direct] ep 50 loss 0.0010 mse 0.0013 loc_acc 0.500 (A 1.000/B 0.000) swap 0.956
+[direct] ep 55 loss 0.0010 mse 0.0013 loc_acc 0.500 (A 1.000/B 0.000) swap 0.978
+[direct] ep 60 loss 0.0010 mse 0.0013 loc_acc 0.500 (A 1.000/B 0.000) swap 0.978
+[direct] done 723.1s final mse 0.0013 loc {'loc_acc': 0.5, 'loc_acc_A': 1.0, 'loc_acc_B': 0.0, 'swap_consistency': 0.9777777777777777}
+Saved records.

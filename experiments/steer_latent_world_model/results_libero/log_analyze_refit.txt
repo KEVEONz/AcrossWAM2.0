@@ -1,0 +1,24 @@
+[LiberoPhaseBank/val] episodes=195 phase-samples=240 objects=10
+object-swap eval examples: 45
+/9950backfile/zhangyafei/LaWAM/experiments/steer_latent_world_model/results_libero/figures/libero_metrics.png
+{
+  "direct": {
+    "loc_acc": 0.5,
+    "loc_acc_A": 1.0,
+    "loc_acc_B": 0.0,
+    "swap_consistency": 0.9777777777777777
+  },
+  "flow": {
+    "loc_acc": 0.7111111111111111,
+    "loc_acc_A": 1.0,
+    "loc_acc_B": 0.4222222222222222,
+    "swap_consistency": 1.0
+  },
+  "residual": {
+    "loc_acc": 0.9111111111111111,
+    "loc_acc_A": 1.0,
+    "loc_acc_B": 0.8222222222222222,
+    "swap_consistency": 1.0
+  }
+}
+phase_mse: {'direct': 0.0012641669673030265, 'flow': 5.331832312549523e-06, 'residual': 0.0005232481453276705}

@@ -1,0 +1,112 @@
+{
+  "instruction_mode": "mirrored",
+  "arms": {
+    "baseline": [
+      "results/eval_runs/robotwin/20260717_030940_robotwin_sft_from_pretrain__demo_clean/placeprobe_mirrored_20260806_232747",
+      "results/eval_runs/robotwin/20260717_030940_robotwin_sft_from_pretrain__demo_clean/topup_mirrored_baseline_20260807_142419",
+      "results/eval_runs/robotwin/20260717_030940_robotwin_sft_from_pretrain__demo_clean/topup2_mirrored_baseline_20260807_192008"
+    ],
+    "cfg_s3": [
+      "results/eval_runs/robotwin/20260729_081520_robotwin_lang_cfg__demo_clean/cfgplaceprobe_mirrored_s3.0_20260807_014918",
+      "results/eval_runs/robotwin/20260729_081520_robotwin_lang_cfg__demo_clean/topup2_mirrored_cfgs3_20260807_192008"
+    ]
+  },
+  "tasks": [
+    {
+      "label": "baseline",
+      "task": "place_a2b_left",
+      "total": 150,
+      "completed": 96,
+      "followed": 24,
+      "collapse": 54,
+      "conditional_adherence": 0.25,
+      "adherence_ci_low": 0.17413849417796745,
+      "adherence_ci_high": 0.3450999795644406,
+      "collapse_rate": 0.36,
+      "collapse_ci_low": 0.28756459447316396,
+      "collapse_ci_high": 0.4394273244876372
+    },
+    {
+      "label": "baseline",
+      "task": "place_a2b_right",
+      "total": 150,
+      "completed": 94,
+      "followed": 28,
+      "collapse": 56,
+      "conditional_adherence": 0.2978723404255319,
+      "adherence_ci_low": 0.21484309822217876,
+      "adherence_ci_high": 0.3967740462235376,
+      "collapse_rate": 0.37333333333333335,
+      "collapse_ci_low": 0.2999970542949877,
+      "collapse_ci_high": 0.45299563428859446
+    },
+    {
+      "label": "cfg_s3",
+      "task": "place_a2b_left",
+      "total": 150,
+      "completed": 98,
+      "followed": 42,
+      "collapse": 52,
+      "conditional_adherence": 0.42857142857142855,
+      "adherence_ci_low": 0.3351141839487037,
+      "adherence_ci_high": 0.5274174337792189,
+      "collapse_rate": 0.3466666666666667,
+      "collapse_ci_low": 0.27519387418426633,
+      "collapse_ci_high": 0.4257972751537541
+    },
+    {
+      "label": "cfg_s3",
+      "task": "place_a2b_right",
+      "total": 150,
+      "completed": 87,
+      "followed": 51,
+      "collapse": 63,
+      "conditional_adherence": 0.5862068965517241,
+      "adherence_ci_low": 0.4812140531159266,
+      "adherence_ci_high": 0.6839085338926685,
+      "collapse_rate": 0.42,
+      "collapse_ci_low": 0.34397871737684205,
+      "collapse_ci_high": 0.5000166648864729
+    }
+  ],
+  "pooled": [
+    {
+      "label": "baseline",
+      "task": "POOLED",
+      "total": 300,
+      "completed": 190,
+      "followed": 52,
+      "collapse": 110,
+      "conditional_adherence": 0.2736842105263158,
+      "adherence_ci_low": 0.21524395729449808,
+      "adherence_ci_high": 0.341094826537249,
+      "collapse_rate": 0.36666666666666664,
+      "collapse_ci_low": 0.3141405831655016,
+      "collapse_ci_high": 0.4225643315005612
+    },
+    {
+      "label": "cfg_s3",
+      "task": "POOLED",
+      "total": 300,
+      "completed": 185,
+      "followed": 93,
+      "collapse": 115,
+      "conditional_adherence": 0.5027027027027027,
+      "adherence_ci_low": 0.4313343411435916,
+      "adherence_ci_high": 0.5739611022332914,
+      "collapse_rate": 0.38333333333333336,
+      "collapse_ci_low": 0.33011889302772734,
+      "collapse_ci_high": 0.43949790730507765
+    }
+  ],
+  "comparisons": [
+    {
+      "arm_a": "baseline",
+      "arm_b": "cfg_s3",
+      "adherence_delta": 0.22901849217638687,
+      "adherence_fisher_p": 7.563180261359403e-06,
+      "collapse_delta": 0.01666666666666672,
+      "collapse_fisher_p": 0.7359237161488145
+    }
+  ]
+}

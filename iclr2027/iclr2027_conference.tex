@@ -1,0 +1,335 @@
+% 修改时间：08-20_18-36
+% 修改内容：以 ICLR 2027 模板撰写 AcrossWAM 1.0 英文论文初稿，包含摘要、引言、相关工作、方法、实验、结论、局限与附录。
+% 上一备份：iclr2027_conference_08-20_18-36.tex
+%
+% === 论文架构 ===
+% 论文题目：AcrossWAM 1.0: A Latent World--Action Interface Across Vision--Language and Vision--Action Backbones
+% 目标会议：ICLR 2027；写作语言：英文；范例：ICLR 2027 官方模板与项目论文。
+% 1. Introduction：VLA 缺少显式动力学预见；像素 WAM 代价高；提出跨主干潜在世界接口；列出贡献。
+%    图表：Fig. 1 方法总览；Fig. 2 延迟--成功率权衡。
+% 2. Related Work：VLA；潜在动作；世界动作模型；Research Gap。
+% 3. Method：问题定义；阶段一潜在世界模型；阶段二策略；流匹配动作专家；推理与主干接口。
+% 4. Experiments：设置；LIBERO/RoboTwin/真实机器人；紧凑主干；分析与消融；待补实验。
+%    图表：Table 1 主结果；Table 2 紧凑主干配对结果；Table 3 消融计划/证据状态。
+% 5. Limitations；6. Conclusion；References；Appendix。
+% ===
+
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\input{math_commands.tex}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage[table]{xcolor}
+\usepackage{xspace}
+\usepackage{hyperref}
+\usepackage{url}
+
+\definecolor{pendingred}{RGB}{170,45,45}
+\newcommand{\method}{\textsc{AcrossWAM}\xspace}
+\newcommand{\lwm}{\textsc{LaWM}\xspace}
+\newcommand{\pending}[1]{\textcolor{pendingred}{\textbf{[TODO: #1]}}}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\second}[1]{\underline{#1}}
+
+\title{AcrossWAM 1.0: A Latent World--Action Interface\\
+Across Vision--Language and Vision--Action Backbones}
+\author{Anonymous authors}
+
+%\iclrfinalcopy
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Vision--language--action (VLA) policies inherit semantic knowledge from large-scale multimodal pretraining, but usually map the current observation directly to actions without explicitly representing how the scene should change. Pixel-space world--action models supply such foresight by generating future images or videos, at the cost of redundant appearance modeling and iterative inference. We introduce \method 1.0, a backbone-agnostic world--action model whose central interface is a compact latent visual subgoal. Training proceeds in two stages. First, a frozen DINOv3 encoder, an inverse-dynamics encoder, and a latent world decoder learn an action-bearing transition representation from pairs of current and future frames. Second, ACT queries in a vision--language or vision--action backbone predict the latent action by teacher distillation; the retained world decoder expands it into a future visual feature, and flow queries connect the resulting subgoal to a flow-matching DiT action expert. The expert generates continuous action chunks from Gaussian noise while jointly conditioning on semantics, current visual features, and predicted dynamics. Under the validated Qwen-based implementation, the approach reaches 98.6\% success on LIBERO, 92.64\%/89.80\% on RoboTwin clean/randomized settings, and 90.0\% across three real-robot tasks at 187\,ms per action chunk. A compact 0.8B backbone retains 97.45\% LIBERO success versus 98.00\% for the 2B backbone ($p=0.266$) while reducing deployable parameters by 42.4\%. These results support latent world prediction as an efficient interface between semantic instruction following and continuous control.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+General-purpose robot manipulation requires a policy to connect three different structures: the semantic intent expressed by language, the physical state visible in images, and a temporally coherent sequence of continuous controls. Vision--language--action (VLA) models address the first connection by adapting pretrained vision--language models to action prediction~\citep{brohan2023rt2,kim2024openvla,octo2024,black2024pi0}. They recognize objects and instructions well, yet their action heads are commonly trained to predict controls directly from the present context. The resulting policy can succeed without making explicit what state transition the action chunk is intended to realize.
+
+World models offer a natural source of physical foresight, but the representation exposed to a control policy matters. Recent world--action models predict future images or videos and then condition action synthesis on these generated futures~\citep{cen2025worldvla,chen2026lawam}. Pixel prediction is interpretable, but it spends capacity on texture, illumination, and background details that need not determine the next control chunk. It also introduces iterative generation into the control loop. For a robot that repeatedly replans from new observations, latency is not merely an engineering detail: delayed actions are computed for an increasingly stale physical state.
+
+Our key hypothesis is that a world model need not render the future to make the future useful for control. It should instead expose an action-relevant, spatially structured feature describing the intended state change. We instantiate this hypothesis in \method 1.0, which uses a latent world model as an interface shared by language-conditioned perception and continuous action generation. A latent action summarizes the transition; a latent world decoder grounds that transition in the current scene; and a flow-matching expert converts the resulting visual subgoal into an executable action chunk.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{../assets/acrosswam_method_overview_titled_dual_backbone.png}
+    \caption{\textbf{AcrossWAM 1.0.} Stage 1 learns a latent action and an action-conditioned latent world decoder from current/future frame pairs in frozen DINOv3 feature space. Stage 2 predicts that latent action from language and current observations using ACT queries, expands it into a latent visual subgoal, and conditions a flow-matching DiT action expert through separate flow queries. Solid paths are used at inference; the striped teacher path is training-only.}
+    \label{fig:overview}
+\end{figure}
+
+The two-stage design in Fig.~\ref{fig:overview} separates learning \emph{what visual transition occurred} from learning \emph{how to command a particular embodiment to realize it}. Stage 1 extracts a compact action-bearing variable from unlabeled visual transitions using a frozen DINOv3 encoder~\citep{simeoni2025dinov3}. Stage 2 distills that variable into a multimodal policy backbone and trains the continuous action expert with flow matching~\citep{lipman2023flow,peebles2023dit}. This separation makes the world model reusable across VLM/VAM backbones and keeps future prediction to one feed-forward latent decoding step.
+
+The current implementation evolves from the LaWAM prototype~\citep{chen2026lawam}. It retains the legacy code registry name \texttt{LaWAM} while adding a backbone adapter, distinct ACT/flow queries, compact Qwen support, deployment slimming, and an explicit path for an AcrossVAM 1.0 backbone. We state this lineage to keep the novelty boundary auditable: results reported for the world-model interface use verified legacy-compatible checkpoints, whereas the AcrossVAM branch is an architectural interface whose full empirical validation remains future work.
+
+Our contributions are:
+\begin{itemize}
+    \item We formulate a latent world--action interface that factorizes language-conditioned control into latent-action prediction, single-pass future-feature decoding, and subgoal-conditioned continuous action generation.
+    \item We develop a two-stage procedure in which an inverse-dynamics teacher gives latent actions transition semantics, while ACT-query distillation and future-feature supervision teach a VLM/VAM policy to drive the same world decoder without access to future observations.
+    \item We instantiate a flow-matching DiT expert with separate flow queries, allowing semantic backbone features and latent visual subgoals to jointly condition multimodal action chunks.
+    \item We evaluate the validated Qwen implementation on LIBERO, RoboTwin, and real robots, and show that a compact 0.8B backbone preserves paired LIBERO success while substantially reducing deployable parameters.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Vision--language--action policies.}
+RT-2 introduced the VLA formulation by representing robot actions as tokens in a vision--language model~\citep{brohan2023rt2}. OpenVLA and Octo subsequently provided open, broadly adaptable policy backbones trained on heterogeneous robot data~\citep{kim2024openvla,octo2024,openx2023}. ACT showed that predicting action chunks is effective for high-precision imitation learning~\citep{zhao2023act}, while $\pi_0$ demonstrated that a flow-matching action expert can retain continuous multimodality on top of a pretrained VLM~\citep{black2024pi0}. These approaches provide strong semantic and motor priors, but action generation is not necessarily mediated by an explicit prediction of the action-induced future state.
+
+\paragraph{Latent actions from video.}
+Latent action models infer compact transition variables without requiring robot action labels. Genie learns controllable latent actions for interactive environments~\citep{bruce2024genie}; LAPA uses a discrete latent-action bottleneck to pretrain VLAs from videos~\citep{ye2025lapa}; and UniVLA learns task-centric latent actions across embodiments~\citep{bu2025univla}. These works primarily treat latent actions as targets or transferable action abstractions. \method instead emphasizes the forward decoder: the latent action becomes useful to the policy after it is expanded into a spatial future feature grounded in the current observation.
+
+\paragraph{World models for robot control.}
+WorldVLA unifies action and image generation autoregressively, illustrating the benefit of coupling world and action prediction~\citep{cen2025worldvla}. Pixel-space WAMs make the future directly inspectable, but their generative path can dominate parameters and latency. LaWAM showed that a latent visual subgoal can preserve the control benefit of future prediction without reconstructing pixels~\citep{chen2026lawam}. \method 1.0 builds on this result by formalizing the latent decoder as a backbone interface and by validating a compact policy configuration.
+
+\paragraph{Research gap.}
+Existing VLAs are efficient but may hide dynamics inside policy features; latent-action methods learn transitions but often discard the forward decoder; and pixel WAMs expose futures at high inference cost. The missing component is a reusable interface that (i) retains an explicit action-conditioned prediction, (ii) remains in a semantic feature space, and (iii) plugs into different multimodal backbones and continuous action generators. \method is designed around this gap.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Problem Formulation}
+Let $o_t$ be the current multi-view visual observation, $\ell$ a language instruction, $s_t$ an optional proprioceptive state, and $\mathbf{a}_{t:t+H-1}\in\mathbb{R}^{H\times d_a}$ an action chunk spanning physical horizon $\Delta$. A standard VLA directly parameterizes $p(\mathbf{a}_{t:t+H-1}\mid o_t,\ell,s_t)$. We introduce a latent action $z_t\in\mathbb{R}^{d_z}$ and a latent visual subgoal $\hat{h}_{t+\Delta}$, yielding
+\begin{equation}
+\label{eq:factorization}
+    p(\mathbf{a},\hat{h}_{t+\Delta},z_t\mid o_t,\ell,s_t)
+    =p_\theta(z_t\mid o_t,\ell)\,
+     p_\omega(\hat{h}_{t+\Delta}\mid h_t,z_t)\,
+     p_\eta(\mathbf{a}\mid c_\theta,h_t,\hat{h}_{t+\Delta},s_t),
+\end{equation}
+where $h_t=f_\psi(o_t)$ is a frozen DINOv3 patch representation, $c_\theta$ denotes the multimodal backbone context, $p_\omega$ is the latent world decoder, and $p_\eta$ is the action expert. Equation~\ref{eq:factorization} makes the predicted scene change an explicit intermediate variable rather than an implicit side effect of the policy hidden state.
+
+\subsection{Stage 1: Learning an Action-Bearing Latent World Model}
+
+\paragraph{Frozen feature space.}
+For each transition pair $(o_t,o_{t+\Delta})$, a frozen DINOv3 encoder produces patch tokens $h_t=f_\psi(o_t)$ and $h_{t+\Delta}=f_\psi(o_{t+\Delta})$, with $h\in\mathbb{R}^{K\times d_v}$. Freezing $f_\psi$ stabilizes the target space and prevents the transition objective from collapsing by jointly moving both predictions and targets. Dense pretrained tokens preserve object and geometry information while avoiding pixel reconstruction.
+
+\paragraph{Inverse dynamics and latent action.}
+An inverse-dynamics Q-Former $q_\phi$ attends to the temporally positioned token pair and returns one low-dimensional posterior latent,
+\begin{equation}
+    q_\phi(z_t\mid h_t,h_{t+\Delta})
+    =\mathcal{N}\!\left(\mu_\phi,\operatorname{diag}(\sigma_\phi^2)\right),
+    \quad z_t=\mu_\phi+\sigma_\phi\odot\epsilon,\quad \epsilon\sim\mathcal{N}(0,I).
+\end{equation}
+In the released configuration, $d_z=32$ and the encoder uses one query. Because the bottleneck observes both endpoints but has limited capacity, it is encouraged to encode the transition that distinguishes them rather than the appearance shared by both frames.
+
+\paragraph{Latent world decoding.}
+The decoder $D_\omega$ receives current tokens and the latent action. Each transformer block uses adaptive LayerNorm modulation derived from $z_t$, followed by self-attention and an MLP:
+\begin{align}
+    \bar h^{(i)} &= \operatorname{AdaLN}\!\left(h^{(i)};z_t\right),\\
+    h^{(i+1)} &= h^{(i)} + g^{(i)}_{\mathrm{attn}}(z_t)\operatorname{SA}(\bar h^{(i)})
+       +g^{(i)}_{\mathrm{mlp}}(z_t)\operatorname{MLP}(\bar h^{(i)}).
+\end{align}
+The output $\tilde h_{t+\Delta}=D_\omega(h_t,z_t)$ is trained to match the frozen future feature. Action-conditioned modulation is appropriate because a global transition variable must induce spatially different changes across patch tokens.
+
+\paragraph{State grounding and stage-one objective.}
+For robot samples with valid state masks, a category-specific predictor $g_\xi$ maps $(s_t,z_t)$ to the state displacement $\Delta s_t$. The complete loss is
+\begin{equation}
+\label{eq:stage1}
+    \mathcal{L}_{\mathrm{S1}}
+    =\underbrace{\operatorname{SmoothL1}_{\beta=0.1}(\tilde h_{t+\Delta},h_{t+\Delta})}_{\mathcal{L}_{\mathrm{future}}}
+    +\lambda_s\underbrace{\left\|m_s\odot(g_\xi(s_t,z_t)-\Delta s_t)\right\|_2^2}_{\mathcal{L}_{\mathrm{state}}}
+    +\beta_{\mathrm{KL}}D_{\mathrm{KL}}(q_\phi\|\mathcal{N}(0,I)).
+\end{equation}
+Here $m_s$ masks padded or unavailable state dimensions. Future-feature supervision makes $z_t$ sufficient for visual dynamics; state grounding discourages it from representing only nuisance appearance changes; and the KL term produces a regular latent space that the policy can later imitate. After stage 1, $f_\psi$ and $D_\omega$ form the latent world interface, while $q_\phi$ becomes a training-only teacher.
+
+\subsection{Stage 2: Predicting Latent Actions from Language and Vision}
+
+\paragraph{Backbone and query layout.}
+The policy backbone receives the instruction, main-view image, optional wrist/auxiliary views, and learned placeholder embeddings. We insert two disjoint query groups. Eight \emph{ACT queries} collect the multimodal context required to infer the transition, while eight \emph{flow queries} expose the context used by the continuous action expert. The interface accepts a Qwen-VL family backbone~\citep{bai2025qwen3vl} or a vision--action backbone such as AcrossVAM 1.0, provided the adapter returns contextual tokens and placeholder masks.
+
+The hidden states at the ACT positions are compressed by a one-query cross-attention mapper $M_\rho$ into the predicted latent action $\hat z_t=M_\rho(c_\theta^{\mathrm{ACT}})$. The frozen stage-one teacher extracts $z_t^*=q_\phi(h_t,h_{t+\Delta})$ from the observed transition. We align the policy prior with this target using
+\begin{equation}
+    \mathcal{L}_{\mathrm{distill}}=\|\hat z_t-z_t^*\|_2^2.
+\end{equation}
+This loss assigns the ACT queries a specific dynamic meaning rather than allowing them to become arbitrary action-head features.
+
+\paragraph{Latent visual subgoal.}
+The policy-driven latent is decoded with the retained world model,
+\begin{equation}
+    \hat h_{t+\Delta}=D_\omega(h_t,\hat z_t),\qquad
+    \mathcal{L}_{\mathrm{subgoal}}=\|\hat h_{t+\Delta}-h_{t+\Delta}\|_2^2.
+\end{equation}
+The predicted subgoal has the same spatial token structure as the current DINOv3 feature. Unlike a single latent action vector, it can specify which image regions should change and how the predicted transition is grounded in the current embodiment and scene.
+
+\subsection{Subgoal-Conditioned Flow-Matching Action Expert}
+The action expert is a conditional diffusion transformer (DiT)~\citep{peebles2023dit}. One conditioning stream carries the backbone context, including flow-query states; a second stream carries the concatenated current and predicted-future visual tokens $(h_t,\hat h_{t+\Delta})$. Alternating self- and cross-attention blocks fuse semantic intent with the predicted dynamics.
+
+For a ground-truth normalized action chunk $\mathbf{a}_1$ and Gaussian noise $\mathbf{a}_0\sim\mathcal{N}(0,I)$, we sample time $\tau\in[0,1]$ and form
+\begin{equation}
+    \mathbf{a}_\tau=(1-\tau)\mathbf{a}_0+\tau\mathbf{a}_1,
+    \qquad u_\tau=\mathbf{a}_1-\mathbf{a}_0.
+\end{equation}
+The expert $v_\eta$ regresses this conditional vector field:
+\begin{equation}
+\label{eq:flow}
+    \mathcal{L}_{\mathrm{flow}}
+    =\mathbb{E}_{\tau,\mathbf{a}_0,\mathbf{a}_1}
+      \left[\left\|v_\eta(\mathbf{a}_\tau,\tau\mid c_\theta,h_t,\hat h_{t+\Delta},s_t)-u_\tau\right\|_2^2\right].
+\end{equation}
+At test time, an ODE solver integrates the learned field from Gaussian noise to an action chunk. The released configuration predicts $H=50$ actions over 1.2\,s and uses 10 integration steps.
+
+The stage-two loss is
+\begin{equation}
+\label{eq:stage2}
+    \mathcal{L}_{\mathrm{S2}}
+    =\mathcal{L}_{\mathrm{flow}}
+     +\lambda_p\mathcal{L}_{\mathrm{subgoal}}
+     +\lambda_d\mathcal{L}_{\mathrm{distill}},
+\end{equation}
+with $\lambda_p=\lambda_d=0.1$ in the compact Qwen configuration. Future targets are detached from the action expert when configured, preventing an easy ground-truth future path from bypassing the learned policy prior.
+
+\subsection{Inference and Backbone Portability}
+Inference uses only the current observations and instruction. The backbone predicts $\hat z_t$ through ACT queries; $D_\omega$ produces $\hat h_{t+\Delta}$ in one pass; and the action expert integrates from noise using the flow-query context and latent subgoal. The inverse-dynamics teacher and state-grounding head are removed from deployment. Because the contract between modules consists only of contextual tokens, one 32-D latent action, and DINOv3 patch tokens, a backbone change does not require retraining the stage-one world model. It does require stage-two distillation for the new backbone, a distinction we evaluate for Qwen variants and leave to complete for AcrossVAM.
+
+\section{Experiments}
+\label{sec:experiments}
+Our experiments ask four questions: \textbf{(Q1)} Does an explicit latent visual subgoal improve competitive manipulation performance without pixel-space generation cost? \textbf{(Q2)} Does the model scale from single-arm to bimanual and real-robot tasks? \textbf{(Q3)} Can the policy backbone be compressed without a statistically detectable loss under paired evaluation? \textbf{(Q4)} Which parts of the latent world interface are necessary?
+
+\subsection{Experimental Setup}
+\paragraph{Pretraining and implementation.}
+Stage 1 uses approximately 3,000 hours of robot video and 1,500 hours of egocentric human video, with two frames sampled at a fixed physical time offset. Input images are resized to $256\times256$. DINOv3 ViT-B/16 is frozen; the latent action has dimension 32; and the latent world decoder contains 12 transformer blocks. Stage 2 uses eight ACT queries, eight flow queries, BF16 mixed precision, AdamW, and a cosine learning-rate schedule. The Qwen3.5-0.8B RoboTwin configuration uses a per-device batch size of 16, four GPUs, and gradient accumulation of four for a global batch of 256; the corresponding full run is still in progress and is not used for the completed benchmark claims below.
+
+\paragraph{Benchmarks.}
+LIBERO contains four suites testing long-horizon, goal, object, and spatial transfer~\citep{liu2023libero}. We run 50 trials for each of 10 tasks per suite (2,000 episodes per policy). RoboTwin 2.0 contains 50 bimanual tasks and reports clean and domain-randomized success over 100 trials per task~\citep{chen2025robotwin}. Real-robot evaluation covers pick-and-place, drawer opening, and towel folding on two robot platforms, with 30 trials per task. Success rate is the primary metric; latency is model-only wall-clock time per action chunk.
+
+\paragraph{Statistics.}
+Whenever two policies share the same task, seed, and episode initialization, we use exact paired McNemar tests on success/failure outcomes. We report raw counts and avoid treating a nonsignificant difference as proof of equivalence. For future multi-seed training comparisons, we will report mean and standard deviation over three seeds.
+
+\subsection{Main Results}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.72\linewidth]{../assets/libero_latency.png}
+    \caption{\textbf{LIBERO latency--success trade-off.} The validated latent world interface predicts one subgoal per action chunk and reaches 98.6\% average success at 187\,ms. Latencies use 10 action-generation integration steps on the same accelerator protocol. Data are from the LaWAM evaluation that underlies the current legacy-compatible implementation~\citep{chen2026lawam}.}
+    \label{fig:latency}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Main closed-loop results.} LIBERO reports average success across four suites, RoboTwin reports clean/randomized averages across 50 tasks, and real-robot success averages three tasks. AcrossWAM numbers are verified legacy-compatible checkpoints; baseline values and matched protocols follow~\citet{chen2026lawam}. A dash denotes a setting not reported under the same protocol.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & Type & LIBERO (\%) $\uparrow$ & RoboTwin Clean (\%) $\uparrow$ & RoboTwin Rand. (\%) $\uparrow$ & Real (\%) $\uparrow$\\
+\midrule
+OpenVLA-OFT~\citep{kim2025openvlaoft} & VLA & 97.1 & -- & -- & --\\
+$\pi_0$~\citep{black2024pi0} & VLA & 94.4 & -- & -- & --\\
+UniVLA~\citep{bu2025univla} & latent action & 95.2 & -- & -- & --\\
+Cosmos-Policy~\citep{kim2026cosmospolicy} & pixel WAM & \second{98.5} & -- & -- & --\\
+LingBot-VA~\citep{li2026causalworld} & pixel WAM & \second{98.5} & 91.50 & \best{90.92} & 53.3\\
+Fast-WAM & pixel WAM & 97.6 & 91.98 & 90.52 & 63.3\\
+\midrule
+\textbf{AcrossWAM 1.0} & latent WAM & \best{98.6} & \best{92.64} & 89.80 & \best{90.0}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:main} supports Q1 and Q2. AcrossWAM attains the highest LIBERO average among the listed approaches and the highest clean-scene RoboTwin average. Its randomized RoboTwin score is 1.12 points below LingBot-VA, so we describe it as competitive rather than uniformly best. On real robots, it reaches 90.0\% average success, with 93.3\% on pick-and-place, 86.7\% on drawer opening, and 90.0\% on towel folding. The last task highlights the control value of low latency: a policy must replan before cloth motion makes the inferred state stale.
+
+Figure~\ref{fig:latency} isolates the efficiency claim. The full policy predicts an action chunk in 187\,ms, compared with 1,413\,ms for Cosmos-Policy and 4,482\,ms for LingBot-VA under the reported protocol. The largest comparison is a $24.0\times$ reduction in wall-clock latency. Unlike pixel WAMs, the world branch is a single 230M-parameter latent decoder rather than a multi-billion-parameter video generator.
+
+\subsection{Compact-Backbone Study}
+\begin{table}[t]
+\centering
+\caption{\textbf{Paired LIBERO backbone comparison.} Both checkpoints use the same 2,000 episode keys. $p$ is the exact McNemar test; deployable parameters count unique inference-reachable parameters after slimming.}
+\label{tab:compact}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Backbone & Success & Rate (\%) & Deploy params & McNemar $p$\\
+\midrule
+Qwen3-VL-2B & 1960/2000 & 98.00 & 2,555.2M & --\\
+Qwen3.5-0.8B & 1949/2000 & 97.45 & 1,472.6M & 0.266\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:compact} addresses Q3. The compact policy differs by $-0.55$ percentage points overall. The discordant outcomes are 46 episodes won only by the 2B policy and 35 won only by the 0.8B policy, giving $p=0.266$. Thus, the experiment does not detect a significant degradation, although it does not establish formal equivalence. Per-suite rates for the compact model are 95.0\% (Long), 99.4\% (Object), 96.8\% (Goal), and 98.6\% (Spatial). Deployment slimming removes the training-only inverse-dynamics teacher and state head and deduplicates state-dict aliases, reducing unique parameters by 1,082.6M (42.4\%) relative to the original policy. All 1,078 retained tensors were verified bitwise identical and the production loader smoke test passed.
+
+\subsection{World-Model and Component Analysis}
+Open-loop latent rollouts provide a qualitative test of the interface: a latent action inferred in one embodiment produces a coherent, context-specific feature displacement when decoded from a different initial observation. This behavior is consistent with the intended division of labor: $z_t$ represents the transition, while $D_\omega(h_t,z_t)$ grounds it in the scene. The action expert receives the grounded feature rather than the raw 32-D latent, which preserves spatial information needed for control.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Component evidence and submission status.} ``Verified'' denotes a completed closed-loop or tensor-level test in the project. Numeric multi-seed ablations remain required before submission.}
+\label{tab:ablations}
+\small
+\begin{tabularx}{\linewidth}{lXc}
+\toprule
+Variant / test & Expected question & Status\\
+\midrule
+w/o latent world decoder & Does an explicit subgoal outperform latent action alone? & Verified trend\\
+w/o distillation & Must ACT queries match the stage-one transition latent? & Verified trend\\
+w/o future-feature loss & Does subgoal supervision prevent an arbitrary interface? & Config ready\\
+w/o state grounding & Does the latent retain embodiment-relevant motion? & Config ready\\
+flow-only VLA & Is the gain due to extra parameters rather than prediction? & Required\\
+ground-truth vs. predicted subgoal & How much error comes from the policy prior? & Required\\
+AcrossVAM backbone & Is the interface empirically backbone-agnostic? & \pending{run}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The existing ablation trend is strongest when removing the latent world decoder, followed by removing latent-action distillation, consistent with Eq.~\ref{eq:factorization}. We deliberately do not invent numeric values that are absent from the current machine-readable results. Table~\ref{tab:ablations} therefore doubles as the pre-submission experiment checklist. A publishable final version should replace status text with mean$\pm$standard-deviation success rates from matched three-seed runs.
+
+\subsection{Language Grounding Diagnostic}
+The project also reveals a failure mode that aggregate benchmark success can hide. On a controlled RoboTwin left/right probe that changes only the directional word while holding the scene fixed, the legacy policy follows the conflicting instruction in 52 of 190 completed placements (27.4\%). A language classifier-free-guidance variant raises this to 93 of 185 (50.3\%; Fisher exact $p=1.0\times10^{-5}$), while the collapse rate is statistically unchanged (36.7\% versus 38.3\%, $p=0.74$). However, on non-conflicting instructions its collapse rate rises from 1\% to 10\%. We treat this as a diagnostic rather than a main AcrossWAM result: it demonstrates that success rate alone is insufficient for language grounding and that guidance introduces a measurable trade-off.
+
+\section{Limitations}
+\label{sec:limitations}
+First, the current world model is most reliable under stable or slowly moving cameras. Large ego-motion can dominate the transition and entangle camera dynamics with object interaction. Second, rare fine-grained deformable dynamics remain underrepresented in the training mixture. Third, the backbone-agnostic claim has two levels: the adapter contract and compact Qwen swap are implemented, but the AcrossVAM 1.0 branch has not yet completed the same closed-loop evaluation. We therefore claim architectural compatibility, not empirical invariance across all backbones. Fourth, the compact comparison uses one trained checkpoint per backbone; its paired episode test is strong for evaluation stochasticity but does not capture training-seed variance. Finally, benchmark success can overstate instruction grounding, as shown by the left/right conflict probe. Broader counterfactual instruction suites are needed.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We presented AcrossWAM 1.0, a latent world--action interface for language-conditioned robot manipulation. The method learns a transition latent from current/future visual features, retains the forward decoder as a latent world model, and teaches a multimodal policy to predict that latent through ACT-query distillation. A flow-matching DiT expert then generates continuous action chunks conditioned on both semantic features and the decoded visual subgoal. Verified results show competitive or leading success on LIBERO, RoboTwin, and three real-robot tasks at substantially lower latency than pixel-space WAMs. The compact-backbone experiment further shows that much of this capability survives a 42.4\% reduction in deployable parameters. The remaining priority is evidence: multi-seed component ablations and a closed-loop AcrossVAM evaluation are required to establish the full backbone-agnostic claim.
+
+\subsection*{Ethics statement}
+AcrossWAM is intended for research on robot manipulation. Deployment on physical hardware can cause collisions or damage if the policy encounters out-of-distribution scenes, ambiguous language, or sensor failures. Real-robot use should include workspace limits, collision monitoring, emergency stops, and human supervision. The datasets used by this project are public robot or egocentric-video resources; downstream users remain responsible for their licenses, privacy conditions, and safe operating procedures.
+
+\subsection*{Reproducibility statement}
+The accompanying repository contains model code, stage-one and stage-two configurations, data adapters, training scripts, benchmark evaluators, paired statistical tests, and deployment checkpoint verification. Section~\ref{sec:method} specifies the factorization and objectives; Section~\ref{sec:experiments} states the evaluation protocols. The final submission will provide anonymous checkpoint and configuration links and will replace the explicit pending ablations in Table~\ref{tab:ablations} with machine-readable results.
+
+\subsection*{AI use statement}
+Generative AI tools were used to organize an initial manuscript draft, improve wording, and perform consistency checks against the project code and machine-readable results. The authors reviewed the generated text, verified quantitative claims against project artifacts, checked bibliographic metadata against primary papers, and take responsibility for the final content. No AI-generated experimental result is reported.
+
+\bibliography{iclr2027_conference}
+\bibliographystyle{iclr2027_conference}
+
+\appendix
+\section{Implementation Details}
+\label{app:implementation}
+The compact Qwen configuration uses a 1,024-D backbone hidden state, 32-D latent action, eight ACT queries, eight flow queries, 50-step action horizon, 1.2\,s physical chunk duration, and 10 flow integration steps. The DiT action expert has hidden size 1,024, 16 attention heads, and 16 layers. Stage-two training uses $\lambda_p=\lambda_d=0.1$, repeated noise sampling twice per batch, gradient clipping at 1.0, AdamW with peak learning rate $10^{-4}$ for the VLM and flow expert, and $3\times10^{-4}$ for the latent world decoder. DINOv3 feature extraction and the stage-one teacher are frozen during policy training; the decoder is trainable.
+
+\section{Compact LIBERO Results by Suite}
+\begin{table}[h]
+\centering
+\caption{Per-suite paired backbone results (500 episodes per suite).}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Suite & Qwen3-VL-2B & Qwen3.5-0.8B & $\Delta$ (pp) & $p$\\
+\midrule
+LIBERO-Long & 96.6 & 95.0 & -1.6 & 0.243\\
+LIBERO-Object & 99.2 & 99.4 & +0.2 & 1.000\\
+LIBERO-Goal & 96.8 & 96.8 & 0.0 & 1.000\\
+LIBERO-Spatial & 99.4 & 98.6 & -0.8 & 0.344\\
+\midrule
+Pooled & 98.00 & 97.45 & -0.55 & 0.266\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Claim--Evidence Boundary for the Next Revision}
+The following items must be resolved before submission: (i) train and evaluate the AcrossVAM backbone under the same LIBERO and RoboTwin keys; (ii) run the ablations in Table~\ref{tab:ablations} for three training seeds; (iii) report confidence intervals for real-robot trials; (iv) profile latency and memory for both full and compact models on one fixed accelerator; and (v) replace the legacy \texttt{LaWAM} registry/config naming with an explicit AcrossWAM mapping or document it as a compatibility alias.
+
+\end{document}

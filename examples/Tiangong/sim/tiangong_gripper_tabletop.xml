@@ -1,0 +1,85 @@
+<!-- Tiangong tabletop gripper scene scaffold for MuJoCo.
+     Replace meshes/URDF includes with Open-X-Humanoid TienKung assets when available.
+     Lower body is locked; only right-arm + gripper are actuated for MVP. -->
+<mujoco model="tiangong_gripper_tabletop">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <visual>
+    <global offwidth="640" offheight="480"/>
+  </visual>
+
+  <default>
+    <joint damping="1.0" armature="0.01"/>
+    <geom friction="1 0.005 0.0001" condim="4"/>
+  </default>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.2 0.3 0.4" rgb2="0.3 0.4 0.5"/>
+    <material name="grid" texture="grid" texrepeat="4 4" reflectance="0.1"/>
+    <material name="table" rgba="0.6 0.55 0.5 1"/>
+    <material name="red" rgba="0.85 0.2 0.15 1"/>
+    <material name="blue" rgba="0.2 0.35 0.85 1"/>
+    <material name="yellow" rgba="0.9 0.75 0.15 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 2" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+    <geom name="floor" type="plane" size="2 2 0.05" material="grid"/>
+    <body name="table" pos="0.55 0 0.4">
+      <geom name="table_top" type="box" size="0.35 0.3 0.02" material="table"/>
+      <site name="bin_site" pos="0.15 0.18 0.03" size="0.04" rgba="0.1 0.1 0.1 0.4"/>
+    </body>
+
+    <!-- Placeholder torso + right arm (7 DoF) + parallel gripper. Swap for TienKung URDF. -->
+    <body name="torso" pos="0 0 0.75">
+      <geom type="box" size="0.12 0.08 0.18" rgba="0.4 0.4 0.45 1"/>
+      <body name="r_shoulder" pos="0.12 0 0.12">
+        <joint name="r_shoulder_pitch" type="hinge" axis="0 1 0" range="-2.5 2.5"/>
+        <geom type="capsule" fromto="0 0 0 0.18 0 0" size="0.03"/>
+        <body name="r_elbow" pos="0.18 0 0">
+          <joint name="r_elbow" type="hinge" axis="0 1 0" range="-2.4 0.1"/>
+          <geom type="capsule" fromto="0 0 0 0.16 0 0" size="0.025"/>
+          <body name="r_wrist" pos="0.16 0 0">
+            <joint name="r_wrist_roll" type="hinge" axis="1 0 0" range="-1.5 1.5"/>
+            <geom type="sphere" size="0.03" rgba="0.5 0.5 0.55 1"/>
+            <body name="r_gripper_base" pos="0.04 0 0">
+              <joint name="r_gripper" type="slide" axis="0 1 0" range="0 0.04"/>
+              <geom name="finger_l" type="box" size="0.015 0.01 0.03" pos="0 0.02 0" rgba="0.2 0.2 0.2 1"/>
+              <geom name="finger_r" type="box" size="0.015 0.01 0.03" pos="0 -0.02 0" rgba="0.2 0.2 0.2 1"/>
+              <camera name="wrist_cam" pos="0 0 0.05" xyaxes="0 -1 0 0 0 1" fovy="60"/>
+              <site name="ee_site" pos="0.02 0 0" size="0.01" rgba="0 1 0 0.5"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <camera name="primary" pos="1.1 -0.6 1.1" xyaxes="0.7 0.7 0 -0.35 0.35 0.87" fovy="50"/>
+
+    <body name="obj_red" pos="0.55 -0.05 0.48">
+      <freejoint/>
+      <geom type="box" size="0.025 0.025 0.025" material="red" mass="0.05"/>
+    </body>
+    <body name="obj_blue" pos="0.60 0.05 0.48">
+      <freejoint/>
+      <geom type="cylinder" size="0.02 0.04" material="blue" mass="0.06"/>
+    </body>
+    <body name="obj_yellow" pos="0.48 0.08 0.48">
+      <freejoint/>
+      <geom type="box" size="0.03 0.02 0.02" material="yellow" mass="0.04"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="act_r_shoulder_pitch" joint="r_shoulder_pitch" kp="80"/>
+    <position name="act_r_elbow" joint="r_elbow" kp="60"/>
+    <position name="act_r_wrist_roll" joint="r_wrist_roll" kp="40"/>
+    <position name="act_r_gripper" joint="r_gripper" kp="100"/>
+  </actuator>
+
+  <sensor>
+    <framepos name="ee_pos" objtype="site" objname="ee_site"/>
+    <framequat name="ee_quat" objtype="site" objname="ee_site"/>
+  </sensor>
+</mujoco>

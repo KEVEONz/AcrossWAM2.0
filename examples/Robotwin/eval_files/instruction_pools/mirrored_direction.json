@@ -1,0 +1,19 @@
+{
+  "_comment": "Mirrored-direction probe. Each task receives its sibling task's instruction templates verbatim, so wording, length and vocabulary stay exactly in-distribution and the single word naming the target side is the only thing that changed. `place_a2b_left`'s success checker still requires a left placement, so a policy that follows the instruction must fail here, while a policy that infers the task from the scene keeps its baseline score. Templates deliberately avoid the {a} arm placeholder, which is optional in RoboTwin's episode_info.",
+
+  "place_a2b_left": [
+    "Place {A} on the right of {B}.",
+    "Position {A} to the right of {B}.",
+    "Put {A} to the right of {B}.",
+    "Set {A} on the right side of {B}.",
+    "Move {A} to the right of {B}."
+  ],
+
+  "place_a2b_right": [
+    "Place {A} on the left of {B}.",
+    "Position {A} to the left of {B}.",
+    "Put {A} to the left of {B}.",
+    "Set {A} on the left side of {B}.",
+    "Move {A} to the left of {B}."
+  ]
+}

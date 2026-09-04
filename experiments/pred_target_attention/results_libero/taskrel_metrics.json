@@ -1,0 +1,14 @@
+{
+  "direct": {
+    "relevance_vs_goalresidual": 0.6276907324790955,
+    "relevance_vs_immediate": 0.7620615363121033
+  },
+  "flow": {
+    "relevance_vs_goalresidual": 0.5943779349327087,
+    "relevance_vs_immediate": 0.8028039932250977
+  },
+  "residual": {
+    "relevance_vs_goalresidual": 0.8781349658966064,
+    "relevance_vs_immediate": 0.5701331496238708
+  }
+}

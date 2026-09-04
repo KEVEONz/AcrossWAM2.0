@@ -1,0 +1,28 @@
+name: acrossvam1_dit
+mode: offline_cache
+schema_version: across-world/2.0
+task_profile: robot_video_prediction
+
+cache:
+  root: null
+  index_key: [dataset, episode_id, frame_index, camera_id, target_timestamp]
+  require_inference_inputs_only: true
+  require_checkpoint_hashes: true
+
+request:
+  num_samples: 1
+  return_video_latents: false
+  return_rgb: false
+  return_motion_structure: false
+
+adapter:
+  canonical_input_dim: 512
+  world_dim: 512
+  num_world_tokens: 64
+  sample_aggregation: mean
+
+fallback:
+  provider: native_lawam
+  on_missing_cache: true
+  on_schema_mismatch: false
+

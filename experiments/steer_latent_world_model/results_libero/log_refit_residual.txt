@@ -1,0 +1,20 @@
+Loading LIBERO banks ...
+[LiberoPhaseBank/train] episodes=384 phase-samples=464 objects=10
+[LiberoPhaseBank/val] episodes=195 phase-samples=240 objects=10
+object-swap eval examples: 45
+
+==== LIBERO training residual (Horizon residual (ours)) ====
+[residual] ep  5 loss 0.0004 mse 0.0005 loc_acc 0.822 (A 1.000/B 0.644) swap 1.000
+[residual] ep 10 loss 0.0004 mse 0.0005 loc_acc 0.933 (A 1.000/B 0.867) swap 1.000
+[residual] ep 15 loss 0.0003 mse 0.0005 loc_acc 0.911 (A 1.000/B 0.822) swap 1.000
+[residual] ep 20 loss 0.0002 mse 0.0005 loc_acc 0.878 (A 1.000/B 0.756) swap 1.000
+[residual] ep 25 loss 0.0001 mse 0.0005 loc_acc 0.933 (A 1.000/B 0.867) swap 1.000
+[residual] ep 30 loss 0.0002 mse 0.0005 loc_acc 0.900 (A 1.000/B 0.800) swap 1.000
+[residual] ep 35 loss 0.0001 mse 0.0005 loc_acc 0.922 (A 1.000/B 0.844) swap 1.000
+[residual] ep 40 loss 0.0001 mse 0.0005 loc_acc 0.911 (A 1.000/B 0.822) swap 1.000
+[residual] ep 45 loss 0.0001 mse 0.0005 loc_acc 0.911 (A 1.000/B 0.822) swap 1.000
+[residual] ep 50 loss 0.0001 mse 0.0005 loc_acc 0.922 (A 1.000/B 0.844) swap 1.000
+[residual] ep 55 loss 0.0001 mse 0.0005 loc_acc 0.922 (A 1.000/B 0.844) swap 1.000
+[residual] ep 60 loss 0.0001 mse 0.0005 loc_acc 0.911 (A 1.000/B 0.822) swap 1.000
+[residual] done 723.5s final mse 0.0005 loc {'loc_acc': 0.9111111111111111, 'loc_acc_A': 1.0, 'loc_acc_B': 0.8222222222222222, 'swap_consistency': 1.0}
+Saved records.

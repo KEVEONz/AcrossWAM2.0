@@ -1,0 +1,86 @@
+{
+  "run_a": "results/eval_runs/libero/libero_sft_self/20260719_185241_official",
+  "run_b": "results/eval_runs/libero/libero_qwen35_0p8b_sft/20260809_160827_official",
+  "label_a": "qwen3_vl_2b",
+  "label_b": "qwen35_0p8b",
+  "suites": [
+    {
+      "suite": "libero_10",
+      "paired_episodes": 500,
+      "success_a": 483,
+      "success_b": 475,
+      "rate_a": 0.966,
+      "rate_b": 0.95,
+      "delta": -0.016,
+      "a_only": 22,
+      "b_only": 14,
+      "mcnemar_p": 0.2429849540349096
+    },
+    {
+      "suite": "libero_object",
+      "paired_episodes": 500,
+      "success_a": 496,
+      "success_b": 497,
+      "rate_a": 0.992,
+      "rate_b": 0.994,
+      "delta": 0.002,
+      "a_only": 2,
+      "b_only": 3,
+      "mcnemar_p": 1.0
+    },
+    {
+      "suite": "libero_goal",
+      "paired_episodes": 500,
+      "success_a": 484,
+      "success_b": 484,
+      "rate_a": 0.968,
+      "rate_b": 0.968,
+      "delta": 0.0,
+      "a_only": 15,
+      "b_only": 15,
+      "mcnemar_p": 1.0
+    },
+    {
+      "suite": "libero_spatial",
+      "paired_episodes": 500,
+      "success_a": 497,
+      "success_b": 493,
+      "rate_a": 0.994,
+      "rate_b": 0.986,
+      "delta": -0.008,
+      "a_only": 7,
+      "b_only": 3,
+      "mcnemar_p": 0.34375
+    }
+  ],
+  "pooled": {
+    "suite": "POOLED",
+    "paired_episodes": 2000,
+    "success_a": 1960,
+    "success_b": 1949,
+    "rate_a": 0.98,
+    "rate_b": 0.9745,
+    "delta": -0.0055,
+    "a_only": 46,
+    "b_only": 35,
+    "mcnemar_p": 0.26641230967132035
+  },
+  "unmatched": {
+    "libero_10": {
+      "qwen3_vl_2b": 0,
+      "qwen35_0p8b": 0
+    },
+    "libero_object": {
+      "qwen3_vl_2b": 0,
+      "qwen35_0p8b": 0
+    },
+    "libero_goal": {
+      "qwen3_vl_2b": 0,
+      "qwen35_0p8b": 0
+    },
+    "libero_spatial": {
+      "qwen3_vl_2b": 0,
+      "qwen35_0p8b": 0
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "prediction": {
+    "direct": {
+      "mse_1step": 0.01090677898151405,
+      "cos_1step": 0.963333987828457,
+      "mse_Hstep": 0.038199961467674286,
+      "cos_Hstep": 0.8704089504299741
+    },
+    "flow": {
+      "mse_1step": 0.009606361868932392,
+      "cos_1step": 0.9677168094750607,
+      "mse_Hstep": 0.04098143185855764,
+      "cos_Hstep": 0.8631179332733154
+    },
+    "residual": {
+      "mse_1step": 0.010164913072279005,
+      "cos_1step": 0.9655878309047583,
+      "mse_Hstep": 0.02354045816217408,
+      "cos_Hstep": 0.9196470361767393
+    }
+  },
+  "attention": {
+    "direct": {
+      "attn_entropy": 0.9952425956726074,
+      "attn_corr_immediate": -0.30831655859947205,
+      "attn_corr_longhorizon": -0.2573275864124298,
+      "attn_corr_anticipation": -0.09348703175783157,
+      "attn_overlap_immediate": 0.10024350136518478,
+      "attn_overlap_longhorizon": 0.14993040263652802,
+      "attn_overlap_anticipation": 0.2199675291776657
+    },
+    "flow": {
+      "attn_entropy": 0.9787582755088806,
+      "attn_corr_immediate": 0.7082287073135376,
+      "attn_corr_longhorizon": 0.6547405123710632,
+      "attn_corr_anticipation": 0.2918155789375305,
+      "attn_overlap_immediate": 0.7553339004516602,
+      "attn_overlap_longhorizon": 0.6523268222808838,
+      "attn_overlap_anticipation": 0.459241658449173
+    },
+    "residual": {
+      "attn_entropy": 0.9737151265144348,
+      "attn_corr_immediate": 0.34069713950157166,
+      "attn_corr_longhorizon": 0.46922406554222107,
+      "attn_corr_anticipation": 0.3154347836971283,
+      "attn_overlap_immediate": 0.4685373604297638,
+      "attn_overlap_longhorizon": 0.5344387888908386,
+      "attn_overlap_anticipation": 0.47644171118736267
+    }
+  },
+  "n_params": {
+    "direct": 7913472,
+    "flow": 7913472,
+    "residual": 7913472
+  },
+  "config": {
+    "dataset": "libero",
+    "num_train_episodes": 40,
+    "num_val_episodes": 8,
+    "max_frames_per_episode": 180,
+    "frame_stride": 4,
+    "max_horizon": 12,
+    "d_model": 384,
+    "n_layers": 4,
+    "n_heads": 6,
+    "mlp_ratio": 4.0,
+    "dropout": 0.0,
+    "epochs": 40,
+    "batch_size": 128,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "warmup_frac": 0.1,
+    "seed": 0,
+    "device": "cuda",
+    "variants": [
+      "direct",
+      "flow",
+      "residual"
+    ]
+  }
+}

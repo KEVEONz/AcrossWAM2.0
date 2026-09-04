@@ -1,0 +1,20 @@
+Loading LIBERO rollout banks ...
+[LiberoRolloutBank/train] episodes=384 early-pos=3087 late-pos=6813 single=304 objects=10
+[LiberoRolloutBank/val] episodes=195 early-pos=1594 late-pos=3507 single=150 objects=10
+object-swap eval examples: 45
+
+==== LIBERO rollout training flow (Frame-difference (flow)) ====
+[flow] ep  5 loss 0.0080 rollout_mse 0.0375 loc_acc 0.522 (A 0.844/B 0.200) swap 0.622
+[flow] ep 10 loss 0.0066 rollout_mse 0.0281 loc_acc 0.511 (A 0.867/B 0.156) swap 0.489
+[flow] ep 15 loss 0.0058 rollout_mse 0.0256 loc_acc 0.500 (A 0.800/B 0.200) swap 0.200
+[flow] ep 20 loss 0.0052 rollout_mse 0.0262 loc_acc 0.489 (A 0.822/B 0.156) swap 0.200
+[flow] ep 25 loss 0.0048 rollout_mse 0.0208 loc_acc 0.489 (A 0.756/B 0.222) swap 0.267
+[flow] ep 30 loss 0.0045 rollout_mse 0.0215 loc_acc 0.500 (A 0.778/B 0.222) swap 0.289
+[flow] ep 35 loss 0.0042 rollout_mse 0.0223 loc_acc 0.500 (A 0.756/B 0.244) swap 0.244
+[flow] ep 40 loss 0.0041 rollout_mse 0.0200 loc_acc 0.511 (A 0.778/B 0.244) swap 0.267
+[flow] ep 45 loss 0.0040 rollout_mse 0.0214 loc_acc 0.500 (A 0.756/B 0.244) swap 0.267
+[flow] ep 50 loss 0.0038 rollout_mse 0.0212 loc_acc 0.489 (A 0.756/B 0.222) swap 0.267
+[flow] ep 55 loss 0.0038 rollout_mse 0.0211 loc_acc 0.478 (A 0.756/B 0.200) swap 0.267
+[flow] ep 60 loss 0.0038 rollout_mse 0.0211 loc_acc 0.478 (A 0.756/B 0.200) swap 0.267
+[flow] done 720.8s rollout_mse 0.0211 loc {'loc_acc': 0.4777777777777778, 'loc_acc_A': 0.7555555555555555, 'loc_acc_B': 0.2, 'swap_consistency': 0.26666666666666666}
+Saved rollout records.

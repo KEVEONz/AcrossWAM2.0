@@ -1,0 +1,159 @@
+% [核心工作] RT-2 将机器人动作表示为视觉语言模型中的 token，系统化提出 VLA 范式。
+% [引用原因] Introduction/Related Work：视觉语言预训练迁移到机器人动作生成的代表路线。
+@misc{brohan2023rt2,
+  title={{RT-2}: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control},
+  author={Brohan, Anthony and Brown, Noah and Carbajal, Justice and Chebotar, Yevgen and Chen, Xi and others},
+  year={2023}, eprint={2307.15818}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2307.15818}}
+
+% [核心工作] OpenVLA 是在 970k 真实机器人演示上训练的 7B 开源 VLA。
+% [引用原因] Introduction/Related Work：作为开放通用 VLA 主干和强基线。
+@misc{kim2024openvla,
+  title={{OpenVLA}: An Open-Source Vision-Language-Action Model},
+  author={Kim, Moo Jin and Pertsch, Karl and Karamcheti, Siddharth and Xiao, Ted and Balakrishna, Ashwin and others},
+  year={2024}, eprint={2406.09246}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2406.09246}}
+
+% [核心工作] OpenVLA-OFT 给出提升 VLA 微调速度与 LIBERO 成功率的优化方案。
+% [引用原因] Experiments：作为 LIBERO 上的强 VLA 基线。
+@misc{kim2025openvlaoft,
+  title={{OpenVLA-OFT}: Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success},
+  author={Kim, Moo Jin and Finn, Chelsea and Liang, Percy},
+  year={2025}, eprint={2502.19645}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2502.19645}}
+
+% [核心工作] Octo 在 Open X-Embodiment 的 800k 轨迹上训练通用 Transformer 机器人策略。
+% [引用原因] Introduction/Related Work：说明跨机器人通用策略与可适配主干的发展。
+@misc{octo2024,
+  title={Octo: An Open-Source Generalist Robot Policy},
+  author={{Octo Model Team} and Ghosh, Dibya and Walke, Homer and Pertsch, Karl and Black, Kevin and others},
+  year={2024}, eprint={2405.12213}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2405.12213}}
+
+% [核心工作] Open X-Embodiment 汇集多机构、多机器人数据并训练 RT-X 跨机器人策略。
+% [引用原因] Related Work：支撑异构机器人数据和通用策略训练背景。
+@misc{openx2023,
+  title={Open {X-E}mbodiment: Robotic Learning Datasets and {RT-X} Models},
+  author={{Open X-Embodiment Collaboration}},
+  year={2023}, eprint={2310.08864}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2310.08864}}
+
+% [核心工作] ACT 通过 Transformer 预测动作块，缓解高精度模仿学习中的误差累积。
+% [引用原因] Related Work/Method：说明 ACT Queries 与动作分块的来源和动机。
+@misc{zhao2023act,
+  title={Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware},
+  author={Zhao, Tony Z. and Kumar, Vikash and Levine, Sergey and Finn, Chelsea},
+  year={2023}, eprint={2304.13705}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2304.13705}}
+
+% [核心工作] pi_0 在预训练 VLM 上构建 flow matching 动作专家以生成连续控制。
+% [引用原因] Introduction/Related Work/Experiments：连续动作设计来源与强 VLA 基线。
+@misc{black2024pi0,
+  title={{${\pi}_0$}: A Vision-Language-Action Flow Model for General Robot Control},
+  author={Black, Kevin and Brown, Noah and Driess, Danny and Esmail, Adnan and Equi, Michael and others},
+  year={2024}, eprint={2410.24164}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2410.24164}}
+
+% [核心工作] Flow Matching 以条件概率路径上的向量场回归训练连续归一化流。
+% [引用原因] Introduction/Method：给出动作专家训练目标的理论与算法来源。
+@inproceedings{lipman2023flow,
+  title={Flow Matching for Generative Modeling},
+  author={Lipman, Yaron and Chen, Ricky T. Q. and Ben-Hamu, Heli and Nickel, Maximilian and Le, Matt},
+  booktitle={International Conference on Learning Representations}, year={2023},
+  url={https://arxiv.org/abs/2210.02747}}
+
+% [核心工作] DiT 以 Transformer 替代 U-Net 建模扩散过程并展示良好扩展性。
+% [引用原因] Introduction/Method：flow-matching 动作专家采用 Transformer 骨干的依据。
+@inproceedings{peebles2023dit,
+  title={Scalable Diffusion Models with Transformers},
+  author={Peebles, William and Xie, Saining},
+  booktitle={IEEE/CVF International Conference on Computer Vision}, year={2023},
+  url={https://arxiv.org/abs/2212.09748}}
+
+% [核心工作] Genie 从无动作标注视频中学习潜在动作并生成可交互环境。
+% [引用原因] Related Work：利用视觉转移学习潜在控制变量的代表方法。
+@misc{bruce2024genie,
+  title={Genie: Generative Interactive Environments},
+  author={Bruce, Jake and Dennis, Michael and Edwards, Ashley and Parker-Holder, Jack and Shi, Yuge and others},
+  year={2024}, eprint={2402.15391}, archivePrefix={arXiv}, primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2402.15391}}
+
+% [核心工作] LAPA 以 VQ-VAE 潜在动作从无动作标注视频预训练 VLA。
+% [引用原因] Related Work：对比使用潜在动作本身与本文保留前向解码器的路线。
+@inproceedings{ye2025lapa,
+  title={Latent Action Pretraining from Videos},
+  author={Ye, Seonghyeon and Jang, Joel and Jeon, Byeongguk and Joo, Sejune and Yang, Jianwei and others},
+  booktitle={International Conference on Learning Representations}, year={2025},
+  url={https://arxiv.org/abs/2410.11758}}
+
+% [核心工作] UniVLA 学习面向任务的跨具身潜在动作，并从人类与机器人视频迁移。
+% [引用原因] Related Work/Experiments：潜在动作 VLA 的代表和 LIBERO 比较对象。
+@inproceedings{bu2025univla,
+  title={{UniVLA}: Learning to Act Anywhere with Task-Centric Latent Actions},
+  author={Bu, Qingwen and Yang, Yanting and Cai, Jisong and Gao, Shenyuan and Ren, Guanghui and others},
+  booktitle={Robotics: Science and Systems}, year={2025},
+  url={https://arxiv.org/abs/2505.06111}}
+
+% [核心工作] WorldVLA 在单一自回归框架中联合动作生成与未来图像世界建模。
+% [引用原因] Introduction/Related Work：作为像素/生成式世界动作模型的直接对照。
+@misc{cen2025worldvla,
+  title={{WorldVLA}: Towards Autoregressive Action World Model},
+  author={Cen, Jun and Yu, Chaohui and Yuan, Hangjie and Jiang, Yuming and Huang, Siteng and others},
+  year={2025}, eprint={2506.21539}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2506.21539}}
+
+% [核心工作] LaWAM 在冻结视觉特征空间预测潜在视觉子目标并用于动作生成。
+% [引用原因] Introduction/Related Work/Experiments：说明技术谱系及已验证结果和协议来源。
+@misc{chen2026lawam,
+  title={{LaWAM}: Latent World Action Models for Efficient Dynamics-Aware Robot Policies},
+  author={Chen, Jialei and Wang, Kai and Chen, Kang and Chen, Shuaihang and Gao, Feng and Tang, Wenhao and Li, Zhiyuan and Liu, Weilin and Yao, Zhuyu and Li, Boxun and Xu, Yuanbo and Yu, Chao},
+  year={2026}, eprint={2606.15768}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2606.15768}}
+
+% [核心工作] DINOv3 通过大规模自监督训练获得高质量、稳定的稠密视觉特征。
+% [引用原因] Introduction/Method：作为阶段一冻结视觉特征空间的依据。
+@misc{simeoni2025dinov3,
+  title={{DINOv3}},
+  author={Sim{\'e}oni, Oriane and Vo, Huy V. and Seitzer, Maximilian and Baldassarre, Federico and Oquab, Maxime and others},
+  year={2025}, eprint={2508.10104}, archivePrefix={arXiv}, primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2508.10104}}
+
+% [核心工作] Qwen3-VL 提供长上下文、多图像/视频理解和加强的时空位置建模。
+% [引用原因] Method：说明当前验证的视觉语言主干家族。
+@misc{bai2025qwen3vl,
+  title={{Qwen3-VL} Technical Report},
+  author={Bai, Shuai and Cai, Yuxuan and Chen, Ruizhe and Chen, Keqin and Chen, Xionghui and others},
+  year={2025}, eprint={2511.21631}, archivePrefix={arXiv}, primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2511.21631}}
+
+% [核心工作] LIBERO 提供四类知识迁移套件与远程操作演示，用于终身机器人操作评估。
+% [引用原因] Experiments：定义单臂模拟基准、任务套件和成功率协议。
+@misc{liu2023libero,
+  title={{LIBERO}: Benchmarking Knowledge Transfer for Lifelong Robot Learning},
+  author={Liu, Bo and Zhu, Yifeng and Gao, Chongkai and Feng, Yihao and Liu, Qiang and Zhu, Yuke and Stone, Peter},
+  year={2023}, eprint={2306.03310}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2306.03310}}
+
+% [核心工作] RoboTwin 2.0 提供强域随机化的可扩展双臂操作数据生成与 50 任务评测。
+% [引用原因] Experiments：定义双臂清洁/随机化场景基准。
+@misc{chen2025robotwin,
+  title={{RoboTwin} 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation},
+  author={Chen, Tianxing and Chen, Zanxin and Chen, Baijun and Cai, Zijian and Liu, Yibin and others},
+  year={2025}, eprint={2506.18088}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2506.18088}}
+
+% [核心工作] Cosmos-Policy 将预训练视频模型微调用于视觉运动控制和规划。
+% [引用原因] Experiments：作为高性能、较高延迟的像素空间 WAM 基线。
+@misc{kim2026cosmospolicy,
+  title={Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning},
+  author={Kim, Moo Jin and Gao, Yihuai and Lin, Tsung-Yi and Lin, Yen-Chen and Ge, Yunhao and others},
+  year={2026}, eprint={2601.16163}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2601.16163}}
+
+% [核心工作] LingBot-VA 研究用于机器人控制的因果视频世界建模。
+% [引用原因] Experiments：作为 LIBERO、RoboTwin 与真实机器人上的像素 WAM 基线。
+@misc{li2026causalworld,
+  title={Causal World Modeling for Robot Control},
+  author={Li, Lin and Zhang, Qihang and Luo, Yiming and Yang, Shuai and Wang, Ruilin and others},
+  year={2026}, eprint={2601.21998}, archivePrefix={arXiv}, primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2601.21998}}

@@ -1,0 +1,37 @@
+Loading latent banks ...
+train anchors: single=7040 horizon=5280  val horizon=1056
+
+==== training direct (Direct next-frame) ====
+[direct] ep  5 loss 0.0212 mse1 0.0206 cos1 0.9312 mseH 0.0389 cosH 0.8632
+[direct] ep 10 loss 0.0133 mse1 0.0142 cos1 0.9522 mseH 0.0373 cosH 0.8711
+[direct] ep 15 loss 0.0111 mse1 0.0123 cos1 0.9585 mseH 0.0376 cosH 0.8710
+[direct] ep 20 loss 0.0100 mse1 0.0117 cos1 0.9608 mseH 0.0380 cosH 0.8706
+[direct] ep 25 loss 0.0094 mse1 0.0112 cos1 0.9622 mseH 0.0383 cosH 0.8699
+[direct] ep 30 loss 0.0090 mse1 0.0110 cos1 0.9630 mseH 0.0380 cosH 0.8707
+[direct] ep 35 loss 0.0088 mse1 0.0109 cos1 0.9633 mseH 0.0382 cosH 0.8704
+[direct] ep 40 loss 0.0088 mse1 0.0109 cos1 0.9633 mseH 0.0382 cosH 0.8704
+[direct] done in 749.5s  final {'mse_1step': 0.01090677898151405, 'cos_1step': 0.963333987828457, 'mse_Hstep': 0.038199961467674286, 'cos_Hstep': 0.8704089504299741}
+
+==== training flow (Frame-difference (flow)) ====
+[flow] ep  5 loss 0.0107 mse1 0.0110 cos1 0.9629 mseH 0.0419 cosH 0.8603
+[flow] ep 10 loss 0.0093 mse1 0.0099 cos1 0.9666 mseH 0.0412 cosH 0.8624
+[flow] ep 15 loss 0.0085 mse1 0.0097 cos1 0.9675 mseH 0.0410 cosH 0.8632
+[flow] ep 20 loss 0.0079 mse1 0.0096 cos1 0.9678 mseH 0.0410 cosH 0.8632
+[flow] ep 25 loss 0.0076 mse1 0.0096 cos1 0.9678 mseH 0.0410 cosH 0.8630
+[flow] ep 30 loss 0.0073 mse1 0.0096 cos1 0.9678 mseH 0.0409 cosH 0.8633
+[flow] ep 35 loss 0.0072 mse1 0.0096 cos1 0.9677 mseH 0.0410 cosH 0.8632
+[flow] ep 40 loss 0.0071 mse1 0.0096 cos1 0.9677 mseH 0.0410 cosH 0.8631
+[flow] done in 747.9s  final {'mse_1step': 0.009606361868932392, 'cos_1step': 0.9677168094750607, 'mse_Hstep': 0.04098143185855764, 'cos_Hstep': 0.8631179332733154}
+
+==== training residual (Horizon residual (ours)) ====
+[residual] ep  5 loss 0.0236 mse1 0.0119 cos1 0.9598 mseH 0.0312 cosH 0.8913
+[residual] ep 10 loss 0.0192 mse1 0.0112 cos1 0.9617 mseH 0.0269 cosH 0.9068
+[residual] ep 15 loss 0.0173 mse1 0.0109 cos1 0.9630 mseH 0.0254 cosH 0.9125
+[residual] ep 20 loss 0.0161 mse1 0.0105 cos1 0.9643 mseH 0.0248 cosH 0.9149
+[residual] ep 25 loss 0.0152 mse1 0.0103 cos1 0.9651 mseH 0.0239 cosH 0.9184
+[residual] ep 30 loss 0.0146 mse1 0.0102 cos1 0.9654 mseH 0.0237 cosH 0.9189
+[residual] ep 35 loss 0.0143 mse1 0.0102 cos1 0.9656 mseH 0.0235 cosH 0.9196
+[residual] ep 40 loss 0.0142 mse1 0.0102 cos1 0.9656 mseH 0.0235 cosH 0.9196
+[residual] done in 563.9s  final {'mse_1step': 0.010164913072279005, 'cos_1step': 0.9655878309047583, 'mse_Hstep': 0.02354045816217408, 'cos_Hstep': 0.9196470361767393}
+
+Saved -> /9950backfile/zhangyafei/LaWAM/experiments/pred_target_attention/results_libero/train_records.json

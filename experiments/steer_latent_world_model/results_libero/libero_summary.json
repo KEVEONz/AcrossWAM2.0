@@ -1,0 +1,88 @@
+{
+  "grounding": {
+    "direct": {
+      "gate0.0": {
+        "loc_acc": 0.5,
+        "loc_acc_A": 0.9777777777777777,
+        "loc_acc_B": 0.022222222222222223,
+        "swap_consistency": 0.0
+      },
+      "gate0.25": {
+        "loc_acc": 0.5,
+        "loc_acc_A": 1.0,
+        "loc_acc_B": 0.0,
+        "swap_consistency": 0.0
+      },
+      "gate0.5": {
+        "loc_acc": 0.5,
+        "loc_acc_A": 1.0,
+        "loc_acc_B": 0.0,
+        "swap_consistency": 0.0
+      },
+      "gate1.0": {
+        "loc_acc": 0.5,
+        "loc_acc_A": 1.0,
+        "loc_acc_B": 0.0,
+        "swap_consistency": 0.9777777777777777
+      }
+    },
+    "flow": {
+      "gate0.0": {
+        "loc_acc": 0.5,
+        "loc_acc_A": 0.9777777777777777,
+        "loc_acc_B": 0.022222222222222223,
+        "swap_consistency": 0.0
+      },
+      "gate0.25": {
+        "loc_acc": 0.5222222222222223,
+        "loc_acc_A": 0.9333333333333333,
+        "loc_acc_B": 0.1111111111111111,
+        "swap_consistency": 0.9777777777777777
+      },
+      "gate0.5": {
+        "loc_acc": 0.5888888888888889,
+        "loc_acc_A": 0.9777777777777777,
+        "loc_acc_B": 0.2,
+        "swap_consistency": 1.0
+      },
+      "gate1.0": {
+        "loc_acc": 0.7111111111111111,
+        "loc_acc_A": 1.0,
+        "loc_acc_B": 0.4222222222222222,
+        "swap_consistency": 1.0
+      }
+    },
+    "residual": {
+      "gate0.0": {
+        "loc_acc": 0.5,
+        "loc_acc_A": 0.6888888888888889,
+        "loc_acc_B": 0.3111111111111111,
+        "swap_consistency": 0.0
+      },
+      "gate0.25": {
+        "loc_acc": 0.5777777777777777,
+        "loc_acc_A": 0.8222222222222222,
+        "loc_acc_B": 0.3333333333333333,
+        "swap_consistency": 0.8888888888888888
+      },
+      "gate0.5": {
+        "loc_acc": 0.7444444444444445,
+        "loc_acc_A": 1.0,
+        "loc_acc_B": 0.4888888888888889,
+        "swap_consistency": 0.9777777777777777
+      },
+      "gate1.0": {
+        "loc_acc": 0.9111111111111111,
+        "loc_acc_A": 1.0,
+        "loc_acc_B": 0.8222222222222222,
+        "swap_consistency": 1.0
+      }
+    }
+  },
+  "phase_mse": {
+    "direct": 0.0012641669673030265,
+    "flow": 5.331832312549523e-06,
+    "residual": 0.0005232481453276705
+  },
+  "n_examples": 45
+}

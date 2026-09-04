@@ -1,0 +1,20 @@
+Loading LIBERO banks ...
+[LiberoPhaseBank/train] episodes=384 phase-samples=464 objects=10
+[LiberoPhaseBank/val] episodes=195 phase-samples=240 objects=10
+object-swap eval examples: 45
+
+==== LIBERO training flow (Frame-difference (flow)) ====
+[flow] ep  5 loss 0.0000 mse 0.0000 loc_acc 0.500 (A 1.000/B 0.000) swap 1.000
+[flow] ep 10 loss 0.0000 mse 0.0000 loc_acc 0.500 (A 1.000/B 0.000) swap 1.000
+[flow] ep 15 loss 0.0000 mse 0.0000 loc_acc 0.778 (A 1.000/B 0.556) swap 1.000
+[flow] ep 20 loss 0.0000 mse 0.0000 loc_acc 0.911 (A 1.000/B 0.822) swap 0.978
+[flow] ep 25 loss 0.0000 mse 0.0000 loc_acc 0.500 (A 0.978/B 0.022) swap 1.000
+[flow] ep 30 loss 0.0000 mse 0.0000 loc_acc 0.500 (A 1.000/B 0.000) swap 1.000
+[flow] ep 35 loss 0.0000 mse 0.0000 loc_acc 0.500 (A 1.000/B 0.000) swap 1.000
+[flow] ep 40 loss 0.0000 mse 0.0000 loc_acc 0.667 (A 1.000/B 0.333) swap 1.000
+[flow] ep 45 loss 0.0000 mse 0.0000 loc_acc 0.678 (A 0.978/B 0.378) swap 1.000
+[flow] ep 50 loss 0.0000 mse 0.0000 loc_acc 0.689 (A 1.000/B 0.378) swap 1.000
+[flow] ep 55 loss 0.0000 mse 0.0000 loc_acc 0.700 (A 1.000/B 0.400) swap 1.000
+[flow] ep 60 loss 0.0000 mse 0.0000 loc_acc 0.711 (A 1.000/B 0.422) swap 1.000
+[flow] done 720.6s final mse 0.0000 loc {'loc_acc': 0.7111111111111111, 'loc_acc_A': 1.0, 'loc_acc_B': 0.4222222222222222, 'swap_consistency': 1.0}
+Saved records.
