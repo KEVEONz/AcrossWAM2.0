@@ -1,0 +1,472 @@
+{
+  "train": {
+    "labels": 2526,
+    "dirs_present": 2526,
+    "usable_9_frames": 2419,
+    "short_or_missing": [
+      {
+        "clip_id": "train_video_0088___01_franka___training_00273_2023-07-12_0011_right_clip_00035_00095",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0090___01_franka___training_00274_2023-07-12_0012_right_clip_00040_00075",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_0138___01_franka___training_00415_2023-07-14_0042_left_clip_00030_00230",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0272___01_franka___training_00775_2023-07-23_0013_right_clip_00294_00319",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_0304___01_franka___training_00854_2023-07-26_0025_left_clip_00045_00210",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0385___01_franka___training_01062_2023-07-27_0133_left_clip_00000_00084",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0386___01_franka___training_01064_2023-07-27_0135_right_clip_00026_00137",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0396___01_franka___training_01080_2023-07-27_0151_right_clip_00016_00105",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0403___01_franka___training_01099_2023-07-27_0170_left_clip_00014_00102",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0410___01_franka___training_01114_2023-07-27_0185_left_clip_00018_00093",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0416___01_franka___training_01122_2023-07-27_0193_left_clip_00016_00090",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0426___01_franka___training_01143_2023-07-27_0214_left_clip_00010_00066",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_0427___01_franka___training_01146_2023-07-27_0217_right_clip_00012_00074",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0483___01_franka___training_01275_2023-08-17_0035_left_clip_00028_00097",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0494___01_franka___training_01329_2023-08-17_0089_right_clip_00022_00089",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_0499___01_franka___training_01349_2023-08-18_0006_left_clip_00018_00084",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_0508___01_franka___training_01374_2023-08-18_0031_right_clip_00020_00084",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0514___01_franka___training_01472_2023-08-18_0129_right_clip_00012_00061",
+        "frames": 3
+      },
+      {
+        "clip_id": "train_video_0515___01_franka___training_01475_2023-08-18_0132_right_clip_00012_00075",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0516___01_franka___training_01476_2023-08-18_0133_left_clip_00020_00090",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0517___01_franka___training_01477_2023-08-18_0134_left_clip_00016_00067",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0520___01_franka___training_01484_2023-08-18_0141_left_clip_00018_00079",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0551___01_franka___training_01566_2023-09-02_0004_right_clip_00028_00232",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_0615___01_franka___training_01814_2023-09-04_0032_left_clip_00046_00251",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0673___01_franka___training_02105_2023-10-13_0048_right_clip_00034_00083",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0699___01_franka___training_02173_2023-10-13_0116_right_clip_00018_00079",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0830___01_franka___training_02579_2023-10-21_0055_left_clip_00020_00110",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_0843___01_franka___training_02598_2023-10-21_0074_left_clip_00016_00124",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0894___01_franka___training_02720_2023-10-21_0196_left_clip_00016_00103",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0899___01_franka___training_02739_2023-10-27_0013_left_clip_00012_00076",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0900___01_franka___training_02740_2023-10-27_0014_right_clip_00020_00078",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0903___01_franka___training_02743_2023-10-27_0017_right_clip_00018_00081",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0906___01_franka___training_02745_2023-10-27_0019_right_clip_00016_00077",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0907___01_franka___training_02751_2023-10-27_0025_left_clip_00012_00066",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0908___01_franka___training_02752_2023-10-27_0026_right_clip_00012_00074",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0910___01_franka___training_02756_2023-10-27_0030_right_clip_00018_00066",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0911___01_franka___training_02757_2023-10-27_0031_right_clip_00012_00069",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0913___01_franka___training_02759_2023-10-27_0033_left_clip_00022_00078",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0914___01_franka___training_02760_2023-10-27_0034_right_clip_00018_00073",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_0917___01_franka___training_02762_2023-10-27_0036_right_clip_00016_00072",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0918___01_franka___training_02766_2023-10-27_0040_left_clip_00022_00079",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0919___01_franka___training_02769_2023-10-27_0043_right_clip_00004_00065",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_0920___01_franka___training_02770_2023-10-27_0044_right_clip_00010_00072",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0922___01_franka___training_02774_2023-10-27_0048_right_clip_00014_00065",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0923___01_franka___training_02782_2023-10-27_0056_right_clip_00010_00062",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0925___01_franka___training_02789_2023-10-27_0063_left_clip_00040_00098",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0926___01_franka___training_02791_2023-10-27_0065_left_clip_00026_00089",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_0935___01_franka___training_02950_2023-11-03_0023_left_clip_00014_00083",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0937___01_franka___training_02952_2023-11-03_0025_right_clip_00020_00091",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0940___01_franka___training_02968_2023-11-03_0041_left_clip_00014_00088",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0942___01_franka___training_02969_2023-11-03_0042_right_clip_00014_00088",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_0948___01_franka___training_03002_2023-11-03_0075_left_clip_00014_00078",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_0985___01_franka___training_03226_2023-11-07_0016_right_clip_00330_00381",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1017___01_franka___training_03316_2023-11-07_0106_right_clip_00214_00251",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_1030___01_franka___training_03344_2023-11-07_0134_right_clip_00188_00231",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1065___01_franka___training_03414_2023-11-11_0063_right_clip_00146_02910",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_1207___01_franka___training_03758_2023-11-16_0064_right_clip_00728_00752",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_1211___01_franka___training_03772_2023-11-16_0078_left_clip_00829_00857",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_1212___01_franka___training_03773_2023-11-16_0079_left_clip_00094_00142",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1214___01_franka___training_03787_2023-11-16_0093_left_clip_00494_00521",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_1228___01_franka___training_03820_2023-11-16_0126_right_clip_00040_00084",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1229___01_franka___training_03823_2023-11-16_0129_right_clip_00028_00074",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1312___01_franka___training_04019_2023-11-18_0028_left_clip_00060_00100",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_1324___01_franka___training_04053_2023-11-18_0062_left_clip_00154_00202",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1325___01_franka___training_04054_2023-11-18_0063_left_clip_00220_00270",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1338___01_franka___training_04080_2023-11-18_0089_right_clip_00302_00334",
+        "frames": 5
+      },
+      {
+        "clip_id": "train_video_1373___01_franka___training_04144_2023-11-20_0033_left_clip_00359_00395",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_1460___01_franka___training_04330_2023-11-21_0039_left_clip_00082_00122",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_1462___01_franka___training_04332_2023-11-21_0041_left_clip_00070_00098",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_1463___01_franka___training_04335_2023-11-21_0044_right_clip_00056_00103",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1468___01_franka___training_04350_2023-11-21_0059_left_clip_00072_00098",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_1469___01_franka___training_04353_2023-11-21_0062_left_clip_00056_00102",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1474___01_franka___training_04369_2023-11-21_0078_left_clip_00070_00095",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_1484___01_franka___training_04386_2023-11-21_0095_left_clip_00042_00073",
+        "frames": 5
+      },
+      {
+        "clip_id": "train_video_1485___01_franka___training_04386_2023-11-21_0095_right_clip_00054_00075",
+        "frames": 3
+      },
+      {
+        "clip_id": "train_video_1490___01_franka___training_04393_2023-11-21_0102_left_clip_00042_00087",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1491___01_franka___training_04397_2023-11-21_0106_left_clip_00074_00109",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_1721___01_franka___training_04916_2023-11-26_0026_left_clip_00188_00202",
+        "frames": 2
+      },
+      {
+        "clip_id": "train_video_1846___01_franka___training_05186_2023-11-30_0053_left_clip_00190_00242",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1887___01_franka___training_05290_2023-11-30_0157_left_clip_00042_00082",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_1888___01_franka___training_05290_2023-11-30_0157_right_clip_00044_00088",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1899___01_franka___training_05328_2023-12-02_0026_right_clip_00084_00127",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1904___01_franka___training_05342_2023-12-02_0040_left_clip_00050_00092",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1905___01_franka___training_05344_2023-12-02_0042_right_clip_00116_00140",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_1915___01_franka___training_05366_2023-12-02_0064_left_clip_00078_00124",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1921___01_franka___training_05379_2023-12-02_0077_left_clip_00048_00098",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1924___01_franka___training_05383_2023-12-02_0081_left_clip_00044_00132",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1927___01_franka___training_05391_2023-12-02_0089_right_clip_00126_00159",
+        "frames": 5
+      },
+      {
+        "clip_id": "train_video_1928___01_franka___training_05392_2023-12-02_0090_left_clip_00112_00164",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1931___01_franka___training_05402_2023-12-02_0100_left_clip_00036_00080",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1934___01_franka___training_05404_2023-12-02_0102_right_clip_00054_00105",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1935___01_franka___training_05405_2023-12-02_0103_left_clip_00092_00118",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_1954___01_franka___training_05437_2023-12-02_0135_left_clip_00088_00131",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1958___01_franka___training_05444_2023-12-02_0142_right_clip_00084_00113",
+        "frames": 5
+      },
+      {
+        "clip_id": "train_video_1961___01_franka___training_05462_2023-12-02_0160_right_clip_00050_00092",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_1963___01_franka___training_05465_2023-12-02_0163_left_clip_00032_00080",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1974___01_franka___training_05483_2023-12-02_0181_left_clip_00034_00088",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1975___01_franka___training_05484_2023-12-02_0182_right_clip_00036_00082",
+        "frames": 6
+      },
+      {
+        "clip_id": "train_video_1982___01_franka___training_05506_2023-12-02_0204_right_clip_00040_00086",
+        "frames": 7
+      },
+      {
+        "clip_id": "train_video_2001___01_franka___training_05627_2023-12-02_0325_left_clip_00088_00118",
+        "frames": 4
+      },
+      {
+        "clip_id": "train_video_2281___04_mobilealoha___0063___aloha_mobile_cabinet_episode_66",
+        "frames": 5
+      },
+      {
+        "clip_id": "train_video_2292___04_mobilealoha___0217___aloha_mobile_wash_pan_episode_44",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_2335___04_mobilealoha___0646___aloha_static_aloha_screw_driver_compressed_episode_33",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_2451___06_ur5___00411___real_pusht_20230105___videos___50___0",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_2498___07_google_robot___00140___11997933716664847431",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_2499___07_google_robot___00155___12214285097181416635",
+        "frames": 3
+      },
+      {
+        "clip_id": "train_video_2582___11_sawyer___00023___SawyerTowerCreation_mini_dataset___dataset_videos___SawyerTowerCreation_mini___roboturk_day5___10dfa6df9c396ef5bb08bd45c95f0eb1___SawyerTowerCreation___72016_1550895582_75___demo_6___usb_aligned",
+        "frames": 3
+      }
+    ]
+  },
+  "val": {
+    "labels": 106,
+    "dirs_present": 106,
+    "usable_9_frames": 103,
+    "short_or_missing": [
+      {
+        "clip_id": "train_video_1224___01_franka___training_03814_2023-11-16_0120_left_clip_00144_00194",
+        "frames": 8
+      },
+      {
+        "clip_id": "train_video_1232___01_franka___training_03834_2023-11-16_0140_right_clip_00116_00146",
+        "frames": 5
+      },
+      {
+        "clip_id": "train_video_2500___07_google_robot___00206___13154720052378299486",
+        "frames": 5
+      }
+    ]
+  },
+  "test": {
+    "labels": 105,
+    "dirs_present": 105,
+    "usable_9_frames": 105,
+    "short_or_missing": []
+  },
+  "overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "physical_dirs": {
+    "train_images": 2707,
+    "train_masks": 2707,
+    "test_images": 105
+  }
+}

@@ -51,14 +51,19 @@ images + instruction + robot state
   AcrossVAM1-DiT producer.
 - Provider/cache contract tests are available in
   `tools/test_video_world_provider_contract.py`.
+- `tools/vam1_dit/` now provides deterministic full-cache construction,
+  online held-out validation, whole-condition text dropout, the
+  correct/shuffled/zero text gate, validation-selected checkpoints and
+  PSNR/SSIM/LPIPS plus persistence/video evaluation.
 - The formal AcrossVAM2.0 provider is intentionally not hard-coded yet; it must
   satisfy the same schema without exposing Wan/VAE/DiT internal shapes to WAM.
 
-The current 253-clip AcrossVAM1-DiT pilot validates the engineering path but
+The earlier 253-clip AcrossVAM1-DiT pilot validates the engineering path but
 **does not establish held-out text-conditioned video quality**. Its validation
 flow loss showed overfitting, so it must not be presented as a positive WAM2
-result. Full-data training, generation metrics and closed-loop WAM evaluation
-remain open.
+result. The deterministic 2,419/103 train/validation full-data protocol is now
+implemented and training is underway; generation quality and closed-loop WAM
+claims remain gated on its held-out results.
 
 ## Repository layout
 
@@ -79,6 +84,7 @@ docs/                       R&D plans, interface decisions and daily schedule
 - [AcrossWAM2.0 R&D plan](docs/acrosswam2_rd_plan.md)
 - [September daily execution plan](docs/acrosswam2_daily_plan_202609.md)
 - [AcrossVAM1-DiT bridge plan](docs/vam1_dit_bridge_execution_plan.md)
+- [AcrossVAM1-DiT full-data training status](docs/vam1_dit_full_training_20260905.md)
 - [VAM2/WAM2 alignment memo](docs/vam2_wam2_alignment_memo.md)
 - [Repository migration manifest](docs/repository_migration.md)
 - [AcrossWAM1.0/LaWAM legacy README](docs/legacy/AcrossWAM1_LaWAM_README.md)
@@ -139,4 +145,3 @@ and acquisition instructions.
 AcrossWAM2.0 is initialized from local AcrossWAM1.0/LaWAM commit
 `25e3c9824fea9a082a00c481072406e559b618ae`. Original LaWAM attribution,
 paper links and setup notes are preserved in the legacy README.
-
