@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import random
 import time
@@ -20,17 +19,10 @@ from common import (
     append_jsonl,
     build_model,
     evaluate_flow_conditions,
+    file_sha256,
     load_cache,
     save_model,
 )
-
-
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(8 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def parse_args() -> argparse.Namespace:
@@ -110,9 +102,9 @@ def main() -> None:
         "seed": args.seed,
         "started_unix": time.time(),
         "train_cache": str(args.train_cache),
-        "train_cache_sha256": sha256(args.train_cache),
+        "train_cache_sha256": file_sha256(args.train_cache),
         "val_cache": str(args.val_cache),
-        "val_cache_sha256": sha256(args.val_cache),
+        "val_cache_sha256": file_sha256(args.val_cache),
         "num_train": len(train_latents),
         "num_val": len(val_latents),
         "steps": args.steps,

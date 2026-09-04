@@ -15,7 +15,7 @@ import torch
 from einops import rearrange
 from skimage.metrics import structural_similarity
 
-from common import ModelSpec, build_model, load_cache, load_model_checkpoint
+from common import ModelSpec, build_model, file_sha256, load_cache, load_model_checkpoint
 
 
 def parse_args() -> argparse.Namespace:
@@ -184,10 +184,13 @@ def main() -> None:
     }
     payload = {
         "checkpoint": str(args.checkpoint),
+        "checkpoint_sha256": file_sha256(args.checkpoint),
         "cache": str(args.cache),
+        "cache_sha256": file_sha256(args.cache),
         "split": manifest["split"],
         "num_clips": count,
         "sampling_steps": args.sampling_steps,
+        "sampling_seed": args.seed,
         "text_mode": args.text_mode,
         "summary": summary,
         "clips": rows,

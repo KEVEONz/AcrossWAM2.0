@@ -52,5 +52,6 @@ python tools/vam1_dit/evaluate_generation.py \
 ```
 
 Evaluation reports model, persistence and VAE-reconstruction PSNR/SSIM/LPIPS
-against original RGB frames and saves side-by-side MP4 samples. Only validation
-or test cache manifests are accepted.
+against original RGB frames and saves side-by-side MP4 samples. The metrics
+artifact records checkpoint/cache SHA-256 and the sampling seed. Only
+validation or test cache manifests are accepted.

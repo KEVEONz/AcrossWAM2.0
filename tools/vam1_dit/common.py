@@ -1,6 +1,7 @@
 """Shared, deterministic helpers for external AcrossVAM1-DiT experiments."""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from dataclasses import asdict, dataclass
@@ -9,6 +10,14 @@ from typing import Iterable
 
 import torch
 from safetensors.torch import load_file, save_file
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(8 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 @dataclass(frozen=True)
