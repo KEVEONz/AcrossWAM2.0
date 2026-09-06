@@ -38,6 +38,25 @@ The trainer writes append-only `events.jsonl`, `best_model.safetensors`,
 flow MSE. Every validation also reports correct, globally shuffled and zero-text
 conditions plus an explicit text-gate boolean.
 
+Resume an interrupted run in place with the identical training arguments plus
+`--resume`. The trainer validates model/data/training compatibility, restores
+the latest model and optimizer, and archives the pre-resume event log before
+appending a resume marker. New checkpoints additionally preserve Python,
+NumPy, CPU/CUDA and dataloader RNG state for exact continuation. Checkpoints
+created before this feature restore model/optimizer state but necessarily start
+a new stochastic data trajectory.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=tools/vam1_dit \
+python tools/vam1_dit/train_with_validation.py \
+  --producer-root /path/to/AcrossVAM \
+  --train-cache /path/to/vrs_train.safetensors \
+  --val-cache /path/to/vrs_val.safetensors \
+  --output-dir /path/to/interrupted_run \
+  --steps 10000 --batch-size 8 --text-dropout 0.15 \
+  --val-every 500 --val-mc 2 --save-every 1000 --resume
+```
+
 ## Generation evaluation
 
 ```bash

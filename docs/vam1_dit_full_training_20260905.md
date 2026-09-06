@@ -94,3 +94,17 @@ frozen.
 Smoke-generation scores are pipeline checks only and must not be quoted as
 model-quality results. Full validation and test tables will be added after the
 three seeded runs finish and the validation-selected checkpoints are evaluated.
+
+## Interruption recovery update (2026-09-06)
+
+The trainer now supports in-place `--resume` with configuration/cache-hash
+validation, atomic model/state replacement, optimizer restoration, preserved
+best-validation selection and archived pre-resume event logs. New checkpoints
+also store Python, NumPy, CPU/CUDA and dataloader RNG state, epoch and within-
+epoch batch position for exact continuation.
+
+Seeds 3408 and 3409 were interrupted after their step-4000 periodic
+checkpoints and have been resumed from those checkpoints on GPUs 0 and 1. The
+legacy state files contain model and optimizer state but predate full RNG-state
+capture, so these two continuations are valid checkpoint resumes but are not
+bit-for-bit continuations of the discarded post-4000 stochastic trajectory.

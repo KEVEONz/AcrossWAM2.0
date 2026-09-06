@@ -88,6 +88,7 @@ def build_model(spec: ModelSpec, producer_root: Path, device: torch.device):
 
 def save_model(model, path: Path, spec: ModelSpec, metadata: dict[str, str] | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
     meta = {
         "schema_version": "across-world/2.0",
         "provider": "acrossvam1_dit",
@@ -96,9 +97,10 @@ def save_model(model, path: Path, spec: ModelSpec, metadata: dict[str, str] | No
     meta.update(metadata or {})
     save_file(
         {key: value.detach().cpu().contiguous() for key, value in model.state_dict().items()},
-        str(path),
+        str(temporary),
         metadata=meta,
     )
+    temporary.replace(path)
 
 
 def load_model_checkpoint(model, checkpoint: Path, device: torch.device) -> None:

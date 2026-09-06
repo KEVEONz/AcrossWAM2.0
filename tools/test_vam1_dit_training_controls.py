@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -11,6 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "vam1_dit"))
 
 from common import apply_text_dropout, condition_permutation  # noqa: E402
+from train_with_validation import (  # noqa: E402
+    capture_rng_state,
+    restore_rng_state,
+    validation_best,
+)
 
 
 class TrainingControlTest(unittest.TestCase):
@@ -34,7 +40,27 @@ class TrainingControlTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply_text_dropout(torch.ones(2, 3), 1.0)
 
+    def test_rng_state_round_trip(self):
+        torch.manual_seed(123)
+        state = capture_rng_state()
+        expected = torch.rand(5)
+        self.assertTrue(restore_rng_state(state))
+        self.assertTrue(torch.equal(torch.rand(5), expected))
+
+    def test_validation_best_ignores_training_rows(self):
+        with tempfile.TemporaryDirectory() as directory:
+            events = Path(directory) / "events.jsonl"
+            events.write_text(
+                '{"type":"validation","step":10,"correct":0.5,"text_gate_pass":false}\n'
+                '{"type":"train","step":20,"loss":0.1}\n'
+                '{"type":"validation","step":30,"correct":0.4,"text_gate_pass":true}\n',
+                encoding="utf-8",
+            )
+            step, score, metrics = validation_best(events)
+            self.assertEqual(step, 30)
+            self.assertEqual(score, 0.4)
+            self.assertTrue(metrics["text_gate_pass"])
+
 
 if __name__ == "__main__":
     unittest.main()
-
