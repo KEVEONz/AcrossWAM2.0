@@ -81,6 +81,7 @@ docs/                       R&D plans, interface decisions and daily schedule
 
 ## Key documents
 
+- [Self-developed WAM2 implementation-path survey](docs/acrosswam2_self_research_paths_20260908.md)
 - [AcrossWAM2.0 R&D plan](docs/acrosswam2_rd_plan.md)
 - [September daily execution plan](docs/acrosswam2_daily_plan_202609.md)
 - [AcrossVAM1-DiT bridge plan](docs/vam1_dit_bridge_execution_plan.md)
