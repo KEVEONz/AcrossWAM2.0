@@ -61,9 +61,9 @@ images + instruction + robot state
 The earlier 253-clip AcrossVAM1-DiT pilot validates the engineering path but
 **does not establish held-out text-conditioned video quality**. Its validation
 flow loss showed overfitting, so it must not be presented as a positive WAM2
-result. The deterministic 2,419/103 train/validation full-data protocol is now
-implemented and training is underway; generation quality and closed-loop WAM
-claims remain gated on its held-out results.
+result. The deterministic 2,419/103 train/validation protocol has now completed
+three 10,000-step seeds and all three pass the flow-loss text gate. Generation
+quality and closed-loop WAM claims remain gated on decoded-video evaluation.
 
 ## Repository layout
 

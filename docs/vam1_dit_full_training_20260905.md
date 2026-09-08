@@ -108,3 +108,30 @@ checkpoints and have been resumed from those checkpoints on GPUs 0 and 1. The
 legacy state files contain model and optimizer state but predate full RNG-state
 capture, so these two continuations are valid checkpoint resumes but are not
 bit-for-bit continuations of the discarded post-4000 stochastic trajectory.
+
+## Full training result (2026-09-08)
+
+All three runs reached 10,000 steps. For every seed, step 10,000 is the
+validation-selected checkpoint and passes the text gate.
+
+| seed | correct | shuffled | zero | correct - shuffled | correct - zero | gate |
+|---:|---:|---:|---:|---:|---:|:---:|
+| 3407 | 0.348672 | 0.349970 | 0.349706 | -0.001298 | -0.001034 | pass |
+| 3408 | 0.349583 | 0.350691 | 0.349938 | -0.001108 | -0.000355 | pass |
+| 3409 | 0.349400 | 0.350585 | 0.350362 | -0.001185 | -0.000961 | pass |
+| mean +/- sample SD | 0.349218 +/- 0.000482 | 0.350415 +/- 0.000389 | 0.350002 +/- 0.000332 | -0.001197 +/- 0.000096 | -0.000784 +/- 0.000373 | 3/3 |
+
+Correct text improves flow MSE by 0.342% relative to shuffled text and 0.224%
+relative to zero text on average. The sign is consistent across seeds, but the
+effect is small; this is evidence that the conditioning path is active, not yet
+evidence of materially better generated video.
+
+Best-checkpoint SHA-256 values:
+
+- seed 3407: `2dfe79f5043268b628b14656074a302c5e4f2cd5a1976e47b95ffa984d439667`;
+- seed 3408: `9dd642092c05b28f416b9dd2b62073b0252c242d767f395a7935febc85f561c2`;
+- seed 3409: `208673ad5512b2bc94a310c41a83cb61ffd446c9d47d290d0032d18a6cb36303`.
+
+Decoded-video validation (persistence, PSNR, SSIM, LPIPS and samples) remains
+pending because all eight A800 GPUs are currently occupied. No visual-quality
+claim should be made from flow MSE alone.
