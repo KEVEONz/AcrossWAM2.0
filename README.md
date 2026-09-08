@@ -7,6 +7,8 @@
 > from the AcrossWAM1.0/LaWAM codebase while keeping data, pretrained weights,
 > caches and experiment outputs outside Git.
 
+> Direction update (2026-09-09): the AcrossVAM1-DiT transitional training track is paused. Current work is the independently implemented StarVLA-based WAM2 design study. The new policy has not yet been trained or validated. See the [updated path survey](docs/acrosswam2_rebuild_research_20260909.md).
+
 ## Goals
 
 AcrossWAM2.0 evolves AcrossWAM1.0 along three axes:
