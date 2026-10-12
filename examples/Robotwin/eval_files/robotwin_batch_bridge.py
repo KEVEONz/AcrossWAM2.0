@@ -38,6 +38,13 @@ from examples.Robotwin.eval_files.robotwin_eval_common import (  # noqa: E402
     sanitize_component,
     write_json,
 )
+from examples.Robotwin.eval_files.robotwin_recovery import (  # noqa: E402
+    EvaluationInfrastructureError,
+    ProgressJournal,
+    atomic_json,
+    evaluation_contract,
+    load_episode_resume,
+)
 
 
 ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
@@ -123,6 +130,7 @@ def write_eval_meta(save_dir: Path, usr_args: dict[str, Any], current_time: str,
         "planner_backend": os.getenv("ROBOTWIN_PLANNER_BACKEND", "auto"),
         "test_num": os.getenv("ROBOTWIN_TEST_NUM"),
         "num_slots": int(num_slots),
+        "render_device_isolated": normalize_bool_env(os.getenv("ROBOTWIN_RENDER_DEVICE_ISOLATED"), default=False),
         "argv": sys.argv,
         "usr_args": usr_args,
     }
@@ -701,6 +709,10 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
         usr_args["resolved_action_ensemble"] = getattr(model, "action_ensemble", None)
         usr_args["resolved_action_ensemble_alpha"] = getattr(model, "action_ensemble_alpha", None)
         usr_args["skip_get_obs_within_replan"] = bool(skip_get_obs_within_replan)
+        resume = load_episode_resume(
+            save_dir, usr_args, num_slots=num_slots, test_num=test_num,
+            enabled=normalize_bool_env(os.getenv("ROBOTWIN_RESUME_EPISODES"), default=num_slots == 1),
+        )
         write_eval_meta(save_dir, usr_args, current_time, num_slots)
         _print_task_config(task_args)
         print(f"skip_get_obs_within_replan: {skip_get_obs_within_replan}")
@@ -728,16 +740,18 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
             slot_processes.append(proc)
             slot_state[slot_id] = {"mode": "idle", "episode_id": None, "seed": None}
 
-        next_episode_id = 0
+        next_episode_id = resume.next_episode_id
         outstanding_episodes = 0
-        completed_episodes = 0
-        success_count = 0
-        next_seed = 100000 * (1 + seed)
+        completed_episodes = len(resume.episodes)
+        success_count = sum(int(row["success"]) for row in resume.episodes)
+        next_seed = resume.next_seed
+        retry_seed = resume.retry_seed
+        strict_recovery_seed = resume.retry_seed if resume.retry_accepted else None
         pending_examples: dict[int, dict[str, Any]] = {}
         pending_observation_requests: dict[int, ObservationRequest] = {}
-        episode_records: list[dict[str, Any]] = []
+        episode_records: list[dict[str, Any]] = list(resume.episodes)
         invalid_seed_counts: dict[int, int] = {slot_id: 0 for slot_id in range(num_slots)}
-        start_time = time.time()
+        start_time = time.time() - resume.elapsed_sec
         perf_counters = {
             "model_queries": 0,
             "cached_action_hits": 0,
@@ -746,6 +760,27 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
             "obs_wait_sec": 0.0,
             "infer_wait_sec": 0.0,
         }
+        perf_counters.update(resume.perf_counters)
+        journal = ProgressJournal(save_dir, evaluation_contract(usr_args, num_slots), prior_elapsed=resume.elapsed_sec)
+        if resume.retry_seed is not None:
+            journal.slots["0"] = {"mode": "recovering", "seed": resume.retry_seed, "episode_id": resume.retry_episode_id, "accepted": resume.retry_accepted}
+
+        def journal_state() -> dict:
+            return {
+                "episodes": episode_records, "next_seed": next_seed,
+                "next_episode_id": next_episode_id, "perf_counters": perf_counters,
+                "legacy_import": resume.legacy_import,
+            }
+
+        def send_slot_command(slot_id: int, command: dict) -> None:
+            # Persist the seed before dispatch: even a native renderer hang or
+            # SIGKILL must leave an unambiguous interrupted candidate to retry.
+            journal.command(slot_id, command, journal_state())
+            parent_conns[slot_id].send(command)
+
+        journal.write(journal_state(), durable=True)
+        if completed_episodes or retry_seed is not None:
+            print(f"[recovery] preserved={completed_episodes}/{test_num} retry_seed={retry_seed}; no completed outcome is recomputed", flush=True)
 
         def detach_slot(slot_id: int, *, mode: str) -> None:
             conn = parent_conns.pop(slot_id, None)
@@ -773,13 +808,27 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
             detach_slot(slot_id, mode="stopping")
 
         def issue_try_seed(slot_id: int) -> None:
-            nonlocal next_seed
-            parent_conns[slot_id].send({"cmd": "try_seed", "seed": next_seed})
-            slot_state[slot_id] = {"mode": "seeking", "episode_id": None, "seed": next_seed}
-            next_seed += 1
+            nonlocal next_seed, retry_seed
+            candidate_seed = next_seed if retry_seed is None else retry_seed
+            if retry_seed is None:
+                next_seed += 1
+            retry_seed = None
+            slot_state[slot_id] = {"mode": "seeking", "episode_id": None, "seed": candidate_seed}
+            command = {"cmd": "try_seed", "seed": candidate_seed}
+            if candidate_seed == resume.retry_seed:
+                command["episode_id"] = resume.retry_episode_id
+            send_slot_command(slot_id, command)
+            # A previously accepted candidate must not become a silent skip if
+            # the non-deterministic expert prefilter rejects it on replay.
+            if candidate_seed == strict_recovery_seed:
+                journal.slots[str(slot_id)]["accepted"] = True
+                journal.write(journal_state(), durable=True)
 
         for slot_id in range(num_slots):
-            issue_try_seed(slot_id)
+            if completed_episodes < test_num:
+                issue_try_seed(slot_id)
+            else:
+                retire_slot(slot_id)
 
         while completed_episodes < test_num:
             live_conns = [conn for conn in parent_conns.values()]
@@ -798,8 +847,11 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
                     detach_slot(slot_id, mode="crashed")
                     raise RuntimeError(f"Slot {slot_id} closed its pipe unexpectedly.") from exc
                 msg_type = str(message["type"])
+                journal.received(slot_id)
 
                 if msg_type == "candidate_invalid":
+                    if int(message["seed"]) == strict_recovery_seed:
+                        raise EvaluationInfrastructureError(f"Previously accepted recovery seed {strict_recovery_seed} rejected by expert replay; refusing to skip it")
                     invalid_seed_counts[slot_id] = invalid_seed_counts.get(slot_id, 0) + 1
                     if message.get("error"):
                         print(f"[slot={slot_id}] seed={message['seed']} invalid due to error")
@@ -820,11 +872,16 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
                     if completed_episodes + outstanding_episodes >= test_num:
                         retire_slot(slot_id, reject_candidate=True)
                         continue
-                    episode_id = next_episode_id
-                    next_episode_id += 1
+                    if int(message["seed"]) == resume.retry_seed and resume.retry_episode_id is not None:
+                        episode_id = resume.retry_episode_id
+                    else:
+                        episode_id = next_episode_id
+                    next_episode_id = max(next_episode_id, episode_id + 1)
                     outstanding_episodes += 1
+                    journal.slots[str(slot_id)].update(accepted=True, episode_id=episode_id)
+                    journal.stage(slot_id, "policy_reset", journal_state())
                     model.reset(slot_id=slot_id)
-                    parent_conns[slot_id].send({"cmd": "accept_candidate", "episode_id": episode_id})
+                    send_slot_command(slot_id, {"cmd": "accept_candidate", "episode_id": episode_id})
                     slot_state[slot_id] = {
                         "mode": "starting",
                         "episode_id": episode_id,
@@ -833,6 +890,8 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
                     continue
 
                 if msg_type == "candidate_setup_invalid":
+                    if int(message["seed"]) == strict_recovery_seed:
+                        raise EvaluationInfrastructureError(f"Previously accepted recovery seed {strict_recovery_seed} failed setup; refusing to skip it")
                     outstanding_episodes = max(0, outstanding_episodes - 1)
                     slot_state[slot_id] = {"mode": "seeking", "episode_id": None, "seed": None}
                     print(
@@ -861,7 +920,7 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
                     if not should_fetch_obs:
                         perf_counters["cached_action_hits"] += 1
                         perf_counters["obs_skip_count"] += 1
-                        parent_conns[slot_id].send(
+                        send_slot_command(slot_id,
                             {
                                 "cmd": "action",
                                 "action": model.step_cached(slot_id=slot_id, task_description=instruction),
@@ -877,7 +936,7 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
                         requested_at=time.perf_counter(),
                         must_query=bool(must_query),
                     )
-                    parent_conns[slot_id].send({"cmd": "get_observation", "seed": int(message["seed"])})
+                    send_slot_command(slot_id, {"cmd": "get_observation", "seed": int(message["seed"])})
                     slot_state[slot_id]["mode"] = "waiting_obs"
                     continue
 
@@ -913,9 +972,10 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
                             "example": model.build_example(instruction, observation),
                         }
                         slot_state[slot_id]["mode"] = "waiting_infer"
+                        journal.stage(slot_id, "waiting_infer", journal_state())
                         continue
                     perf_counters["cached_action_hits"] += 1
-                    parent_conns[slot_id].send(
+                    send_slot_command(slot_id,
                         {
                             "cmd": "action",
                             "action": model.step_cached(slot_id=slot_id, task_description=instruction),
@@ -947,18 +1007,16 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
                     # box that happens often: the Vulkan renderer dies with
                     # "cannot create buffer" whenever another job takes the card.
                     # Checkpoint the records so a partial run is still usable.
-                    try:
-                        write_json(
+                    atomic_json(
                             save_dir / "partial_episodes.json",
                             {
                                 "task_name": usr_args["task_name"],
                                 "completed": completed_episodes,
                                 "successes": success_count,
                                 "episodes": episode_records,
-                            },
-                        )
-                    except Exception:
-                        pass
+                            }, durable=True,
+                    )
+                    journal.write(journal_state(), durable=True)
                     pending_examples.pop(slot_id, None)
                     pending_observation_requests.pop(slot_id, None)
                     rate = success_count / max(1, completed_episodes)
@@ -994,7 +1052,7 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
                 perf_counters["infer_wait_sec"] += time.perf_counter() - infer_t0
                 perf_counters["model_queries"] += len(examples)
                 for slot_id, action in zip(slot_ids, actions):
-                    parent_conns[slot_id].send(
+                    send_slot_command(slot_id,
                         {
                             "cmd": "action",
                             "action": action,
@@ -1021,6 +1079,9 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
             "obs_skip_count": int(perf_counters["obs_skip_count"]),
             "obs_wait_sec": float(perf_counters["obs_wait_sec"]),
             "infer_wait_sec": float(perf_counters["infer_wait_sec"]),
+            "phase_seconds": journal.phase_seconds,
+            "phase_seconds_scope": "current attempt only; legacy episodes and interrupted attempts may lack phase timing",
+            "recovery": {"preserved_episodes": len(resume.episodes), "interrupted_seed": resume.retry_seed, "legacy_perf_incomplete": resume.legacy_import},
             "episodes": sorted(episode_records, key=lambda item: int(item["episode_id"])),
         }
         write_json(save_dir / "summary.json", summary)

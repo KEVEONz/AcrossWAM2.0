@@ -37,6 +37,9 @@ from examples.Robotwin.eval_files.robotwin_eval_common import (  # noqa: E402
     select_incomplete_tasks,
     write_json,
 )
+from examples.Robotwin.eval_files.robotwin_recovery import (  # noqa: E402
+    EvaluationInfrastructureError, read_progress,
+)
 
 
 def install_interrupt_handlers() -> None:
@@ -94,7 +97,7 @@ def log_line(handle, text: str) -> None:
 
 
 def terminate_process(proc: subprocess.Popen | None) -> None:
-    if proc is None or proc.poll() is not None:
+    if proc is None:
         return
     try:
         os.killpg(proc.pid, signal.SIGTERM)
@@ -115,6 +118,13 @@ def terminate_process(proc: subprocess.Popen | None) -> None:
                 proc.kill()
             except Exception:
                 pass
+
+    # Native renderer children can outlive an exited bridge leader. Every
+    # managed subprocess has its own session; also clean up that process group.
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
 
 
 def build_bridge_command(
@@ -315,6 +325,7 @@ def claim_next_task(
     worker_index: int,
     expected_num_episodes: int | None = None,
     lease_timeout_sec: float,
+    preferred_tasks: list[str] | None = None,
 ) -> str | None:
     now_ts = time.time()
     now_iso = datetime.now().isoformat(timespec="seconds")
@@ -338,6 +349,23 @@ def claim_next_task(
             reclaimed_tasks.append(task_name)
         if reclaimed_tasks:
             state["pending"] = _prepend_unique_tasks(state["pending"], reclaimed_tasks)
+
+        if preferred_tasks is not None:
+            choices = [task for task in preferred_tasks
+                       if task not in state['in_progress']
+                       and (task in state['failed'] or task in state['pending'])
+                       and not _is_task_completed(run_dir, task, expected_num_episodes=expected_num_episodes)]
+            if not choices:
+                return None
+            task_name = choices[0]
+            state['failed'].pop(task_name, None)
+            state['pending'] = [task for task in state['pending'] if task != task_name]
+            state['in_progress'][task_name] = {
+                'worker_index': int(worker_index), 'claimed_at': now_ts,
+                'claimed_at_iso': now_iso, 'heartbeat_at': now_ts, 'heartbeat_at_iso': now_iso,
+                'reason': 'dedicated_recovery_worker',
+            }
+            return task_name
 
         while state["pending"]:
             task_name = state["pending"].pop(0)
@@ -434,12 +462,37 @@ def wait_for_task_completion(
     task_name: str,
     worker_index: int,
     heartbeat_sec: float,
+    server_proc: subprocess.Popen | None = None,
+    stall_timeout_sec: float | None = None,
+    poll_sec: float = 5.0,
 ) -> int:
+    stall_timeout_sec = float(stall_timeout_sec if stall_timeout_sec is not None else os.getenv("ROBOTWIN_PROGRESS_TIMEOUT_SEC", "300"))
+    if stall_timeout_sec <= 0:
+        raise ValueError("ROBOTWIN_PROGRESS_TIMEOUT_SEC must be positive")
+    started_at = time.time()
+    last_progress_at = started_at
+    last_heartbeat_at = started_at
+    last_sequence = None
+    progress_path = Path(run_dir) / "tasks" / task_name / "recovery_state.json"
     while True:
         try:
-            return task_proc.wait(timeout=heartbeat_sec)
+            return task_proc.wait(timeout=min(heartbeat_sec, poll_sec))
         except subprocess.TimeoutExpired:
-            heartbeat_claimed_task(run_dir, task_name=task_name, worker_index=worker_index)
+            now = time.time()
+            if server_proc is not None and server_proc.poll() is not None:
+                raise EvaluationInfrastructureError(f"Policy server exited during {task_name}: {server_proc.returncode}")
+            progress = read_progress(progress_path)
+            if progress and started_at <= float(progress.get("updated_at_unix", 0)) <= now + 5:
+                sequence = progress.get("sequence")
+                if sequence != last_sequence:
+                    last_sequence = sequence
+                    last_progress_at = float(progress["updated_at_unix"])
+                if now - last_heartbeat_at >= heartbeat_sec and now - last_progress_at < heartbeat_sec:
+                    heartbeat_claimed_task(run_dir, task_name=task_name, worker_index=worker_index)
+                    last_heartbeat_at = now
+            if now - last_progress_at > stall_timeout_sec:
+                slots = progress.get("slots", {}) if progress else {}
+                raise EvaluationInfrastructureError(f"No evaluation progress for {now - last_progress_at:.1f}s in {task_name}; slots={slots}")
 
 
 def worker_main(args: argparse.Namespace) -> int:
@@ -524,6 +577,10 @@ def worker_main(args: argparse.Namespace) -> int:
     current_task_proc: subprocess.Popen | None = None
     current_task_name: str | None = None
     status = 0
+    retry_counts: dict[str, int] = {}
+    max_retries = max(0, int(os.getenv("ROBOTWIN_INFRA_RETRIES", "2")))
+    preferred_tasks = os.getenv('ROBOTWIN_RECOVERY_TASKS', '').split() or None
+    retry_task = None
     try:
         install_interrupt_handlers()
         if port != requested_port:
@@ -537,12 +594,14 @@ def worker_main(args: argparse.Namespace) -> int:
         claimed_tasks: list[str] = []
 
         while True:
-            current_task_name = claim_next_task(
+            current_task_name = retry_task or claim_next_task(
                 run_dir,
                 worker_index=worker_index,
                 expected_num_episodes=expected_test_num if resume_incomplete else None,
                 lease_timeout_sec=lease_timeout_sec,
+                preferred_tasks=preferred_tasks,
             )
+            retry_task = None
             if current_task_name is None:
                 if not claimed_tasks:
                     log_line(worker_log, f"worker={worker_index} found no pending tasks")
@@ -553,7 +612,8 @@ def worker_main(args: argparse.Namespace) -> int:
             claimed_tasks.append(current_task_name)
             tasks_file.write_text("\n".join(claimed_tasks) + "\n", encoding="utf-8")
 
-            if server_proc is None:
+            if server_proc is None or server_proc.poll() is not None:
+                terminate_process(server_proc)
                 server_cmd = [
                     resolve_starvla_python(),
                     "-m",
@@ -595,9 +655,13 @@ def worker_main(args: argparse.Namespace) -> int:
 
             task_log_path = worker_dir / f"{current_task_name}.log"
             log_line(worker_log, f"worker={worker_index} start task={current_task_name}")
-            with open(task_log_path, "w", encoding="utf-8") as task_log:
+            infra_error = None
+            with open(task_log_path, "a", encoding="utf-8") as task_log:
+                log_line(task_log, f"attempt={retry_counts.get(current_task_name, 0)} pid={os.getpid()}")
                 current_task_proc = subprocess.Popen(
-                    build_bridge_command(
+                    (["unshare", "--mount", "--propagation", "private", "bash",
+                      str(STARVLA_ROOT / "experiments/run_scripts/robotwin_bridge_device_isolation.sh"), str(gpu_id)]
+                     if normalize_bool_env(os.getenv("ROBOTWIN_ISOLATE_RENDER_DEVICE"), default=False) else []) + build_bridge_command(
                         ckpt_path=ckpt_path,
                         task_name=current_task_name,
                         task_config=task_config,
@@ -612,14 +676,31 @@ def worker_main(args: argparse.Namespace) -> int:
                     stderr=subprocess.STDOUT,
                     start_new_session=True,
                 )
-                return_code = wait_for_task_completion(
-                    current_task_proc,
-                    run_dir=run_dir,
-                    task_name=current_task_name,
-                    worker_index=worker_index,
-                    heartbeat_sec=heartbeat_sec,
-                )
+                try:
+                    return_code = wait_for_task_completion(
+                        current_task_proc, run_dir=run_dir, task_name=current_task_name,
+                        worker_index=worker_index, heartbeat_sec=heartbeat_sec,
+                        server_proc=server_proc,
+                    )
+                except EvaluationInfrastructureError as exc:
+                    infra_error = str(exc)
+                    return_code = 75
+                if return_code != 0:
+                    infra_error = infra_error or f"bridge_exit={return_code}"
+                    event = {"task_name": current_task_name, "worker_index": worker_index, "kind": "infrastructure_failure", "reason": infra_error, "attempt": retry_counts.get(current_task_name, 0), "updated_at": datetime.now().isoformat(), "policy_outcome_recorded": False}
+                    with (run_dir / "infrastructure_events.jsonl").open("a", encoding="utf-8") as events:
+                        events.write(json.dumps(event, sort_keys=True) + "\n")
+                    log_line(worker_log, json.dumps(event, sort_keys=True))
+                    terminate_process(current_task_proc)
+                    terminate_process(server_proc)
+                    server_proc = None
             current_task_proc = None
+            if infra_error and retry_counts.get(current_task_name, 0) < max_retries:
+                retry_counts[current_task_name] = retry_counts.get(current_task_name, 0) + 1
+                heartbeat_claimed_task(run_dir, task_name=current_task_name, worker_index=worker_index)
+                retry_task = current_task_name
+                current_task_name = None
+                continue
             write_json(
                 progress_dir / f"{current_task_name}.json",
                 {
