@@ -22,7 +22,7 @@ if str(ROOT) not in sys.path:
 from starVLA.dataloader import build_dataloaders
 from starVLA.model.framework import build_framework
 from starVLA.training.trainer_utils.trainer_tools import apply_training_freeze_policy
-from tools.acrosswam2.text_gate_utils import select_stratified_samples
+from tools.acrosswam2.text_gate_utils import cluster_bootstrap_ci, select_stratified_samples
 
 
 MODES = ("default", "gate_zero", "future_zero", "future_batch_shuffle", "future_time_swap")
@@ -41,7 +41,7 @@ def _move_batch(batch: dict[str, Any], device: torch.device) -> dict[str, Any]:
 
 
 @torch.inference_mode()
-def _predict_modes(model, batch: dict[str, Any]) -> dict[str, torch.Tensor]:
+def _predict_modes(model, batch: dict[str, Any], *, sampling_seed: int = 20261004) -> dict[str, torch.Tensor]:
     backend = model.policy_backend
     if backend.world is None:
         raise ValueError("world causal gates require a direct or residual checkpoint")
@@ -65,7 +65,7 @@ def _predict_modes(model, batch: dict[str, Any]) -> dict[str, torch.Tensor]:
             ),
             None,
         ),
-        "future_time_swap": (replace(world, future_tokens=world.future_tokens.flip(1)), None),
+        "future_time_swap": (replace(world, future_tokens=world.future_tokens.flip(1), valid_mask=world.valid_mask.flip(1)), None),
     }
     predictions = {}
     for mode, (world_variant, gate_override) in variants.items():
@@ -76,6 +76,7 @@ def _predict_modes(model, batch: dict[str, Any]) -> dict[str, torch.Tensor]:
             batch["state_mask"],
             batch["embodiment_id"],
             batch["action_hz"],
+            generator=torch.Generator(device=batch["state"].device).manual_seed(sampling_seed),
         )
     return predictions
 
@@ -112,6 +113,7 @@ def main() -> int:
     parser.add_argument("--num-samples", type=int, default=128)
     parser.add_argument("--min-task-families", type=int, default=8)
     parser.add_argument("--selection-seed", type=int, default=2026)
+    parser.add_argument("--sampling-seed", type=int, default=20261004)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--device", default="cuda:0")
     args = parser.parse_args()
@@ -161,7 +163,7 @@ def main() -> int:
     collator = val_loader.collate_fn
     for start in range(0, len(samples), args.batch_size):
         batch = _move_batch(collator(samples[start : start + args.batch_size]), device)
-        predictions = _predict_modes(model, batch)
+        predictions = _predict_modes(model, batch, sampling_seed=args.sampling_seed + start)
         for mode in MODES:
             by_mode[mode].append(predictions[mode].float().cpu())
         targets.append(batch["actions"].float().cpu())
@@ -170,6 +172,20 @@ def main() -> int:
     summaries = {
         mode: _summarize(by_mode[mode], targets, masks, by_mode["default"])
         for mode in MODES
+    }
+    sample_mse = {}
+    for mode in MODES:
+        errors = []
+        for pred, target, mask in zip(by_mode[mode], targets, masks):
+            counts = mask.reshape(mask.shape[0], -1).sum(1).clamp_min(1)
+            values = ((pred - target).square() * mask).reshape(mask.shape[0], -1).sum(1) / counts
+            errors.extend(values.tolist())
+        sample_mse[mode] = errors
+    paired_effects = {
+        mode: cluster_bootstrap_ci(
+            [changed - correct for changed, correct in zip(sample_mse[mode], sample_mse['default'])],
+            [str(item['task_family']) for item in identities], seed=args.selection_seed, draws=2000,
+        ) for mode in MODES if mode != 'default'
     }
     gate = float(torch.sigmoid(model.policy_backend.fusion.gate_logit.float()).cpu())
     payload = {
@@ -182,11 +198,16 @@ def main() -> int:
         "world_mode": str(model.policy_cfg.world.mode),
         "learned_world_gate": gate,
         "selection_seed": args.selection_seed,
+        "sampling_seed": args.sampling_seed,
+        "sampling_protocol": "Same local generator seed per arm; seed=sampling_seed+sample_offset.",
         "num_samples": len(samples),
         "num_exact_tasks": len({item["normalized_instruction"] for item in identities}),
         "num_task_families": len({item["task_family"] for item in identities}),
         "batch_size": args.batch_size,
         "arms": summaries,
+        "paired_mse_increase_vs_default": paired_effects,
+        "paired_effect_interpretation": "Positive means the intervention worsens action MSE; confidence intervals resample task families. Offline sensitivity does not prove closed-loop benefit.",
+        "samples": [{**item, 'action_mse': {mode: sample_mse[mode][i] for mode in MODES}} for i, item in enumerate(identities)],
         "interpretation": (
             "Prediction MSE versus default quantifies causal action sensitivity. "
             "This evaluator does not establish closed-loop success."

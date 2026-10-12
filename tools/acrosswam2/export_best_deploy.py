@@ -39,7 +39,15 @@ def resolve_best_checkpoint(run_dir: Path) -> tuple[Path, dict[str, Any]]:
     except ValueError as exc:
         raise ValueError(f"best checkpoint escapes run directory: {checkpoint_dir}") from exc
     if not (checkpoint_dir / "checkpoint_complete.json").is_file():
-        raise FileNotFoundError(f"best checkpoint is incomplete: {checkpoint_dir}")
+        model_marker = checkpoint_dir / 'learning_curve_complete.json'
+        metadata = checkpoint_dir / 'model_only_checkpoint.json'
+        if not model_marker.is_file() or not metadata.is_file():
+            raise FileNotFoundError(f"best checkpoint is incomplete: {checkpoint_dir}")
+        artifact = json.loads(metadata.read_text())
+        if artifact.get('schema') != 'study-model-only/1' or artifact.get('resume_supported') is not False or artifact.get('model') != 'model.safetensors':
+            raise ValueError(f'Invalid model-only checkpoint metadata: {checkpoint_dir}')
+        # A complete model-only artifact supports export, while the trainer
+        # continues to require its separate full-state completion marker.
     source = checkpoint_dir / "model.safetensors"
     if not source.is_file():
         raise FileNotFoundError(f"missing best model weights: {source}")

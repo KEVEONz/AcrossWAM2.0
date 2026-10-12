@@ -75,3 +75,15 @@ def test_export_rejects_incomplete_or_escaping_best_pointer(tmp_path: Path) -> N
     )
     with pytest.raises(ValueError, match="escapes"):
         resolve_best_checkpoint(run)
+
+
+def test_model_only_best_remains_exportable_without_a_full_resume_marker(tmp_path):
+    run = _fake_run(tmp_path)
+    best = run / 'checkpoints/best_step_7'
+    (best / 'checkpoint_complete.json').rename(best / 'learning_curve_complete.json')
+    (best / 'model_only_checkpoint.json').write_text(json.dumps({
+        'schema': 'study-model-only/1', 'resume_supported': False, 'model': 'model.safetensors',
+    }))
+    report = export_best_deploy(run, tmp_path / 'deploy')
+    assert report['step'] == 7
+    assert not (best / 'checkpoint_complete.json').exists()

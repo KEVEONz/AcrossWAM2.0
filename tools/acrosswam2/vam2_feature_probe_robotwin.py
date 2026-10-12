@@ -9,6 +9,8 @@ set of validation episodes, score on held-out episodes. No policy training.
 """
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -55,7 +57,7 @@ def gpu_used_mib(index: int) -> int:
     raise RuntimeError(f"GPU {index} not listed")
 
 
-def select_windows() -> list[dict]:
+def select_windows(num_windows: int = N_WINDOWS) -> list[dict]:
     manifest = json.loads(MANIFEST.read_text())
     table = pq.read_table(
         EPISODES,
@@ -99,7 +101,9 @@ def select_windows() -> list[dict]:
             step = int(episode["length"]) - FUTURE_FRAMES - 1
         eligible.append({**info, "episode_id": int(episode["episode_id"]), "task": episode["task"], "step": step})
     eligible.sort(key=lambda row: row["episode_id"])
-    return [eligible[round(i * (len(eligible) - 1) / (N_WINDOWS - 1))] for i in range(N_WINDOWS)]
+    if num_windows < 96 or num_windows > len(eligible):
+        raise ValueError(f'num_windows must be between 96 and {len(eligible)}')
+    return [eligible[round(i * (len(eligible) - 1) / (num_windows - 1))] for i in range(num_windows)]
 
 
 def decode_pair(window: dict) -> torch.Tensor:
@@ -183,15 +187,25 @@ def ridge_r2(train_x: np.ndarray, train_y: np.ndarray, test_x: np.ndarray, test_
 
 
 def main() -> int:
-    gpu = 4
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--gpu', type=int, required=True)
+    parser.add_argument('--release', type=Path, default=RELEASE)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--num-windows', type=int, default=256)
+    args = parser.parse_args()
+    gpu = args.gpu
     if "CUDA_VISIBLE_DEVICES" not in os.environ:
         raise SystemExit("set CUDA_VISIBLE_DEVICES to the single physical GPU")
-    output = ROOT / "results/vam2_feature_probe_flowfix10k_20261011"
+    if os.environ['CUDA_VISIBLE_DEVICES'].strip() != str(gpu):
+        raise SystemExit('CUDA_VISIBLE_DEVICES must match the single physical --gpu')
+    output = args.output
     output.mkdir(parents=True, exist_ok=True)
+    if (output / 'probe.json').exists():
+        raise SystemExit('Refusing to overwrite a completed feature probe')
     used = gpu_used_mib(gpu)
     if used > 2000:
         raise SystemExit(f"GPU {gpu} is occupied ({used} MiB)")
-    windows = select_windows()
+    windows = select_windows(args.num_windows)
     print(f"decoding {len(windows)} windows", flush=True)
     frames = torch.stack([decode_pair(window) for window in windows])
     cropped = native_resize_crop(frames.reshape(-1, *frames.shape[-3:])).reshape(len(windows), 2, 3, 480, 832)
@@ -204,8 +218,8 @@ def main() -> int:
         flush=True,
     )
 
-    print("encoding VAM2 flowfix step 10000", flush=True)
-    vam = VAM2DiTSpatialEncoder(str(RELEASE), use_structure=False).cuda()
+    print(f"encoding VAM2 {args.release}", flush=True)
+    vam = VAM2DiTSpatialEncoder(str(args.release), use_structure=False).cuda()
     vam_current = pool(vam, cropped[:, 0])
     vam_future = pool(vam, cropped[:, 1])
     del vam
@@ -225,7 +239,10 @@ def main() -> int:
         "openclip_full_frame_residual": clip_full_future - clip_full_current,
     }
     report = {
-        "release": str(RELEASE),
+        "release": str(args.release),
+        "dataset_manifest_sha256": hashlib.sha256(MANIFEST.read_bytes()).hexdigest(),
+        "windows": [{**row, 'probe_split': 'test' if test[i] else 'fit'} for i, row in enumerate(windows)],
+        "interpretation": "Oracle real-future feature probe with disjoint fit/test episodes; this is not a deployable current-frame motion predictor or a closed-loop result.",
         "use_structure": False,
         "label": "left xyz + right xyz delta over 0.4s, meters",
         "n_train": int((~test).sum()),
