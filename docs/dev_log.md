@@ -999,3 +999,12 @@ tools/acrosswam2/smoke_qwen35_adapter.py --device cuda:0
 - **资源与保存**：GPU1/2/3/5，各卡 microbatch6、accumulation4，总 batch96；每500步用80个全局24样本的 validation batches（1,920样本）选点，每5,000步保存周期状态，并保留 validation-best / final。实时准入要求各卡空闲至少28GiB、磁盘至少50GiB；保留正在运行的旧 E1-Flow full-50 评测和外部 GPU4 作业。新资源合同只在本组内比较，不与旧8卡训练混作同资源测量。
 - **冻结与队列**：`manifests/robotwin_flow_timefix_20261012_s0.json` 固定82个源码/配置/数据清单文件及10个模型资产文件的 SHA-256，清单hash=`e062fd5d1a54652bfc1b29657852556b3e30b088a2c15e0975371f07ff5238ce`。启动脚本 `experiments/run_scripts/run_robotwin_flow_timefix_20261012.sh` 按 E2D-Flow 200步 smoke → E2D-Flow 25k → 匹配 E1-Flow 25k 顺序执行；smoke 必须有完整 final checkpoint、有限 validation action MSE 和正的有效未来特征 MSE，才能进入正式训练。正式训练不继承 smoke 权重。
 - **检查与状态定位**：新协议/时间/种子定向 CPU 回归 `23 passed`，脚本 `bash -n` 通过。运行时记录实际 Git commit、依赖版本、显存快照和阶段状态；队列日志位于 `logs/local_a100/robotwin_flow_timefix_20261012_s0/`，模型输出位于 `results/acrosswam2_robotwin/timefix_20261012/`。本条记录冻结训练计划与启动前检查，实际进度以队列状态和训练日志为准，不预先声明训练完成或模型效果。
+
+### 2026-10-12 — 逐日日程更新至10月31日
+
+- **用户请求与入口**：更新逐日日程。滚动日程 `docs/acrosswam2_schedule_update_20260922.md` 升至v3.12，新增§8晚间实绩、§9逐日安排和§10启动依赖；README直接指向滚动日程，原30天计划明确作为历史基线。原10月10日验收目标未完成，不能按日历自动关闭。
+- **可追溯快照**：23:28（Asia/Shanghai）原配对正式E2D为5802/25000步，最近5500步validation action MSE=0.0054784、future MSE=0.29823；旧E1-Flow评测44/50任务、2399/2500回合。主训练、五臂队列、VAM2修复队列和恢复审计进程均存活；五臂仍为`WAIT_CURRENT_MATCHED_PAIR`，VAM2仍为`WAIT_EVAL_GPU6_RELEASE`。原始值保存在 `docs/reports/frozen_indices/daily_schedule_state_20261012_night.json`。
+- **新发现阻塞**：GPU6专用恢复worker对`move_stapler_pad`在attempt=2后仍反复尝试；代码核对发现达到每次认领内的重试上限后，仍可从failed列表再次认领同一任务，阻塞后续任务和GPU6释放。限制跨认领累计尝试、推进剩余任务和审计退出列为10/13 P0；本次只更新日程，没有修改runner或重启作业。
+- **排期依据**：原E2D暂估10/14结束，完整配对暂估10/15—16结束；五臂共37.5万更新，2–3s/更新仅是未实测四卡吞吐的规划情景。首臂取得正式验证和保存的墙钟后重算日期，逐臂按真实完成标记串行，不为日期改变预算。新增配对闭环和效率工作明确列为待执行，没有声称已自动排队。
+- **历史措辞校正**：E1-Flow同时改变动作头和预测时域，约12倍预备成功率差异不能单独归因于Flow；公开WAM1成功率不能代替本机同协议结果。VAM2修复尚无质量结论，E3保持关闭，原生渲染停滞尚未根治。
+- **验证范围**：本次为文档与状态快照更新。核验快照与正文一致、逐日日期/星期和相对文档链接；`git diff --check`通过。最近工程测试184 passed、1 skipped和200步GPU冒烟来自既有修复验证，本次没有重跑训练或测试。

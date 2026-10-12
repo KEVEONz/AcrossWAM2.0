@@ -1,0 +1,277 @@
+{
+  "schema": "acrosswam2-daily-schedule-snapshot/1",
+  "captured_at": "2026-10-12T23:28:24+08:00",
+  "timezone": "Asia/Shanghai",
+  "historical_snapshot": true,
+  "original_training": {
+    "arm": "e2dflow",
+    "completed_steps": 5802,
+    "target_steps": 25000,
+    "progress_clock": "9:33:31<30:58:37,  5.81s/it, data_times=0.001, model_times=1.158",
+    "latest_validation": {
+      "checkpoint_kind": "best",
+      "metrics": {
+        "train_loss": 0.08346337825059891,
+        "train_loss_action": 0.012001847848296165,
+        "train_loss_anchor": 0.2849055230617523,
+        "train_loss_future": 0.429709792137146,
+        "train_loss_total": 0.08346337825059891,
+        "val/action_l1": 0.030630990041902773,
+        "val/action_mse": 0.005478415112399186,
+        "val/anchor_loss": 0.29414078151118594,
+        "val/future_mse": 0.29823233150154854,
+        "val_mse_score": 0.005478415112399186
+      },
+      "steps": 5500
+    },
+    "run_path": "results/acrosswam2_robotwin/timefix_20261012/formal_e2dflow_timefix_20261012_s0+acrosswam2_robotwin_e2dflow_h36_timefix_s0",
+    "log_path": "logs/local_a100/robotwin_flow_timefix_20261012_s0/formal_e2dflow.log"
+  },
+  "evaluation": {
+    "active_claims_count": 2,
+    "completed_episodes": 2399,
+    "completed_tasks": 44,
+    "expected_episodes": 2500,
+    "expected_tasks": 50,
+    "incomplete_tasks": {
+      "move_stapler_pad": {
+        "completed_episodes": 32,
+        "last_episode_age_seconds": 100887,
+        "last_phase_age_seconds": 171,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 32,
+            "mode": "waiting_obs",
+            "seed": 100036
+          }
+        }
+      },
+      "place_fan": {
+        "completed_episodes": 43,
+        "last_episode_age_seconds": 74972,
+        "last_phase_age_seconds": 26268,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 43,
+            "mode": "waiting_obs",
+            "seed": 100061
+          }
+        }
+      },
+      "place_mouse_pad": {
+        "completed_episodes": 44,
+        "last_episode_age_seconds": 70320,
+        "last_phase_age_seconds": 27656,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 44,
+            "mode": "waiting_obs",
+            "seed": 100050
+          }
+        }
+      },
+      "put_object_cabinet": {
+        "completed_episodes": 10,
+        "last_episode_age_seconds": 56724,
+        "last_phase_age_seconds": 28028,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 10,
+            "mode": "waiting_obs",
+            "seed": 100136
+          }
+        }
+      },
+      "stack_bowls_three": {
+        "completed_episodes": 43,
+        "last_episode_age_seconds": 580,
+        "last_phase_age_seconds": 0,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 43,
+            "mode": "running",
+            "seed": 100091
+          }
+        }
+      },
+      "stamp_seal": {
+        "completed_episodes": 27,
+        "last_episode_age_seconds": 22053,
+        "last_phase_age_seconds": 21296,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 27,
+            "mode": "waiting_obs",
+            "seed": 100045
+          }
+        }
+      }
+    },
+    "infrastructure_event_count": 85,
+    "interpretation": "No complete benchmark score until every task has the expected number of valid episodes. Binary outcomes cannot identify grasp versus placement versus long-horizon failures.",
+    "outcome_taxonomy": {
+      "success": 648,
+      "unsuccessful_without_recorded_error": 1751
+    },
+    "pending_tasks_count": 0,
+    "scheduler_failed_tasks": [
+      "place_fan",
+      "place_mouse_pad",
+      "put_object_cabinet",
+      "stamp_seal"
+    ],
+    "schema": "robotwin-recovery-audit/1",
+    "status": "INCOMPLETE",
+    "updated_at": "2026-10-12T23:28:04.270551+08:00"
+  },
+  "evaluation_audit_path": "results/eval_runs/robotwin_full50_randomized/deploy_e1flow_h36_a10040_s0_best__demo_randomized/e1flow_h36_a10040_s0_best_full50/recovery_audit.json",
+  "last_infrastructure_events": [
+    {
+      "attempt": 2,
+      "kind": "infrastructure_failure",
+      "policy_outcome_recorded": false,
+      "reason": "No evaluation progress for 300.8s in move_stapler_pad; slots={'0': {'accepted': True, 'episode_id': 32, 'mode': 'waiting_obs', 'seed': 100036}}",
+      "task_name": "move_stapler_pad",
+      "updated_at": "2026-10-12T23:10:19.486878",
+      "worker_index": 5
+    },
+    {
+      "attempt": 2,
+      "kind": "infrastructure_failure",
+      "policy_outcome_recorded": false,
+      "reason": "No evaluation progress for 300.8s in move_stapler_pad; slots={'0': {'accepted': True, 'episode_id': 32, 'mode': 'waiting_obs', 'seed': 100036}}",
+      "task_name": "move_stapler_pad",
+      "updated_at": "2026-10-12T23:16:58.927683",
+      "worker_index": 5
+    },
+    {
+      "attempt": 2,
+      "kind": "infrastructure_failure",
+      "policy_outcome_recorded": false,
+      "reason": "No evaluation progress for 304.4s in move_stapler_pad; slots={'0': {'accepted': True, 'episode_id': 32, 'mode': 'waiting_obs', 'seed': 100036}}",
+      "task_name": "move_stapler_pad",
+      "updated_at": "2026-10-12T23:23:44.718769",
+      "worker_index": 5
+    }
+  ],
+  "queues": {
+    "robotwin_flow_timefix_20261012_s0": {
+      "pid": 276523,
+      "process_state": "S",
+      "state": null,
+      "status_tail": [
+        "[2026-10-12T13:37:04+08:00] START stage=smoke arm=e2dflow steps=200 GPUs=1,2,3,5 effective_batch=96 run=/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/timefix_20261012/smoke_e2dflow_timefix_20261012_s0+acrosswam2_robotwin_e2dflow_h36_timefix_s0",
+        "[2026-10-12T13:54:04+08:00] COMPLETE stage=smoke arm=e2dflow steps=200",
+        "[2026-10-12T13:54:05+08:00] START stage=formal arm=e2dflow steps=25000 GPUs=1,2,3,5 effective_batch=96 run=/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/timefix_20261012/formal_e2dflow_timefix_20261012_s0+acrosswam2_robotwin_e2dflow_h36_timefix_s0"
+      ]
+    },
+    "robotwin_bottleneck_study_20261012_s0": {
+      "pid": 503443,
+      "process_state": "S",
+      "state": {
+        "status": "WAIT_CURRENT_MATCHED_PAIR",
+        "time": "2026-10-12T23:27:59.185723+08:00"
+      },
+      "status_tail": []
+    },
+    "vam2_conditioned_repair_20261012": {
+      "pid": 499203,
+      "process_state": "S",
+      "state": null,
+      "status_tail": [
+        "[2026-10-12T16:28:04+08:00] WAIT_EVAL_GPU6_RELEASE"
+      ]
+    },
+    "robotwin_recovery_monitor_20261012": {
+      "pid": 499204,
+      "process_state": "S",
+      "state": null,
+      "status_tail": []
+    }
+  },
+  "fast_runtime": {
+    "status": "PASS",
+    "speedup_single_gpu": 2.824327032454963,
+    "memory_reduction_fraction": 0.3478357556538767,
+    "scope": "single-GPU real-batch forward/backward/clip/AdamW; excludes dataloading, DDP, validation",
+    "smoke_steps": 200,
+    "trainer_smoke": "results/acrosswam2_robotwin/fastpath_smoke_20261012/fastpath_smoke_20261012_s0+acrosswam2_robotwin_e2dflow_h36_timefix_s0"
+  },
+  "disk_free_gib": 199.4,
+  "gpu_query": {
+    "columns": [
+      "index",
+      "used_mib",
+      "free_mib",
+      "utilization_percent"
+    ],
+    "rows": [
+      [
+        0,
+        28101,
+        12342,
+        0
+      ],
+      [
+        1,
+        24681,
+        15762,
+        77
+      ],
+      [
+        2,
+        24705,
+        15738,
+        57
+      ],
+      [
+        3,
+        24681,
+        15762,
+        57
+      ],
+      [
+        4,
+        23284,
+        17158,
+        0
+      ],
+      [
+        5,
+        35704,
+        4738,
+        98
+      ],
+      [
+        6,
+        30661,
+        9781,
+        0
+      ],
+      [
+        7,
+        19637,
+        20806,
+        0
+      ]
+    ]
+  },
+  "new_blocker": {
+    "task": "move_stapler_pad",
+    "observed": "Repeated attempt=2 infrastructure failures while dedicated worker remains alive.",
+    "source_explanation": "preferred_tasks can re-claim failed tasks after per-task retry_counts has reached max_retries; the failed task is selected again before later preferred tasks.",
+    "action_status": "Scheduled for repair; no runner code changed by this schedule update."
+  },
+  "limits": [
+    "Incomplete benchmark; no complete success rate.",
+    "New five-arm 75k cohort has not started.",
+    "Single-GPU speedup excludes dataloading, DDP and validation.",
+    "Dates after current paired training are conditional planning estimates."
+  ]
+}

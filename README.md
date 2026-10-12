@@ -85,7 +85,8 @@ docs/                       R&D plans, interface decisions and daily schedule
 
 - [Self-developed WAM2 implementation-path survey](docs/acrosswam2_self_research_paths_20260908.md)
 - [AcrossWAM2.0 R&D plan](docs/acrosswam2_rd_plan.md)
-- [Current 30-day daily execution plan (2026-09-11—2026-10-10)](docs/acrosswam2_month_plan_20260911_20261010.md)
+- [Current rolling daily schedule and progress (2026-09-11—2026-10-31)](docs/acrosswam2_schedule_update_20260922.md)
+- [Historical 30-day plan baseline (2026-09-11—2026-10-10)](docs/acrosswam2_month_plan_20260911_20261010.md)
 - [Historical September execution plan](docs/acrosswam2_daily_plan_202609.md)
 - [AcrossVAM1-DiT bridge plan](docs/vam1_dit_bridge_execution_plan.md)
 - [AcrossVAM1-DiT full-data training status](docs/vam1_dit_full_training_20260905.md)
