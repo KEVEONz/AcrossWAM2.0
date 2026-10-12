@@ -1,0 +1,126 @@
+# Fixed timestamps and seeded initialization; separate cohort from historical runs.
+# GPU1/2/3/5 x microbatch6 x accumulation4 = effective batch96.
+run_id: acrosswam2_robotwin_e1flow_h36_timefix_s0
+run_root_dir: results/acrosswam2_robotwin/timefix_20261012
+seed: 0
+trackers: []
+wandb_entity: null
+wandb_project: AcrossWAM2
+is_debug: false
+framework:
+  name: AcrossWAM2
+  acrosswam2:
+    experiment_id: E1FLOW-ROBOTWIN-H36-TIMEFIX-S0
+    comparison_group: robotwin_qwen35_flow36_timefix_seeded_bs96_25k_gpu1235_s0_v2
+    formal_run: true
+    deployment_parameter_budget: 1200000000
+    dataset_manifest: manifests/robotwin_merged_task_stratified_seed2026.json
+    vlm:
+      family: qwen35
+      model_path: /data/models/AcrossWAM2.0/Qwen3.5-0.8B
+      freeze_vision: false
+      freeze_text: false
+      gradient_checkpointing: false
+    context:
+      dim: 512
+      num_tokens: 64
+      num_layers: 2
+      num_heads: 8
+      dropout: 0.0
+      num_language_tokens: 0
+    world:
+      mode: none
+      depth: 4
+      num_heads: 8
+      ffn_ratio: 4.0
+      num_tokens: 64
+      target_times_s:
+      - 0.2
+      - 0.4
+      gate_init: -4.0
+    target:
+      encoder_name: openclip_convnext_large_d_320
+      checkpoint: /data/models/AcrossWAM2.0/CLIP-convnext_large_d_320.laion2B-s29B-b131K-ft-soup/open_clip_pytorch_model.bin
+      encoder_dim: 1536
+      num_slots: 64
+      max_time_error_s: 0.026
+    action:
+      kind: flow
+      action_dim: 16
+      state_dim: 16
+      horizon: 36
+      hidden_dim: 512
+      depth: 4
+      num_heads: 8
+      flow_steps: 4
+      flow_train_time_alpha: 1.5
+      flow_train_time_beta: 1.5
+      flow_validation_seed: 20261004
+      language_fusion: none
+    loss:
+      future_weight: 0.0
+      anchor_weight: 0.0
+      teacher_weight: 0.0
+      gate_weight: 0.0
+      future_kind: mse_cosine
+    vam2:
+      enabled: false
+      mode: disabled
+      schema_version: across-vam/2.0
+datasets:
+  vla_data:
+    data_root_dir: /data/models/AcrossWAM2.0/dataset
+    data_mix: robotwin_merged
+    image_resolution: 256
+    per_device_batch_size: 6
+    val_tail_ratio: 0.01
+    val_split_strategy: task_stratified
+    val_split_seed: 2026
+    train_split_all: false
+    episode_split_manifest: manifests/robotwin_merged_task_stratified_seed2026.json
+    video_backend: pyav
+    num_frames: 7
+    sec_chunk: 1.2
+    lang_dropout_prob: 0.1
+    uncond_instruction: Perform the default behavior.
+    enable_primary_video_aug: false
+    enable_primary_random_resized_crop: false
+    enable_video_frame_cache: false
+    num_workers: 4
+    val_num_workers: 2
+    persistent_workers: false
+    drop_last: true
+trainer:
+  max_train_steps: 25000
+  num_warmup_steps: 1500
+  save_interval: 5000
+  eval_interval: 500
+  eval_batches: 80
+  selection_metric: val/action_mse
+  selection_mode: min
+  selection_min_delta: 0.0
+  resume_from_checkpoint: null
+  learning_rate:
+    base: 0.0001
+    vlm:
+      lr: 0.0001
+      modules:
+      - policy_backend.adapter.model
+  lr_scheduler_type: cosine_with_min_lr
+  scheduler_specific_kwargs:
+    min_lr: 5.0e-07
+  freeze:
+    vlm_mode: full
+  logging_frequency: 10
+  gradient_clipping: 1.0
+  gradient_accumulation_steps: 4
+  ddp_find_unused_parameters: false
+  optimizer:
+    betas:
+    - 0.9
+    - 0.95
+    eps: 1.0e-08
+    weight_decay: 1.0e-08
+  pretrained_checkpoint: null
+  load_pretrained_policy_flow: false
+  use_pretrained_dataset_statistics: false

@@ -991,3 +991,11 @@ tools/acrosswam2/smoke_qwen35_adapter.py --device cuda:0
 - **迁移后的测试**：冻结 Flow 配置的路径改为当前 checkout 下的同名受版本控制配置，仍逐文件核对原 SHA-256，不修改冻结清单。参数审计分为冻结报告检查、真实小型 safetensors fixture 的读取计数测试、历史 checkpoint 的可选实物复核；后者仅因 checkpoint 指针未迁移而跳过，恢复指针后仍严格检查完整权重和导出身份。
 - **验证结果**：CPU 定向测试 `45 passed`；完整 `tests/acrosswam2` 回归 `158 passed, 1 skipped`，唯一跳过项为上述历史 checkpoint 实物复核；`tools/acrosswam2/run_contract_smoke.py` PASS。实际读取本机 LIBERO 的 episode 1692（109 帧），经真实 PyAV 解码及数据变换验证起点时间 `[0,0.2,0.4]`、未来目标均有效；最后一步时间 `[0,0,0]`，帧掩码 `[True,False,False]`，两个未来目标均无效。该读帧检查使用 32 像素分辨率，只验证数据链路。
 - **实验边界**：本次为 CPU 工程验证。修复不会追溯改变已有 checkpoint、冻结实验配置或历史成功率；未来监督和初始化协议已变化，需要所有对照臂在修复版本上从头训练才能形成新的匹配比较。旧实验的精确继续训练应使用基线提交及原运行状态；不能把新代码继续训练所得结果计作原协议复现。
+
+### 2026-10-12 — 冻结修复版本的 RoboTwin E2D-Flow / E1-Flow 训练队列
+
+- **用户指令与下一步**：用户要求启动下一步训练。推进 RoboTwin 的 OpenCLIP direct-world + Flow 动作头；VAM2 教师先前验收未通过，保持关闭。配置、模型初始化和时间协议均为新 cohort，不将历史 E1-Flow checkpoint 当作匹配基线。
+- **固定合同**：Qwen3.5-0.8B 全量微调，16D action/state、36步动作预测、4步 Flow 积分、seed0、同一冻结 RoboTwin split、25,000 optimizer steps。视频窗口1.2秒采7帧，对应30Hz索引 `[0,6,12,18,24,30,36]`，确保0.2/0.4秒未来特征均有真实监督。E1-Flow/E2D-Flow 除身份、world mode、future/anchor loss 权重外配置完全一致；两者都从原始预训练 Qwen 权重重新初始化。
+- **资源与保存**：GPU1/2/3/5，各卡 microbatch6、accumulation4，总 batch96；每500步用80个全局24样本的 validation batches（1,920样本）选点，每5,000步保存周期状态，并保留 validation-best / final。实时准入要求各卡空闲至少28GiB、磁盘至少50GiB；保留正在运行的旧 E1-Flow full-50 评测和外部 GPU4 作业。新资源合同只在本组内比较，不与旧8卡训练混作同资源测量。
+- **冻结与队列**：`manifests/robotwin_flow_timefix_20261012_s0.json` 固定82个源码/配置/数据清单文件及10个模型资产文件的 SHA-256，清单hash=`e062fd5d1a54652bfc1b29657852556b3e30b088a2c15e0975371f07ff5238ce`。启动脚本 `experiments/run_scripts/run_robotwin_flow_timefix_20261012.sh` 按 E2D-Flow 200步 smoke → E2D-Flow 25k → 匹配 E1-Flow 25k 顺序执行；smoke 必须有完整 final checkpoint、有限 validation action MSE 和正的有效未来特征 MSE，才能进入正式训练。正式训练不继承 smoke 权重。
+- **检查与状态定位**：新协议/时间/种子定向 CPU 回归 `23 passed`，脚本 `bash -n` 通过。运行时记录实际 Git commit、依赖版本、显存快照和阶段状态；队列日志位于 `logs/local_a100/robotwin_flow_timefix_20261012_s0/`，模型输出位于 `results/acrosswam2_robotwin/timefix_20261012/`。本条记录冻结训练计划与启动前检查，实际进度以队列状态和训练日志为准，不预先声明训练完成或模型效果。
