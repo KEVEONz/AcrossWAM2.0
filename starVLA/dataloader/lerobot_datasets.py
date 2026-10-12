@@ -58,12 +58,21 @@ def _use_training_transforms(mode: str) -> bool:
     raise ValueError(f"Unsupported dataset mode `{mode}` for transform selection.")
 
 
-def _sample_video_delta_indices(action_delta_indices: Sequence[int], num_frames: int) -> list[int]:
+def _sample_video_delta_indices(
+    action_delta_indices: Sequence[int],
+    num_frames: int,
+    *,
+    include_window_end: bool = False,
+) -> list[int]:
     if num_frames < 1:
         raise ValueError(f"`num_frames` must be >= 1, got {num_frames}.")
     action_arr = np.asarray(action_delta_indices, dtype=np.int64).reshape(-1)
     if action_arr.size == 0:
         raise ValueError("`action_delta_indices` cannot be empty when building video sampling indices.")
+    if include_window_end:
+        # Actions describe intervals; the observation after the final action is
+        # needed to supervise the complete physical window (e.g. 0.4s at 20Hz).
+        action_arr = np.append(action_arr, action_arr[-1] + 1)
     if num_frames == 1:
         return [int(action_arr[0])]
     if num_frames == 2:
@@ -215,6 +224,7 @@ def make_LeRobotSingleDataset(
         sampled_video_delta = _sample_video_delta_indices(
             action_delta_indices=action_delta_indices,
             num_frames=num_frames,
+            include_window_end=str(framework_name or "").lower() == "acrosswam2",
         )
         modality_config["video"].delta_indices = sampled_video_delta
         print(

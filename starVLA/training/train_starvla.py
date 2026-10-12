@@ -249,6 +249,8 @@ class VLATrainer(TrainerUtils):
     def prepare_training(self):
         rank = dist.get_rank() if dist.is_initialized() else 0
         seed = self.config.seed + rank if hasattr(self.config, "seed") else rank + 3047
+        # Training noise and workers may differ by rank. Resume restores saved
+        # RNG state after this reseed; model initialization uses the shared seed.
         set_seed(seed)
 
         # Strict finetune initialization from a full model checkpoint, if configured.
@@ -984,6 +986,8 @@ def main(cfg) -> None:
 
     # create output directory and save config
     setup_directories(cfg=cfg)
+    # Initialize trainable weights reproducibly and identically on every rank.
+    set_seed(int(getattr(cfg, "seed", 3047)))
     # build model
     vla = build_framework(cfg)
     vla = apply_training_freeze_policy(vla, cfg)

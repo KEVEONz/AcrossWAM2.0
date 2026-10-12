@@ -24,7 +24,9 @@ def test_action_flow_ablation_configs_and_manifest_are_frozen_and_matched() -> N
     assert payload["max_train_steps"] == 25_000 and payload["smoke_steps"] == 200
     configs = {}
     for arm, record in payload["configs"].items():
-        path = Path(record["config"])
+        # The immutable manifest retains the original host path. Resolve the
+        # versioned config in this checkout and still require its exact hash.
+        path = ROOT / "starVLA/config/training" / Path(record["config"]).name
         assert path.is_file()
         assert hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"]
         configs[arm] = yaml.safe_load(path.read_text())

@@ -68,3 +68,23 @@ def test_future_and_anchor_losses_are_masked() -> None:
     torch.testing.assert_close(losses["future_mse"], torch.zeros_like(losses["future_mse"]))
     torch.testing.assert_close(losses["anchor_loss"], torch.zeros_like(losses["anchor_loss"]))
     assert losses["future_loss_count"].item() == valid.sum().item() * 512
+
+
+def test_all_missing_future_frames_have_zero_loss_and_gradient() -> None:
+    future = torch.randn(1, 2, 3, 512, requires_grad=True)
+    anchor = torch.randn(1, 2, 3, 512, requires_grad=True)
+    valid = torch.zeros(1, 2, 3, dtype=torch.bool)
+    times = torch.tensor([[0.2, 0.4]])
+    prediction = WorldPrediction(
+        future_tokens=future, residual_tokens=None, predicted_anchor=anchor,
+        valid_mask=torch.ones_like(valid), target_times_s=times, mode="direct",
+    )
+    target = FutureTarget(
+        tokens=torch.randn_like(future), valid_mask=valid, target_times_s=times,
+        current_anchor=torch.randn_like(anchor),
+    )
+    losses = compute_future_loss(prediction, target, loss_kind="mse_cosine")
+    assert losses["future_loss"].item() == losses["anchor_loss"].item() == 0.0
+    assert losses["future_loss_count"].item() == losses["future_cosine_count"].item() == 0
+    (losses["future_loss"] + losses["anchor_loss"]).backward()
+    assert torch.count_nonzero(future.grad).item() == torch.count_nonzero(anchor.grad).item() == 0

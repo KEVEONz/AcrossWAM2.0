@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import pytest
 import torch
 
 from starVLA.dataloader.acrosswam2_train_collator import AcrossWAM2TrainCollator
@@ -26,6 +27,8 @@ def _sample():
         "action": torch.randn(2, 4),
         "embodiment_id": 1,
         "action_hz": 20.0,
+        "video_times_s": torch.tensor([0.0, 0.2, 0.4]),
+        "video_valid_mask": torch.ones(3, dtype=torch.bool),
     }
 
 
@@ -66,6 +69,28 @@ def test_text_dropout_is_train_only() -> None:
     )
     assert collator.train()([_sample()])["instructions"] == ["default behavior"]
     assert collator.eval()([_sample()])["instructions"] == ["fold the towel"]
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "error", "message"),
+    [
+        ("video_times_s", None, ValueError, "actual video_times_s"),
+        ("video_times_s", [0.0, 0.2], ValueError, "frame count"),
+        ("video_times_s", [0.0, float("nan"), 0.4], ValueError, "finite"),
+        ("video_times_s", [0.0, 0.4, 0.2], ValueError, "non-decreasing"),
+        ("video_valid_mask", None, ValueError, "video_valid_mask"),
+        ("video_valid_mask", [True, False], ValueError, "frame count"),
+        ("video_valid_mask", [1, 1, 0], TypeError, "bool"),
+    ],
+)
+def test_collator_rejects_missing_or_invalid_video_metadata(field, value, error, message):
+    sample = _sample()
+    sample[field] = value
+    collator = AcrossWAM2TrainCollator(
+        policy_cfg=AcrossWAM2Config(), model_path="unused", video_window_sec=0.4, processor=FakeProcessor(),
+    ).eval()
+    with pytest.raises(error, match=message):
+        collator([sample])
 
 
 def test_hard_negative_text_is_train_only_and_masks_dropout() -> None:

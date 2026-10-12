@@ -176,7 +176,8 @@ def compute_future_loss(
     if loss_kind == "mse":
         future_loss = future_mse
     elif loss_kind == "mse_cosine":
-        future_loss = future_mse + (1.0 - cosine_mean)
+        cosine_loss = (1.0 - cosine).masked_fill(~valid, 0).sum() / cosine_count.clamp_min(1)
+        future_loss = future_mse + cosine_loss
     else:
         raise ValueError(f"unsupported future loss kind: {loss_kind}")
     return {

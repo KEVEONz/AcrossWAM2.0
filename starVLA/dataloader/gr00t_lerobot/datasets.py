@@ -1623,6 +1623,41 @@ class LeRobotSingleDataset(Dataset):
         )
         return self.dataset_path / video_filename
 
+    def _video_sample_indices(
+        self,
+        key: str,
+        base_index: int,
+        episode_length: int,
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Return decoded frame indices and validity before boundary padding."""
+        if not 0 <= base_index < episode_length:
+            raise ValueError(f"Video base_index={base_index} outside episode length={episode_length}.")
+        delta = np.asarray(self.delta_indices[key], dtype=np.int64).reshape(-1)
+        if delta.size == 0:
+            raise ValueError(f"Empty delta_indices for video key={key} in dataset={self.dataset_name}.")
+        # Wrist views remain static and share the same selection in both loaders.
+        if "wrist" in key.lower():
+            delta = delta[:1]
+        requested = delta + int(base_index)
+        valid = (requested >= 0) & (requested < episode_length)
+        return np.clip(requested, 0, episode_length - 1), valid
+
+    def get_video_timing(
+        self,
+        trajectory_id: int,
+        key: str,
+        base_index: int,
+    ) -> dict[str, np.ndarray]:
+        """Describe the actual decoded frames relative to the current observation."""
+        self._set_curr_episode(trajectory_id)
+        indices, valid = self._video_sample_indices(key, base_index, self._curr_length)
+        absolute_indices = self._curr_from_index + np.append(indices, int(base_index))
+        timestamps = self._to_float64_timestamps(self._fetch_hf_column("timestamp", absolute_indices))
+        times = timestamps[:-1] - timestamps[-1]
+        if not np.isfinite(times).all() or np.any(np.diff(times) < 0):
+            raise ValueError("Sampled video timestamps must be finite and non-decreasing.")
+        return {"video_times_s": times.astype(np.float32), "video_valid_mask": valid}
+
     def get_video(
         self,
         trajectory_id: int,
@@ -1641,15 +1676,7 @@ class LeRobotSingleDataset(Dataset):
             np.ndarray: The video frames for the trajectory and frame indices. Shape: (T, H, W, C)
         """
         self._set_curr_episode(trajectory_id)
-        delta = np.asarray(self.delta_indices[key], dtype=np.int64).reshape(-1)
-        if delta.size == 0:
-            raise ValueError(f"Empty delta_indices for video key={key} in dataset={self.dataset_name}.")
-        # Wrist stream is consumed as a static image: decode only the chunk initial frame.
-        # This keeps wrist decoding independent from `num_frames`.
-        if "wrist" in key.lower():
-            delta = delta[:1]
-        step_indices = delta + int(base_index)
-        step_indices = np.clip(step_indices, 0, self._curr_length - 1)
+        step_indices, _ = self._video_sample_indices(key, base_index, self._curr_length)
         assert key.startswith("video."), f"Video key must start with 'video.', got {key}"
         key = key.replace("video.", "")
         video_path = self.get_video_path(trajectory_id, key)
@@ -2318,17 +2345,12 @@ class CachedLeRobotSingleDataset(LeRobotSingleDataset):
         key: str,
         base_index: int,
     ) -> np.ndarray:
-        delta = np.asarray(self.delta_indices[key], dtype=np.int64).reshape(-1)
-        if delta.size == 0:
-            raise ValueError(f"Empty delta_indices for video key={key} in dataset={self.dataset_name}.")
-        # Wrist stream is consumed as a static image: decode only the chunk initial frame.
-        # This keeps wrist decoding independent from `num_frames`.
-        if "wrist" in key.lower():
-            delta = delta[:1]
-        step_indices = delta + int(base_index)
+        self._set_curr_episode(trajectory_id)
         trajectory_index = self._cache_traj_id_to_index_all[int(trajectory_id)]
         max_length = int(self._video_cache_manifest["trajectory_lengths_all"][trajectory_index])
-        step_indices = np.clip(step_indices, 0, max_length - 1)
+        if max_length != self._curr_length:
+            raise ValueError("Video cache episode length differs from dataset metadata; rebuild the frame cache.")
+        step_indices, _ = self._video_sample_indices(key, base_index, max_length)
         assert key.startswith("video."), f"Video key must start with 'video.', got {key}"
         absolute_indices = self._cache_start_indices_all[trajectory_index] + step_indices
         frames = self._ensure_video_memmap_open(key)[absolute_indices]
@@ -2860,7 +2882,10 @@ class LeRobotMixtureDataset(Dataset):
                 )
                 transforms = self._get_transforms_for_selected_video_keys(dataset, selected_video_keys)
                 data = transforms(raw_data)
-                return self._build_output_sample(dataset, data, selected_video_keys)
+                sample = self._build_output_sample(dataset, data, selected_video_keys)
+                primary_key = next(key for key in selected_video_keys if "wrist" not in key.lower())
+                sample.update(dataset.get_video_timing(trajectory_id, primary_key, step))
+                return sample
 
                 
             except Exception as e:

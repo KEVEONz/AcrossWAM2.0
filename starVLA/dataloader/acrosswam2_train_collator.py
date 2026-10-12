@@ -83,14 +83,28 @@ class AcrossWAM2TrainCollator:
 
     def _video_times(self, sample: dict[str, Any], frame_count: int) -> Tensor:
         explicit = sample.get("video_times_s")
-        if explicit is not None:
-            times = torch.as_tensor(explicit, dtype=torch.float32).flatten()
-            if times.numel() != frame_count:
-                raise ValueError("explicit video_times_s length does not match frame count")
-            return times
-        if frame_count == 1:
+        if explicit is None and frame_count == 1:
             return torch.zeros(1, dtype=torch.float32)
-        return torch.linspace(0.0, self.video_window_sec, frame_count, dtype=torch.float32)
+        if explicit is None:
+            raise ValueError("multi-frame samples require actual video_times_s from the dataset")
+        times = torch.as_tensor(explicit, dtype=torch.float32)
+        if times.shape != (frame_count,):
+            raise ValueError("explicit video_times_s length does not match frame count")
+        if not torch.isfinite(times).all() or torch.any(times[1:] < times[:-1]):
+            raise ValueError("video_times_s must be finite and non-decreasing")
+        return times
+
+    @staticmethod
+    def _video_mask(sample: dict[str, Any], frame_count: int) -> Tensor:
+        explicit = sample.get("video_valid_mask")
+        if explicit is None:
+            raise ValueError("samples require video_valid_mask from the dataset")
+        mask = torch.as_tensor(explicit)
+        if mask.dtype != torch.bool:
+            raise TypeError("video_valid_mask must be bool")
+        if mask.shape != (frame_count,):
+            raise ValueError("video_valid_mask length does not match frame count")
+        return mask
 
     @staticmethod
     def _normalize_instruction(text: str) -> str:
@@ -177,7 +191,7 @@ class AcrossWAM2TrainCollator:
 
             temporal = primary[0]
             videos.append(temporal.float().div(255.0) if temporal.dtype == torch.uint8 else temporal.float())
-            video_masks.append(torch.ones(temporal.shape[0], dtype=torch.bool))
+            video_masks.append(self._video_mask(sample, temporal.shape[0]))
             video_times.append(self._video_times(sample, temporal.shape[0]))
 
             state = torch.as_tensor(sample["state"], dtype=torch.float32)

@@ -112,6 +112,25 @@ tokens or symlinks to private storage.
 
 ## Contract smoke tests
 
+The independent AcrossWAM2 core can be checked on CPU without pretrained weights:
+
+```bash
+CUDA_VISIBLE_DEVICES="" NO_ALBUMENTATIONS_UPDATE=1 python -m pytest tests/acrosswam2 -q -rs
+python tools/acrosswam2/run_contract_smoke.py --output /tmp/acrosswam2-contract-smoke.json
+```
+
+The historical checkpoint parameter audit is skipped when its external run
+artifacts are absent. The recorded parameter report and the audit's tensor
+counting logic are still tested. Frozen config hashes are checked against files
+in the current checkout, so migration does not require the original host path.
+
+AcrossWAM2 training now uses dataset timestamps and boundary masks for future
+frames, includes the observation at the action-window endpoint, and seeds model
+initialization before building the framework. See the 2026-10-12 entry in
+[the development log](docs/dev_log.md) for the protocol change and validation.
+
+Legacy provider checks:
+
 ```bash
 python tools/test_video_world_provider_contract.py
 python tools/test_merge_compatible_checkpoint.py
