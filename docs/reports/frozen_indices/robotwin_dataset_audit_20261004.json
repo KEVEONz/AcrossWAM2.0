@@ -1,0 +1,120 @@
+{
+  "schema_version": "acrosswam2-robotwin-dataset-audit/1.0",
+  "status": "PASS",
+  "audited_at_utc": "2026-10-04T08:26:42.935434+00:00",
+  "dataset_root": "/9950backfile/zhangyafei/AcrossWAM/dataset/robotwin_merged",
+  "dataset_identity": {
+    "codebase_version": "v3.0",
+    "robot_type": "aloha",
+    "fps": 30,
+    "declared_episodes": 27500,
+    "episode_metadata_rows": 27500,
+    "declared_frames": 6077247,
+    "data_parquet_rows": 6077247,
+    "declared_tasks": 23607,
+    "task_table_rows": 23607,
+    "normalized_episode_instruction_count": 23597,
+    "singleton_episode_instruction_groups": 21804,
+    "repeated_episode_instruction_groups": 1793,
+    "episodes_in_repeated_instruction_groups": 5696,
+    "loader_task_stratified_val_count_if_ratio_0_01": 1793,
+    "loader_task_stratified_val_fraction_if_ratio_0_01": 0.0652,
+    "train_split": "0:27500",
+    "evaluation_split_present": false,
+    "action_shape": [
+      16
+    ],
+    "state_shape": [
+      16
+    ],
+    "camera_features": [
+      "observation.images.cam_high",
+      "observation.images.cam_left_wrist",
+      "observation.images.cam_right_wrist"
+    ],
+    "episode_length_min_median_max": [
+      74,
+      165.0,
+      1084
+    ]
+  },
+  "data_parquet_files": {
+    "data/chunk-000/file-000.parquet": 692166,
+    "data/chunk-000/file-001.parquet": 676532,
+    "data/chunk-000/file-002.parquet": 644888,
+    "data/chunk-000/file-003.parquet": 592814,
+    "data/chunk-000/file-004.parquet": 695504,
+    "data/chunk-000/file-005.parquet": 664686,
+    "data/chunk-000/file-006.parquet": 654478,
+    "data/chunk-000/file-007.parquet": 627055,
+    "data/chunk-000/file-008.parquet": 703833,
+    "data/chunk-000/file-009.parquet": 125291
+  },
+  "camera_shards": {
+    "cam_high": {
+      "episode_count": 27500,
+      "unique_referenced_shards": 207,
+      "physical_mp4_shards": 207,
+      "missing_references": [],
+      "orphan_shard_count": 0,
+      "decoded_sample": {
+        "path": "/9950backfile/zhangyafei/AcrossWAM/dataset/robotwin_merged/videos/observation.images.cam_high/chunk-000/file-000.mp4",
+        "codec": "libdav1d",
+        "width": 640,
+        "height": 480,
+        "fps": 30.00038907528182,
+        "first_frame_shape_rgb": [
+          480,
+          640,
+          3
+        ]
+      }
+    },
+    "cam_left_wrist": {
+      "episode_count": 27500,
+      "unique_referenced_shards": 118,
+      "physical_mp4_shards": 118,
+      "missing_references": [],
+      "orphan_shard_count": 0,
+      "decoded_sample": {
+        "path": "/9950backfile/zhangyafei/AcrossWAM/dataset/robotwin_merged/videos/observation.images.cam_left_wrist/chunk-000/file-000.mp4",
+        "codec": "libdav1d",
+        "width": 640,
+        "height": 480,
+        "fps": 30.000206600345404,
+        "first_frame_shape_rgb": [
+          480,
+          640,
+          3
+        ]
+      }
+    },
+    "cam_right_wrist": {
+      "episode_count": 27500,
+      "unique_referenced_shards": 124,
+      "physical_mp4_shards": 124,
+      "missing_references": [],
+      "orphan_shard_count": 0,
+      "decoded_sample": {
+        "path": "/9950backfile/zhangyafei/AcrossWAM/dataset/robotwin_merged/videos/observation.images.cam_right_wrist/chunk-000/file-000.mp4",
+        "codec": "libdav1d",
+        "width": 640,
+        "height": 480,
+        "fps": 30.00020909017285,
+        "first_frame_shape_rgb": [
+          480,
+          640,
+          3
+        ]
+      }
+    }
+  },
+  "metadata_sha256": {
+    "meta/info.json": "08eb275079446a3a1d08d27c8143bd73a34cbfe9ad81e01ddda6d902408a22dc",
+    "meta/modality.json": "0dad891a69db0bbe322508783bb1c38954a8032d1d3b0d49dce6186114fbddb4",
+    "meta/tasks.parquet": "a1cb6856b3ebb357519a29a930fcf57e5eec3c770e645ac470c7e211b9c7e9d6",
+    "meta/episodes/chunk-000/file-000.parquet": "c6bfe9b4b0b8e90dfc85882eee8905bc3c6b4e1eab2f678cd44af610e601baf7"
+  },
+  "payload_hashing": "data parquet and video payload contents are not SHA-256 hashed by this audit",
+  "errors": []
+}

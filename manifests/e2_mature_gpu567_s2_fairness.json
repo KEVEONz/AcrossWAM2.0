@@ -1,0 +1,58 @@
+{
+  "allowed_primary_changes": {
+    "E2D_vs_E2R": [
+      "world.mode"
+    ],
+    "E2R_vs_E2W": [
+      "world.mode",
+      "action.depth",
+      "action.ffn_ratio",
+      "action.capacity_match_target_params",
+      "action.capacity_match_tolerance",
+      "loss.future_weight",
+      "loss.anchor_weight"
+    ]
+  },
+  "configs": {
+    "E2D": {
+      "fingerprint": "0692e14987e174f0df047c01cecc96fe55ae5b643813104f2fa1ab785229bdfa",
+      "path": "/9950backfile/zhangyafei/AcrossWAM2.0/starVLA/config/training/acrosswam2_libero_e2d_mature_gpu567_s2.yaml",
+      "sha256": "8d8ff3a87938cdad8a9dfc0f1c8307e1cb439142c1f4a93065dee85939544676"
+    },
+    "E2R": {
+      "fingerprint": "4d111eec20a3b8cd989085d982740ec7120dbbf04d38ba8553cab0606d90158c",
+      "path": "/9950backfile/zhangyafei/AcrossWAM2.0/starVLA/config/training/acrosswam2_libero_e2r_mature_gpu567_s2.yaml",
+      "sha256": "24cb3e54c105111f304fa1e6809a325c53be61b13013aaf34758d31185c6624a"
+    },
+    "E2W": {
+      "fingerprint": "e767e47750bcf443ec0871205bee1bcb011acff1b755b064bc9959f6fdb45cd7",
+      "path": "/9950backfile/zhangyafei/AcrossWAM2.0/starVLA/config/training/acrosswam2_libero_e2w_mature_gpu567_s2.yaml",
+      "sha256": "843b20e3ba61d34b84b9fca3e4ff447cfdcf520ebc682a1f8dc32118c72fb053"
+    }
+  },
+  "counts": {
+    "E2D": {
+      "action": 17172512,
+      "controlled_deploy_subsystem": 37744161,
+      "fusion": 1053697,
+      "world": 19517952
+    },
+    "E2R": {
+      "action": 17172512,
+      "controlled_deploy_subsystem": 37744161,
+      "fusion": 1053697,
+      "world": 19517952
+    },
+    "E2W": {
+      "action": 36688997,
+      "controlled_deploy_subsystem": 37742694,
+      "fusion": 1053697,
+      "world": 0
+    }
+  },
+  "e2w_vs_e2r_relative_parameter_error": 3.886693891539939e-05,
+  "schema_version": "acrosswam2-e2-fairness/1.0",
+  "status": "pass",
+  "tolerance": 0.01,
+  "training_only_target_excluded": true
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "acrosswam2-action-flow-ablation/1.0",
+  "status": "FROZEN",
+  "hypothesis": "Under the same four-step flow action expert and fixed training budget, direct future-feature conditioning changes action fit/smoothness/closed-loop success relative to no-world flow.",
+  "single_factor": "world future conditioning (none vs direct); same Qwen3.5-0.8B, LIBERO manifest, dataset, action expert, seed, three-card resource mode and training budget.",
+  "seed": 0,
+  "gpu_ids": [
+    5,
+    6,
+    7
+  ],
+  "effective_batch": 96,
+  "max_train_steps": 25000,
+  "smoke_steps": 200,
+  "flow_inference_steps": 4,
+  "flow_validation_seed": 20261004,
+  "selection_metric": "val/action_mse",
+  "selection_mode": "min",
+  "evaluation": {
+    "suite": "libero_10",
+    "tasks": 10,
+    "episodes_per_task": 10,
+    "simulator_seed": 0,
+    "action_chunk": 8,
+    "paired_episode_keys": true,
+    "flow_sample_seed": 20261004
+  },
+  "configs": {
+    "flow_no_world": {
+      "config": "/9950backfile/zhangyafei/AcrossWAM2.0/starVLA/config/training/acrosswam2_libero_flow_no_world_mature_gpu567_s0.yaml",
+      "sha256": "93df5c785e4789d9423bd5e396a50a05786a93fd185f31e15d1868718e6b1124"
+    },
+    "flow_direct": {
+      "config": "/9950backfile/zhangyafei/AcrossWAM2.0/starVLA/config/training/acrosswam2_libero_flow_direct_mature_gpu567_s0.yaml",
+      "sha256": "41acdcd2d8ab0753fc83f91930686b9a967fa2c4978e8db128b7aa97f2286fc2"
+    }
+  },
+  "execution_guard": "Only launch from an approved host GPU session. Revalidate authorized GPU5/6/7 free memory immediately before each stage; never bypass denied access or touch other users’ processes.",
+  "run_outcome_location": "logs/gpu567/action_flow_ablation_s0.status and per-arm logs; this frozen protocol file is immutable after training starts.",
+  "manifest_sha256": "5b770a29d29be35107543f56c5c4e1449cdaa324f792cd77feef6ebc66871370"
+}

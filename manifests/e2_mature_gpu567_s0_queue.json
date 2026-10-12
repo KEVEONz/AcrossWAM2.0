@@ -1,0 +1,45 @@
+{
+  "schema_version": "acrosswam2-training-queue/1.0",
+  "gpu_ids": [
+    5,
+    6,
+    7
+  ],
+  "world_size": 3,
+  "effective_batch": 96,
+  "seed": 0,
+  "updates": 25000,
+  "order": [
+    "e2r",
+    "e2d",
+    "e2w",
+    "e1"
+  ],
+  "four_gpu_resume": false,
+  "configs": {
+    "e2r": {
+      "config": "starVLA/config/training/acrosswam2_libero_e2r_mature_gpu567_s0.yaml",
+      "sha256": "49afc4a23600c9fe301cc79d4de81870de6267658f222feaea69ceb0834745a8",
+      "run_id": "acrosswam2_libero_e2r_mature_gpu567_s0",
+      "world_mode": "residual"
+    },
+    "e2d": {
+      "config": "starVLA/config/training/acrosswam2_libero_e2d_mature_gpu567_s0.yaml",
+      "sha256": "be18b0b5696571eb6363fabdb65802365604f7ee84e1226d164e97d225cec952",
+      "run_id": "acrosswam2_libero_e2d_mature_gpu567_s0",
+      "world_mode": "direct"
+    },
+    "e2w": {
+      "config": "starVLA/config/training/acrosswam2_libero_e2w_mature_gpu567_s0.yaml",
+      "sha256": "551c915c4b793725350ab47ca74ae7d24333527f29ab3d111443a48992ddd45a",
+      "run_id": "acrosswam2_libero_e2w_mature_gpu567_s0",
+      "world_mode": "none"
+    },
+    "e1": {
+      "config": "starVLA/config/training/acrosswam2_libero_e1_mature_gpu567_s0.yaml",
+      "sha256": "af410a690e4d37082d838135b09130daf5035de125048e29e279b2f8a57e20e6",
+      "run_id": "acrosswam2_libero_e1_mature_gpu567_s0",
+      "world_mode": "none"
+    }
+  }
+}

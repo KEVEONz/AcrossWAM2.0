@@ -235,6 +235,10 @@ examples/MultiRobot/*
 checkpoints
 tmp
 tests/
+!tests/
+tests/*
+!tests/acrosswam2/
+!tests/acrosswam2/*.py
 .cursor/
 outputs/
 *.code-workspace
@@ -259,6 +263,12 @@ tmp/
 qwen3_weights
 .codex_*
 
+# Local source fallbacks downloaded during dependency diagnosis. The formal
+# OpenCLIP adapter uses the pinned timm API and does not vendor these repos.
+third_party/open_clip/
+third_party/ftfy/
+third_party/wcwidth/
+
 # --- migration / upload hygiene (2026-08-08) ---
 # Base model weights are redistributed separately; do not put 300MB+ binaries in git.
 weights/
@@ -274,3 +284,9 @@ latent_action_model/logs/
 # Local HF / packaging leftovers
 dataset/.hf_cache/
 lawam_migrate_bundle/
+
+# Local pretrained model assets and machine migration bundles are restored
+# separately from the versioned AcrossWAM2 source, configs and split manifests.
+/Qwen3.5-0.8B/
+/CLIP-convnext_large_d_320.laion2B-s29B-b131K-ft-soup/
+/AcrossWAM2.0_migration_*/

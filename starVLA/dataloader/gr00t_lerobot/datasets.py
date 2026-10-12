@@ -77,6 +77,57 @@ DEFAULT_VIDEO_CACHE_BUILD_WORKERS = 8
 DATASET_STAT_FIELDS = ("mean", "std", "min", "max", "q01", "q99")
 
 
+def select_validation_episode_ids(
+    episode_ids: Sequence[int],
+    episode_tasks: Sequence[str],
+    *,
+    ratio: float,
+    strategy: str,
+    seed: int,
+) -> set[int]:
+    """Select a deterministic episode-level validation set.
+
+    ``task_stratified`` uses stable SHA-256 scores rather than Python's salted
+    hash. Every task with at least two episodes contributes at least one
+    validation episode, while retaining at least one training episode.
+    """
+    if len(episode_ids) != len(episode_tasks):
+        raise ValueError("episode_ids and episode_tasks must have equal length")
+    if not 0.0 < float(ratio) < 1.0:
+        raise ValueError(f"validation ratio must be in (0, 1), got {ratio}")
+    normalized_strategy = str(strategy).strip().lower()
+    ids = [int(value) for value in episode_ids]
+    if normalized_strategy == "tail":
+        if len(ids) < 2:
+            return set()
+        count = max(1, int(np.floor(len(ids) * float(ratio))))
+        return set(ids[-min(count, len(ids) - 1) :])
+    if normalized_strategy != "task_stratified":
+        raise ValueError(
+            f"Unsupported validation split strategy `{strategy}`; "
+            "expected `tail` or `task_stratified`."
+        )
+
+    grouped: dict[str, list[int]] = defaultdict(list)
+    for episode_id, task in zip(ids, episode_tasks):
+        normalized_task = " ".join(str(task).casefold().split()) or "<missing-task>"
+        grouped[normalized_task].append(episode_id)
+
+    selected: set[int] = set()
+    for task, task_episode_ids in sorted(grouped.items()):
+        if len(task_episode_ids) < 2:
+            continue
+        count = max(1, int(np.floor(len(task_episode_ids) * float(ratio))))
+        count = min(count, len(task_episode_ids) - 1)
+
+        def stable_score(episode_id: int) -> bytes:
+            identity = f"{int(seed)}\0{task}\0{int(episode_id)}".encode("utf-8")
+            return hashlib.sha256(identity).digest()
+
+        selected.update(sorted(task_episode_ids, key=stable_score)[:count])
+    return selected
+
+
 def _is_main_process() -> bool:
     return (not dist.is_initialized()) or dist.get_rank() == 0
 
@@ -365,6 +416,9 @@ class LeRobotSingleDataset(Dataset):
         embodiment_tag: str | EmbodimentTag,
         mode: str = "all",
         _val_tail_ratio: float = 0.001,
+        _val_split_strategy: str = "tail",
+        _val_split_seed: int = 2026,
+        _episode_split_manifest: str | Path | None = None,
         video_backend: str = "pyav",
         video_backend_kwargs: dict | None = None,
         transforms: ComposedModalityTransform | None = None,
@@ -419,6 +473,13 @@ class LeRobotSingleDataset(Dataset):
             raise ValueError(f"Unsupported dataset mode `{mode}`. Expected one of ['train', 'val', 'test'].")
         self._split_mode = "val" if normalized_mode == "test" else normalized_mode
         self._val_tail_ratio = float(_val_tail_ratio)
+        self._val_split_strategy = str(_val_split_strategy).strip().lower()
+        self._val_split_seed = int(_val_split_seed)
+        self._episode_split_manifest = (
+            Path(_episode_split_manifest).expanduser()
+            if _episode_split_manifest
+            else None
+        )
         if isinstance(embodiment_tag, EmbodimentTag):
             self.tag = embodiment_tag.value
         else:
@@ -467,7 +528,8 @@ class LeRobotSingleDataset(Dataset):
 
         print(
             f"Initialized dataset {self.dataset_name} with {embodiment_tag} "
-            f"(mode={self._split_mode}, val_tail_ratio={self._val_tail_ratio:.4f}, "
+            f"(mode={self._split_mode}, val_split_strategy={self._val_split_strategy}, "
+            f"val_tail_ratio={self._val_tail_ratio:.4f}, val_split_seed={self._val_split_seed}, "
             f"active_trajectories={len(self._trajectory_ids)}, active_steps={self._subset_total_steps})"
         )
 
@@ -768,8 +830,25 @@ class LeRobotSingleDataset(Dataset):
                 self._detected_video_keys.append(vid_key)
         return np.array(trajectory_ids), np.array(trajectory_lengths)
 
+    def _episode_task(self, episode_id: int) -> str:
+        row_index = self._episode_index_to_row[int(episode_id)]
+        tasks = self.episodes_hf[row_index].get("tasks", [])
+        if isinstance(tasks, (list, tuple, np.ndarray)) and len(tasks) > 0:
+            return str(tasks[0])
+        return str(tasks) if tasks is not None else ""
+
+    def sample_identity(self, local_index: int) -> dict[str, Any]:
+        """Return a decode-free identity for one mode-local frame."""
+        episode_id, step = self.abs_index_to_episode_step(int(local_index))
+        return {
+            "dataset": self.dataset_name,
+            "episode_id": int(episode_id),
+            "step": int(step),
+            "task": self._episode_task(episode_id),
+        }
+
     def _build_mode_split_from_trajectories(self) -> None:
-        """Build deterministic train/val split using trajectory order and tail ratio."""
+        """Build a deterministic episode-level train/validation split."""
         total_traj = int(len(self._all_trajectory_ids))
         if total_traj == 0:
             self._active_episode_indices = np.array([], dtype=np.int64)
@@ -779,26 +858,50 @@ class LeRobotSingleDataset(Dataset):
             self._trajectory_id_to_index_active = {}
             return
 
-        n_val_base = int(np.floor(total_traj * self._val_tail_ratio))
-        if total_traj >= 2:
-            n_val = max(1, n_val_base)
-            n_val = min(n_val, total_traj - 1)
-        else:
-            # Keep single-trajectory dataset in train set.
-            n_val = 0
+        episode_tasks = [self._episode_task(episode_id) for episode_id in self._all_trajectory_ids]
+        if self._episode_split_manifest is not None:
+            if self._split_mode == "all":
+                raise ValueError(
+                    "a frozen episode split manifest requires split mode 'train' or 'val', not 'all'"
+                )
+            from .split_manifest import resolve_validation_episode_ids
 
-        split_at = total_traj - n_val
+            validation_ids = resolve_validation_episode_ids(
+                self._episode_split_manifest,
+                dataset_root=self._dataset_path,
+                episode_ids=self._all_trajectory_ids.tolist(),
+                episode_tasks=episode_tasks,
+                ratio=self._val_tail_ratio,
+                strategy=self._val_split_strategy,
+                seed=self._val_split_seed,
+            )
+        else:
+            validation_ids = select_validation_episode_ids(
+                self._all_trajectory_ids.tolist(),
+                episode_tasks,
+                ratio=self._val_tail_ratio,
+                strategy=self._val_split_strategy,
+                seed=self._val_split_seed,
+            )
         if self._split_mode == "train":
-            active_slice = slice(0, split_at)
+            active_positions = [
+                index
+                for index, episode_id in enumerate(self._all_trajectory_ids.tolist())
+                if int(episode_id) not in validation_ids
+            ]
         elif self._split_mode == "val":
-            active_slice = slice(split_at, total_traj)
+            active_positions = [
+                index
+                for index, episode_id in enumerate(self._all_trajectory_ids.tolist())
+                if int(episode_id) in validation_ids
+            ]
         elif self._split_mode == "all":
-            active_slice = slice(0, total_traj)
+            active_positions = list(range(total_traj))
         else:
             raise ValueError(f"Invalid split mode: {self._split_mode}")
 
-        active_ids = self._all_trajectory_ids[active_slice].astype(np.int64, copy=False)
-        active_lengths = self._all_trajectory_lengths[active_slice].astype(np.int64, copy=False)
+        active_ids = self._all_trajectory_ids[active_positions].astype(np.int64, copy=False)
+        active_lengths = self._all_trajectory_lengths[active_positions].astype(np.int64, copy=False)
 
         self._active_episode_indices = active_ids
         self._active_traj_ids = active_ids
@@ -2576,6 +2679,19 @@ class LeRobotMixtureDataset(Dataset):
         local_idx = rng.integers(0, len(dataset))
         trajectory_id, base_index = dataset.abs_index_to_episode_step(local_idx)
         return dataset, trajectory_id, base_index
+
+    def sample_identity(self, index: int) -> dict[str, Any]:
+        """Return the deterministic decode-free identity used by ``__getitem__``."""
+        dataset, trajectory_id, step = self.sample_step(int(index))
+        dataset_index = next(i for i, candidate in enumerate(self.datasets) if candidate is dataset)
+        return {
+            "mixture_index": int(index),
+            "dataset_index": int(dataset_index),
+            "dataset": dataset.dataset_name,
+            "episode_id": int(trajectory_id),
+            "step": int(step),
+            "task": dataset._episode_task(trajectory_id),
+        }
 
     def _create_rng(self, index: int, salt: str = "") -> np.random.Generator:
         if self.mode not in {"train", "all"}:

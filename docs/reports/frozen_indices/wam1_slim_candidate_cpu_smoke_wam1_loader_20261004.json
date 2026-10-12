@@ -1,0 +1,26 @@
+{
+  "checkpoint": "/9950backfile/zhangyafei/AcrossWAM/results/Checkpoints/deploy/libero_qwen35_0p8b_sft_slim/final_model/pytorch_model.pt",
+  "device": "cpu",
+  "dtype_cast": "config_default",
+  "policy_class": "LaWAMFramework",
+  "unique_parameters": 1472646976,
+  "trainable_parameters": 1386986560,
+  "required_components": {
+    "policy_backend.vlm": true,
+    "policy_backend.lam.decoder": true,
+    "policy_backend.flow": true,
+    "policy_backend.vlm_to_lam": true,
+    "policy_backend.act_query": true,
+    "policy_backend.flow_action_query": true
+  },
+  "server_metadata": {
+    "env": "libero",
+    "server_type": "deploy_checkpoint_smoke",
+    "supported_eval_envs": [
+      "libero"
+    ],
+    "ckpt_path": "/9950backfile/zhangyafei/AcrossWAM/results/Checkpoints/deploy/libero_qwen35_0p8b_sft_slim/final_model/pytorch_model.pt",
+    "framework_name": "LaWAM"
+  },
+  "status": "PASS"
+}

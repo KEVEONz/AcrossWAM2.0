@@ -1,0 +1,126 @@
+# 10/6 G4 smoke (vam2): residual world target, 200 steps, 2 GPUs x batch48 (=96).
+# E2R and E3 differ only in the frozen target encoder (OpenCLIP ConvNeXt vs VAM2 DiT block15).
+# Smoke only: not a fixed-budget effect comparison.
+run_id: acrosswam2_libero_e3smoke_vam2_s0
+run_root_dir: results/acrosswam2
+seed: 0
+trackers: []
+wandb_entity: null
+wandb_project: AcrossWAM2
+is_debug: false
+framework:
+  name: AcrossWAM2
+  acrosswam2:
+    experiment_id: E3-VAM2TGT-SMOKE200-2GPU-S0
+    comparison_group: libero_qwen35_e3_vs_e2r_smoke200_bs96_2gpu_s0_v1
+    formal_run: true
+    deployment_parameter_budget: 1200000000
+    dataset_manifest: manifests/libero_task_stratified_seed2026.json
+    vlm:
+      family: qwen35
+      model_path: /data/models/AcrossWAM2.0/Qwen3.5-0.8B
+      freeze_vision: false
+      freeze_text: false
+      gradient_checkpointing: true
+    context:
+      dim: 512
+      num_tokens: 64
+      num_layers: 2
+      num_heads: 8
+      dropout: 0.0
+      num_language_tokens: 0
+    world:
+      mode: residual
+      depth: 4
+      num_heads: 8
+      ffn_ratio: 4.0
+      num_tokens: 64
+      target_times_s:
+      - 0.2
+      - 0.4
+      gate_init: -4.0
+    target:
+      encoder_name: acrossvam2_e03_dit_block15
+      checkpoint: /data/models/vam2-data-2/training_runs/vam2_e03_pcgrad_global_seed20260926_1000step_20260928/checkpoints/step-00001000
+      encoder_dim: 3072
+      num_slots: 64
+      max_time_error_s: 0.026
+    action:
+      kind: l1
+      action_dim: 32
+      state_dim: 32
+      horizon: 50
+      hidden_dim: 512
+      depth: 4
+      num_heads: 8
+      flow_steps: 4
+      language_fusion: none
+    loss:
+      future_weight: 0.1
+      anchor_weight: 0.1
+      teacher_weight: 0.0
+      gate_weight: 0.0
+      future_kind: mse_cosine
+      language_rank_weight: 0.0
+      language_rank_margin: 0.0
+    vam2:
+      enabled: true
+      mode: online
+      schema_version: across-vam/2.0
+      endpoint: inprocess://acrossvam2_e03_dit_block15
+datasets:
+  vla_data:
+    data_root_dir: /data/models/AcrossWAM2.0/dataset
+    data_mix: libero
+    image_resolution: 256
+    per_device_batch_size: 48
+    val_tail_ratio: 0.01
+    val_split_strategy: task_stratified
+    val_split_seed: 2026
+    train_split_all: false
+    video_backend: pyav
+    num_frames: 3
+    sec_chunk: 0.4
+    lang_dropout_prob: 0.1
+    uncond_instruction: Perform the default behavior.
+    enable_primary_video_aug: false
+    enable_primary_random_resized_crop: false
+    enable_video_frame_cache: false
+    num_workers: 4
+    val_num_workers: 2
+    persistent_workers: false
+    drop_last: true
+trainer:
+  max_train_steps: 200
+  num_warmup_steps: 20
+  save_interval: 200
+  eval_interval: 100
+  eval_batches: 4
+  selection_metric: val/action_mse
+  selection_mode: min
+  selection_min_delta: 0.0
+  resume_from_checkpoint: null
+  learning_rate:
+    base: 0.0001
+    vlm:
+      lr: 0.0001
+      modules:
+      - policy_backend.adapter.model
+  lr_scheduler_type: cosine_with_min_lr
+  scheduler_specific_kwargs:
+    min_lr: 5.0e-07
+  freeze:
+    vlm_mode: full
+  logging_frequency: 10
+  gradient_clipping: 1.0
+  gradient_accumulation_steps: 1
+  ddp_find_unused_parameters: false
+  optimizer:
+    betas:
+    - 0.9
+    - 0.95
+    eps: 1.0e-08
+    weight_decay: 1.0e-08
+  pretrained_checkpoint: null
+  load_pretrained_policy_flow: false
+  use_pretrained_dataset_statistics: false

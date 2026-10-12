@@ -13,6 +13,7 @@ import torch
 
 
 LANG_CFG_SCALE_ENV = "LAWAM_LANG_CFG_GUIDANCE_SCALE"
+ACROSSWAM2_WORLD_GATE_ENV = "ACROSSWAM2_WORLD_GATE_OVERRIDE"
 
 
 def _cfg_get(cfg, key, default=None):
@@ -47,6 +48,23 @@ def apply_lang_cfg_scale_override(policy) -> None:
     logging.info("Language CFG guidance scale overridden to %.3f via %s", scale, LANG_CFG_SCALE_ENV)
 
 
+def apply_acrosswam2_world_gate_override(policy) -> float | None:
+    raw = os.getenv(ACROSSWAM2_WORLD_GATE_ENV)
+    if raw is None or not raw.strip():
+        return None
+    scale = float(raw)
+    backend = getattr(policy, "policy_backend", None)
+    setter = getattr(backend, "set_inference_world_gate_override", None)
+    if setter is None:
+        raise RuntimeError(
+            f"{ACROSSWAM2_WORLD_GATE_ENV}={raw} was set, but this policy does not "
+            "support an AcrossWAM2 inference world-gate override."
+        )
+    setter(scale)
+    logging.info("AcrossWAM2 inference world gate overridden to %.3f via %s", scale, ACROSSWAM2_WORLD_GATE_ENV)
+    return scale
+
+
 def load_policy_from_checkpoint(
     ckpt_path: str,
     *,
@@ -55,7 +73,10 @@ def load_policy_from_checkpoint(
 ):
     total_start = time.perf_counter()
     logging.info("Loading policy checkpoint into CPU memory from %s", ckpt_path)
-    vla = baseframework.from_pretrained(ckpt_path)
+    # AcrossWAM2 compact checkpoints deliberately omit the frozen OpenCLIP
+    # training target. `inference_only` keeps that external teacher off CPU/GPU
+    # while remaining a no-op for framework constructors that accept **kwargs.
+    vla = baseframework.from_pretrained(ckpt_path, inference_only=True)
     logging.info(
         "Checkpoint materialization completed in %.1fs",
         time.perf_counter() - total_start,
@@ -114,6 +135,7 @@ def main(args) -> None:
         device="cuda",
     )
     apply_lang_cfg_scale_override(vla)
+    world_gate_override = apply_acrosswam2_world_gate_override(vla)
 
     hostname = socket.gethostname()
     local_ip = socket.gethostbyname(hostname)
@@ -134,6 +156,7 @@ def main(args) -> None:
             "tiangong_blocks",
             "tiangong_weigh",
         ],
+        extra_metadata={"acrosswam2_world_gate_override": world_gate_override},
     )
 
     # start websocket server

@@ -61,6 +61,25 @@ def _build_latent_world_collator(cfg, *, policy_cfg, training: bool):
     )
     return collator.train() if training else collator.eval()
 
+
+def _build_acrosswam2_collator(cfg, *, policy_cfg, training: bool):
+    from starVLA.dataloader.acrosswam2_train_collator import AcrossWAM2TrainCollator
+
+    vla_dataset_cfg = cfg.datasets.vla_data
+    collator = AcrossWAM2TrainCollator(
+        policy_cfg=policy_cfg,
+        model_path=policy_cfg.vlm.model_path,
+        video_window_sec=float(_cfg_get(vla_dataset_cfg, "sec_chunk", 0.0)),
+        lang_dropout_prob=float(_cfg_get(vla_dataset_cfg, "lang_dropout_prob", 0.0)),
+        uncond_instruction=str(_cfg_get(vla_dataset_cfg, "uncond_instruction", "Perform the default behavior.")),
+        lang_hard_negative=bool(_cfg_get(vla_dataset_cfg, "lang_hard_negative", False)),
+        enable_primary_video_aug=bool(_cfg_get(vla_dataset_cfg, "enable_primary_video_aug", False)),
+        enable_primary_random_resized_crop=bool(
+            _cfg_get(vla_dataset_cfg, "enable_primary_random_resized_crop", False)
+        ),
+    )
+    return collator.train() if training else collator.eval()
+
 def _to_jsonable(value):
     if isinstance(value, np.ndarray):
         return value.tolist()
@@ -162,6 +181,7 @@ def _build_dino_pixel_decoder_collator(cfg, *, training: bool):
 def build_dataloaders(cfg) -> tuple[DataLoader, Optional[DataLoader]]:
     from starVLA.dataloader.lerobot_datasets import get_vla_dataset, collate_fn
     from starVLA.model.framework.latent_world.config_builder import LatentWorldPolicyConfigBuilder
+    from starVLA.model.framework.acrosswam2.config import AcrossWAM2Config
 
     vla_dataset_cfg = cfg.datasets.vla_data
     train_split_all = bool(_cfg_get(vla_dataset_cfg, "train_split_all", True))
@@ -170,6 +190,7 @@ def build_dataloaders(cfg) -> tuple[DataLoader, Optional[DataLoader]]:
     balance_dataset_weights = bool(vla_dataset_cfg.get("balance_dataset_weights", True))
     framework_name = getattr(cfg.framework, "name", None)
     is_latent_world = str(framework_name).lower() == "lawam"
+    is_acrosswam2 = str(framework_name).lower() == "acrosswam2"
     is_dino_pixel_decoder = str(framework_name).lower() in {"dinopixeldecoder", "dino_pixel_decoder"}
     train_num_workers = int(vla_dataset_cfg.get("num_workers", 8))
     val_num_workers = int(vla_dataset_cfg.get("val_num_workers", 4))
@@ -184,6 +205,9 @@ def build_dataloaders(cfg) -> tuple[DataLoader, Optional[DataLoader]]:
     if is_latent_world:
         policy_cfg = LatentWorldPolicyConfigBuilder(cfg).build()
         collate = _build_latent_world_collator(cfg, policy_cfg=policy_cfg, training=True)
+    elif is_acrosswam2:
+        policy_cfg = AcrossWAM2Config.from_omegaconf(cfg)
+        collate = _build_acrosswam2_collator(cfg, policy_cfg=policy_cfg, training=True)
     elif is_dino_pixel_decoder:
         collate = _build_dino_pixel_decoder_collator(cfg, training=True)
 
@@ -216,6 +240,8 @@ def build_dataloaders(cfg) -> tuple[DataLoader, Optional[DataLoader]]:
         val_collate = collate_fn
         if is_latent_world:
             val_collate = _build_latent_world_collator(cfg, policy_cfg=policy_cfg, training=False)
+        elif is_acrosswam2:
+            val_collate = _build_acrosswam2_collator(cfg, policy_cfg=policy_cfg, training=False)
         elif is_dino_pixel_decoder:
             val_collate = _build_dino_pixel_decoder_collator(cfg, training=False)
         vla_val_dataset = get_vla_dataset(

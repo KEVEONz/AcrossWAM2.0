@@ -23,6 +23,12 @@ logger = initialize_overwatch(__name__)
 
 
 LATENT_WORLD_FRAMEWORK_NAMES = {"lawam"}
+ACROSSWAM2_FRAMEWORK_NAMES = {"acrosswam2"}
+ACROSSWAM2_REQUIRED_PREFIXES = (
+    "policy_backend.adapter.",
+    "policy_backend.fusion.",
+    "policy_backend.action_expert.",
+)
 LATENT_WORLD_REQUIRED_PREFIXES = (
     "policy_backend.vlm.",
     "policy_backend.lam.",
@@ -45,6 +51,18 @@ def validate_full_checkpoint_state_dict(
     VLM-only initialization checkpoint produced from external VLM weights.
     """
     framework_name = str(framework_name).lower()
+    if framework_name in ACROSSWAM2_FRAMEWORK_NAMES:
+        prefix_counts = {
+            prefix: sum(1 for key in checkpoint_keys if key.startswith(prefix))
+            for prefix in ACROSSWAM2_REQUIRED_PREFIXES
+        }
+        missing_prefixes = [prefix for prefix, count in prefix_counts.items() if count == 0]
+        if missing_prefixes:
+            raise RuntimeError(
+                "[AcrossWAM2] invalid init checkpoint: "
+                f"missing required key prefixes {missing_prefixes} in `{checkpoint_path}`."
+            )
+        return prefix_counts
     if framework_name not in LATENT_WORLD_FRAMEWORK_NAMES:
         return {}
 
@@ -137,6 +155,10 @@ class baseframework(PreTrainedModel):
         
         super().__init__(hf_config)
 
+    def allowed_checkpoint_missing_prefixes(self) -> tuple[str, ...]:
+        """Framework-specific deploy-only omissions; empty means strict checkpoint loading."""
+        return ()
+
     @classmethod
     def from_pretrained(
         cls,
@@ -174,7 +196,7 @@ class baseframework(PreTrainedModel):
         from starVLA.model.framework import build_framework  # lazy import to avoid circular dependency
         from starVLA.training.trainer_utils.trainer_tools import apply_training_freeze_policy
 
-        FrameworkModel = build_framework(cfg=model_config)
+        FrameworkModel = build_framework(cfg=model_config, **kwargs)
         FrameworkModel = apply_training_freeze_policy(FrameworkModel, model_config)
         # set for action un-norm
         FrameworkModel.norm_stats = norm_stats
@@ -216,6 +238,18 @@ class baseframework(PreTrainedModel):
             logger.warning(f"Missing keys in state_dict: {set(load_result.missing_keys)}")
         if load_result.unexpected_keys:
             logger.warning(f"Unexpected keys in state_dict: {set(load_result.unexpected_keys)}")
+        if framework_name in ACROSSWAM2_FRAMEWORK_NAMES:
+            allowed_missing_prefixes = tuple(FrameworkModel.allowed_checkpoint_missing_prefixes())
+            invalid_missing = [
+                key
+                for key in load_result.missing_keys
+                if not any(key.startswith(prefix) for prefix in allowed_missing_prefixes)
+            ]
+            if invalid_missing or load_result.unexpected_keys:
+                raise RuntimeError(
+                    "[AcrossWAM2] strict checkpoint contract failed: "
+                    f"missing={invalid_missing}, unexpected={list(load_result.unexpected_keys)}"
+                )
         log_full_checkpoint_summary(
             framework_name=framework_name,
             checkpoint_path=pretrained_checkpoint,

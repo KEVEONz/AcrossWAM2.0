@@ -1,0 +1,17 @@
+{
+  "mapping_rule": "cyclic-next-task-id",
+  "schema_version": "acrosswam2-language-counterfactual/1.0",
+  "suite": "libero_10",
+  "tasks": [
+    {
+      "correct": "put both the alphabet soup and the tomato sauce in the basket",
+      "shuffled": "put both the cream cheese box and the butter in the basket",
+      "task_id": 0
+    },
+    {
+      "correct": "put both the cream cheese box and the butter in the basket",
+      "shuffled": "put both the alphabet soup and the tomato sauce in the basket",
+      "task_id": 1
+    }
+  ]
+}

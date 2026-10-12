@@ -1,0 +1,1947 @@
+{
+  "episodes": [
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": true,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {
+        "e2r": {
+          "bytes": 389099,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_spatial_t10e10_chunk8/suites/libero_spatial/rollout_task02_pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_episode002_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": true,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {
+        "e2r": {
+          "bytes": 320851,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_spatial_t10e10_chunk8/suites/libero_spatial/rollout_task04_pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_episode002_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 4,
+      "failure_videos": {
+        "e1": {
+          "bytes": 469654,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_spatial_t10e10_chunk8/suites/libero_spatial/rollout_task05_pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_episode004_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 446909,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_spatial_t10e10_chunk8/suites/libero_spatial/rollout_task05_pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_episode007_failure.mp4",
+          "status": "present"
+        },
+        "e2r": {
+          "bytes": 437457,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_spatial_t10e10_chunk8/suites/libero_spatial/rollout_task05_pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_episode007_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 0,
+      "failure_videos": {
+        "e1": {
+          "bytes": 387054,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_spatial_t10e10_chunk8/suites/libero_spatial/rollout_task08_pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_episode000_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    }
+  ],
+  "evidence_scope": "Objective success/failure and video-path inventory only; no manual failure categories or video-content claims.",
+  "inputs": {
+    "e1": {
+      "episodes_sha256": "f61c97df439c519ae2d8ed6815fb45b89cceb3db1ffa495b885794013b800abd",
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_spatial_t10e10_chunk8"
+    },
+    "e2d": {
+      "episodes_sha256": "dcf61e0edb2795f3a7b2d3f7166594676d01c434653dee04c1ab618cbd3952d9",
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_spatial_t10e10_chunk8"
+    },
+    "e2r": {
+      "episodes_sha256": "c1d69c23e73f3e105235939f70b530c9f1e4bcdc3ed0680c240605f24e57e2a7",
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_spatial_t10e10_chunk8"
+    },
+    "e2w": {
+      "episodes_sha256": "509f1164f07d87c47919d3b1e51d5bce103e2db9972eff11322db932a8f617fe",
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_spatial_t10e10_chunk8"
+    }
+  },
+  "schema_version": "acrosswam2-failure-video-index/1.0",
+  "source_paired_summary": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_paired/20260920_mature_gpu567_spatial_t10e10_chunk8/paired_summary.json",
+  "source_paired_summary_sha256": "4e32e5e0cbd5633219d06fe4f4089728f7fe4f6559178de94082a629fd41e0d4",
+  "status": "PASS",
+  "suite": "libero_spatial",
+  "task_differences": [
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": 0,
+        "e2w": 0
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 10,
+        "e2r": 10,
+        "e2w": 10
+      },
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": 0,
+        "e2w": 0
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 10,
+        "e2r": 10,
+        "e2w": 10
+      },
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": -1,
+        "e2w": 0
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 10,
+        "e2r": 9,
+        "e2w": 10
+      },
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": 0,
+        "e2w": 0
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 10,
+        "e2r": 10,
+        "e2w": 10
+      },
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": -1,
+        "e2w": 0
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 10,
+        "e2r": 9,
+        "e2w": 10
+      },
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": 0,
+        "e2w": 1
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 9,
+        "e2d": 9,
+        "e2r": 9,
+        "e2w": 10
+      },
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": 0,
+        "e2w": 0
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 10,
+        "e2r": 10,
+        "e2w": 10
+      },
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": 0,
+        "e2w": 0
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 10,
+        "e2r": 10,
+        "e2w": 10
+      },
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 1,
+        "e2r": 1,
+        "e2w": 1
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 9,
+        "e2d": 10,
+        "e2r": 10,
+        "e2w": 10
+      },
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": 0,
+        "e2w": 0
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 10,
+        "e2r": 10,
+        "e2w": 10
+      },
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate"
+    }
+  ],
+  "video_inventory": {
+    "e1": {
+      "missing": 0,
+      "not_recorded": 98,
+      "present": 2
+    },
+    "e2d": {
+      "missing": 0,
+      "not_recorded": 99,
+      "present": 1
+    },
+    "e2r": {
+      "missing": 0,
+      "not_recorded": 97,
+      "present": 3
+    },
+    "e2w": {
+      "missing": 0,
+      "not_recorded": 100,
+      "present": 0
+    }
+  }
+}

@@ -7,7 +7,7 @@
 > from the AcrossWAM1.0/LaWAM codebase while keeping data, pretrained weights,
 > caches and experiment outputs outside Git.
 
-> Direction update (2026-09-09): the AcrossVAM1-DiT transitional training track is paused. Current work is the independently implemented StarVLA-based WAM2 design study. The new policy has not yet been trained or validated. See the [updated path survey](docs/acrosswam2_rebuild_research_20260909.md).
+> Direction update (2026-09-11): the AcrossVAM1-DiT transitional track remains paused. The independently implemented StarVLA-based WAM2 core has passed unit, single-GPU and 4-GPU training gates. The E1-Lang candidate matches the E1 action-regression baseline and passes the first text counterfactual gate, but cross-task grounding and closed-loop success remain under evaluation. See the [current 30-day plan](docs/acrosswam2_month_plan_20260911_20261010.md).
 
 ## Goals
 
@@ -85,7 +85,8 @@ docs/                       R&D plans, interface decisions and daily schedule
 
 - [Self-developed WAM2 implementation-path survey](docs/acrosswam2_self_research_paths_20260908.md)
 - [AcrossWAM2.0 R&D plan](docs/acrosswam2_rd_plan.md)
-- [September daily execution plan](docs/acrosswam2_daily_plan_202609.md)
+- [Current 30-day daily execution plan (2026-09-11—2026-10-10)](docs/acrosswam2_month_plan_20260911_20261010.md)
+- [Historical September execution plan](docs/acrosswam2_daily_plan_202609.md)
 - [AcrossVAM1-DiT bridge plan](docs/vam1_dit_bridge_execution_plan.md)
 - [AcrossVAM1-DiT full-data training status](docs/vam1_dit_full_training_20260905.md)
 - [VAM2/WAM2 alignment memo](docs/vam2_wam2_alignment_memo.md)

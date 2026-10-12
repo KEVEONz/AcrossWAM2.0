@@ -1,0 +1,13 @@
+{
+  "slides": 4,
+  "native_editable_shapes": [
+    64,
+    56,
+    33,
+    44
+  ],
+  "text_overflow_checks": [],
+  "preview": "shared-scene Pillow render, not PowerPoint screenshot",
+  "resolution": "3200x1800 each",
+  "gpu_used": false
+}

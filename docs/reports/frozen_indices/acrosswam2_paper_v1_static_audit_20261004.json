@@ -1,0 +1,19 @@
+{
+  "paper": "/9950backfile/zhangyafei/AcrossWAM2.0/iclr2027/acrosswam2_v1.tex",
+  "bibliographies": [
+    "/9950backfile/zhangyafei/AcrossWAM2.0/iclr2027/iclr2027_conference.bib"
+  ],
+  "inputs": [
+    "/9950backfile/zhangyafei/AcrossWAM2.0/iclr2027/math_commands.tex",
+    "/9950backfile/zhangyafei/AcrossWAM2.0/docs/reports/frozen_indices/libero10_multiseed_main_tables.tex",
+    "/9950backfile/zhangyafei/AcrossWAM2.0/docs/reports/frozen_indices/libero10_per_task_multiseed.tex"
+  ],
+  "figures": [
+    "/9950backfile/zhangyafei/AcrossWAM2.0/docs/manuscripts/figures/acrosswam2_architecture_v1.png",
+    "/9950backfile/zhangyafei/AcrossWAM2.0/docs/manuscripts/figures/libero10_multiseed_v1.png"
+  ],
+  "citation_count": 13,
+  "label_count": 16,
+  "status": "PASS",
+  "errors": []
+}

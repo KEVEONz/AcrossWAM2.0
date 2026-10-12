@@ -94,6 +94,8 @@ log_path="${LOG_PATH:-}"
 worker_result_timeout_sec="${WORKER_RESULT_TIMEOUT_SEC:-600}"
 worker_sync_timeout_sec="${WORKER_SYNC_TIMEOUT_SEC:-1.0}"
 eval_action_chunk_len="${EVAL_ACTION_CHUNK_LEN:-}"
+language_arm="${ACROSSWAM2_LANGUAGE_ARM:-correct}"
+language_manifest="${ACROSSWAM2_LANGUAGE_MANIFEST:-}"
 
 export CUDA_VISIBLE_DEVICES="${gpu_id}"
 export MUJOCO_EGL_DEVICE_ID="${gpu_id}"
@@ -159,6 +161,10 @@ fi
 if [ -n "${eval_action_chunk_len}" ]; then
   eval_cmd+=(--args.eval-action-chunk-len "${eval_action_chunk_len}")
 fi
+eval_cmd+=(--args.language-arm "${language_arm}")
+if [ -n "${language_manifest}" ]; then
+  eval_cmd+=(--args.language-manifest "${language_manifest}")
+fi
 
 cleanup() {
   local exit_code=$?
@@ -192,6 +198,8 @@ echo "  worker_sync_timeout_sec: ${worker_sync_timeout_sec}"
 echo "  worker_result_timeout_sec: ${worker_result_timeout_sec}"
 echo "  server_startup_timeout_sec: ${server_startup_timeout_sec}"
 echo "  eval_action_chunk_len: ${eval_action_chunk_len:-full_chunk}"
+echo "  language_arm: ${language_arm}"
+echo "  language_manifest: ${language_manifest:-none}"
 echo "  port: ${base_port}"
 if [ "${save_only_failure_videos}" = "True" ] && [ "${save_videos}" != "True" ]; then
   echo "[WARN] SAVE_ONLY_FAILURE_VIDEOS=True is ignored because SAVE_VIDEOS=False." >&2

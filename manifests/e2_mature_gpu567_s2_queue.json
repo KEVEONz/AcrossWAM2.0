@@ -1,0 +1,60 @@
+{
+  "cohort": "libero_qwen35_fullft_bs96_25k_gpu567_s2_v1",
+  "comparison_to_seed0": "same recipe/resource mode; distinct training initialization and sampler seed; no checkpoint inheritance",
+  "configs": {
+    "e1": {
+      "config": "starVLA/config/training/acrosswam2_libero_e1_mature_gpu567_s2.yaml",
+      "experiment_id": "E1-MATURE-3GPU-S2",
+      "run_id": "acrosswam2_libero_e1_mature_gpu567_s2",
+      "sha256": "71c9c4233aa2880a9fd1e67594698fb3251e8e4689ad0d7175b2a5f4e4d45bb0",
+      "source": "starVLA/config/training/acrosswam2_libero_e1_mature_gpu567_s0.yaml",
+      "source_sha256": "af410a690e4d37082d838135b09130daf5035de125048e29e279b2f8a57e20e6",
+      "world_mode": "none"
+    },
+    "e2d": {
+      "config": "starVLA/config/training/acrosswam2_libero_e2d_mature_gpu567_s2.yaml",
+      "experiment_id": "E2D-MATURE-3GPU-S2",
+      "run_id": "acrosswam2_libero_e2d_mature_gpu567_s2",
+      "sha256": "8d8ff3a87938cdad8a9dfc0f1c8307e1cb439142c1f4a93065dee85939544676",
+      "source": "starVLA/config/training/acrosswam2_libero_e2d_mature_gpu567_s0.yaml",
+      "source_sha256": "be18b0b5696571eb6363fabdb65802365604f7ee84e1226d164e97d225cec952",
+      "world_mode": "direct"
+    },
+    "e2r": {
+      "config": "starVLA/config/training/acrosswam2_libero_e2r_mature_gpu567_s2.yaml",
+      "experiment_id": "E2R-MATURE-3GPU-S2",
+      "run_id": "acrosswam2_libero_e2r_mature_gpu567_s2",
+      "sha256": "24cb3e54c105111f304fa1e6809a325c53be61b13013aaf34758d31185c6624a",
+      "source": "starVLA/config/training/acrosswam2_libero_e2r_mature_gpu567_s0.yaml",
+      "source_sha256": "49afc4a23600c9fe301cc79d4de81870de6267658f222feaea69ceb0834745a8",
+      "world_mode": "residual"
+    },
+    "e2w": {
+      "config": "starVLA/config/training/acrosswam2_libero_e2w_mature_gpu567_s2.yaml",
+      "experiment_id": "E2W-MATURE-3GPU-S2",
+      "run_id": "acrosswam2_libero_e2w_mature_gpu567_s2",
+      "sha256": "843b20e3ba61d34b84b9fca3e4ff447cfdcf520ebc682a1f8dc32118c72fb053",
+      "source": "starVLA/config/training/acrosswam2_libero_e2w_mature_gpu567_s0.yaml",
+      "source_sha256": "551c915c4b793725350ab47ca74ae7d24333527f29ab3d111443a48992ddd45a",
+      "world_mode": "none"
+    }
+  },
+  "data_manifest": "manifests/libero_task_stratified_seed2026.json",
+  "effective_batch": 96,
+  "gpu_ids": [
+    5,
+    6,
+    7
+  ],
+  "order": [
+    "e1",
+    "e2d",
+    "e2r",
+    "e2w"
+  ],
+  "per_device_batch": 32,
+  "schema_version": "acrosswam2-training-queue/1.1",
+  "seed": 2,
+  "updates": 25000,
+  "world_size": 3
+}

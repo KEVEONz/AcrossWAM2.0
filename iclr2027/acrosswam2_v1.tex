@@ -1,0 +1,282 @@
+% AcrossWAM2.0 manuscript v1 -- sidecar to preserve the AcrossWAM1.0 draft.
+% === 论文架构 ===
+% Target: ICLR-style anonymized internal v1; English manuscript with Chinese companion.
+% 1. Abstract: state the compact adapter-based interface and the negative/qualified result.
+% 2. Introduction: motivate predictive features; define RQ1-RQ3; list only supported contributions.
+% 3. Related Work: VLA policies, predictive/world-action models, latent visual targets.
+% 4. Method: 512-D PolicyContext; direct/residual world student; gated fusion; masked L1 action chunk;
+%    teacher-only OpenCLIP target and optional VAM2 provider boundary.
+% 5. Experiments: exact three-seed LIBERO-10 protocol; main paired results; future-vs-persistence;
+%    correct/shuffled/zero text intervention; parameter-only audit; compatibility status.
+% 6. Discussion/Limitations: no residual GO, broad CI, no matched WAM1/RoboTwin/latency/VAM2-real/C2.
+% 7. Conclusion and reproducibility appendix. Figure 1 is generated from the implemented dataflow;
+%    Figure 2 plots each training seed and mean +/- sample SD.
+% Quantitative claims are tied to frozen machine-readable reports; no missing experiment is imputed.
+%
+% 修改时间：2026-10-04
+% 修改内容：新建AcrossWAM2独立英文v1草稿；不覆盖旧AcrossWAM1 tex。
+
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\input{math_commands.tex}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage[table]{xcolor}
+\usepackage{xspace}
+\usepackage{hyperref}
+\usepackage{url}
+
+\newcommand{\wam}{\textsc{AcrossWAM2}\xspace}
+\newcommand{\ctx}{\mathcal{C}}
+\newcommand{\feat}{\mathcal{F}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TO VERIFY: #1]}}}
+
+\title{AcrossWAM2: A Compact Adapter-Based Predictive Interface for Robot Policies}
+\author{Anonymous authors}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Vision--language--action (VLA) policies can map instructions and images directly to robot actions, while world--action models additionally expose a prediction of how the scene may evolve. Whether a compact predicted feature improves closed-loop control, and whether residual parameterization is preferable to direct prediction, remain empirical questions. We present \wam, a modular policy framework that maps VLM-specific representations to a fixed 64-token, 512-dimensional policy context and optionally predicts frozen spatial visual features at physical horizons of 0.2 and 0.4 seconds. A learned current-feature anchor supports a direct or residual prediction parameterization; a gated fusion module connects the prediction to a masked action-chunk expert. On LIBERO-10, we compare no-world, direct, residual, and parameter-matched action-head controls using three training seeds and 100 paired episodes per method and seed. Their mean success rates are 83.7\%, 87.7\%, 85.7\%, and 83.7\%, respectively. The direct arm is descriptively strongest, but its paired hierarchical-bootstrap interval versus no-world is $[-7.0, +16.7]$ percentage points; residual is not consistently better than either direct prediction or the capacity control. We therefore do not claim a residual-induced success gain. The student checkpoints contain 0.88--0.90B unique parameters, about 39--40\% fewer than a local WAM1 slim reference, but no matched latency or memory advantage is established. These results position \wam as a compact, auditable interface and a controlled study of predictive-feature routing, rather than evidence that residual world modeling already improves robot success.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Robot manipulation requires a policy to combine semantic intent, visual context, robot state, and temporally coherent continuous actions. Vision--language--action (VLA) systems adapt multimodal foundation models to action prediction, from tokenized control to chunked continuous policies~\citep{brohan2023rt2,kim2024openvla,octo2024,black2024pi0}. A complementary line augments policies with explicit predictions of future images or features, aiming to expose dynamics before acting~\citep{cen2025worldvla,chen2026lawam}. Yet an auxiliary prediction can add parameters and optimization complexity without changing the action chosen by the policy. A lower feature-prediction loss is therefore not, by itself, evidence of improved control.
+
+This work studies a narrower and testable question: can a compact policy retain an optional predictive feature route behind a family-specific adapter, and what do matched closed-loop controls say about that route? \wam uses a canonical policy context of 64 tokens at width 512, separating VLM-native preprocessing from the world and action modules. For world-enabled variants, a lightweight student predicts frozen spatial features at two physical horizons. We compare direct future prediction against prediction of a residual from a learned current-feature anchor, and include both a no-world baseline and an approximately parameter-matched wider action head. The residual condition is intentionally treated as a hypothesis, not an assumed improvement: with a fixed anchor, the two parameterizations describe the same future target, so any benefit must appear in a fair closed-loop comparison.
+
+The current evidence is deliberately bounded. Across three training seeds, direct prediction has the highest mean LIBERO-10 success, but uncertainty intervals include zero for the paired improvement. Residual prediction is not consistently better than the direct or capacity-matched controls. An earlier same-checkpoint intervention shows that correct versus shuffled/zero text changes original-task success, while a seed-0 world-gate-zero intervention shows no aggregate success change. Model-size accounting supports a parameter-count reduction relative to a local WAM1 reference, but the comparison is not a matched runtime evaluation. Real VAM2 inference, second-VLM training, and RoboTwin policy rollouts are not available in this evidence set.
+
+Our contributions are accordingly scoped:
+\begin{itemize}
+    \item We implement a family-adapter boundary that maps native multimodal tokens into a fixed \(64\times512\) policy context consumed by the same predictive-world and action modules.
+    \item We provide an exact-paired, three-training-seed LIBERO-10 comparison of no-world, direct, residual, and approximately parameter-matched capacity-control policies, with a hierarchical uncertainty analysis.
+    \item We document a negative result: residual parameterization does not show a stable success advantage, and direct prediction remains a descriptive, not statistically established, leader in this evaluation.
+    \item We report explicit engineering boundaries for the VAM2 provider fixture, second-VLM capability test, model parameter count, and experiments that remain unrun.
+\end{itemize}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../docs/manuscripts/figures/acrosswam2_architecture_v1.png}
+    \caption{\textbf{Implemented AcrossWAM2 dataflow.} A VLM-family adapter maps current images and instruction to a fixed-width policy context. The optional world student predicts future OpenCLIP spatial features, which are fused through a learned gate before action-chunk decoding. Dashed arrows denote training-only feature supervision. The optional VAM2 provider is fixture-tested but is not used in the reported policy runs.}
+    \label{fig:architecture}
+\end{figure*}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Vision--language--action policies.}
+RT-2 framed robot action generation as part of a vision--language model~\citep{brohan2023rt2}. OpenVLA and Octo study open, reusable policy backbones over broad robot data~\citep{kim2024openvla,octo2024}; ACT-style chunking and continuous flow-based action experts provide alternatives to single-step token outputs~\citep{zhao2023act,black2024pi0}. Our focus is not a new VLM pretraining recipe: the central engineering choice is to expose a stable context contract between a replaceable VLM adapter and downstream predictive/action modules.
+
+\paragraph{Predictive world models and latent visual targets.}
+WorldVLA couples action generation with future-image modeling, while LaWAM studies latent visual subgoals as a compact alternative to pixel reconstruction~\citep{cen2025worldvla,chen2026lawam}. Video-based latent-action methods, including Genie, LAPA, and UniVLA, infer compact transition variables from visual sequences~\citep{bruce2024genie,ye2025lapa,bu2025univla}. \wam instead evaluates a supervised student that predicts frozen spatial features directly from the current policy context; our experiments test whether this prediction route changes closed-loop action success.
+
+\paragraph{Frozen image--text features.}
+We use the visual trunk of a pretrained OpenCLIP ConvNeXt checkpoint as a fixed target space~\citep{cherti2023openclip}. It is a training/validation teacher only: it is not a deployed component and has no deterministic RGB decoder in this project configuration.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Problem and Canonical Policy Context}
+Let \(o_t\) denote current multi-view images, \(\ell\) a language instruction, and \(s_t\) optional robot state with a validity mask. The policy predicts a normalized action chunk \(\mathbf a_{t:t+H-1}\). A family-specific adapter \(A_f\) encodes the image--instruction context and produces native tokens; a learned-query resampler maps them to
+\begin{equation}
+    \ctx_t = \operatorname{Resample}(A_f(o_t,\ell))
+    \in\mathbb{R}^{B\times N\times d},\qquad N=64,\ d=512.
+\end{equation}
+Camera, token-type, and time metadata are represented at the adapter/resampler boundary. The world model and action expert consume only \(\ctx_t\), masks, and explicit embodiment/state metadata; they do not inspect tokenizer IDs or family-native hidden dimensions. Qwen3.5-0.8B~\citep{qwen2026qwen35} is the backbone in all mature policy comparisons. A real Qwen3-VL-2B forward/conformance path passes the project's C1 engineering test, but no Qwen3-VL policy training result is included.
+
+\subsection{Frozen Spatial Targets and Predictive World Student}
+For formal world-enabled arms, a frozen OpenCLIP ConvNeXt-Large-D/320 visual trunk produces spatial target features. Its 1536-dimensional native feature map is pooled to 64 spatial slots and mapped by a deterministic, frozen projector to width 512. The target encoder is evaluated at the current frame and at the nearest valid frames to physical times \(\tau\in\{0.2,0.4\}\) seconds; selection uses an explicit time tolerance and validity mask. Denote these targets by \(F_t\) and \(F_{t+\tau}\).
+
+An anchor projector predicts the current target-space feature from the policy context, \(\widehat F_t=A_\alpha(\ctx_t)\). A four-block predictive student \(G_\theta\) uses learned spatial queries, a projection of target time, self-attention, cross-attention to \(\ctx_t\), and an output projection. The two preregistered parameterizations are
+\begin{align}
+    \widehat F^{\mathrm{direct}}_{t+\tau} &= G_\theta(\ctx_t,\tau), \\
+    \widehat F^{\mathrm{residual}}_{t+\tau} &= \widehat F_t + G_\theta(\ctx_t,\tau).
+\end{align}
+The residual baseline is therefore a change in output parameterization, not an additional source of future information. The anchor is predicted from the current policy context at inference; it is not computed by calling the frozen target encoder online.
+
+The masked future objective combines mean-squared feature error and cosine distance, and a separate anchor loss supervises \(\widehat F_t\):
+\begin{align}
+    \mathcal L_{\mathrm{future}} &= \operatorname{MSE}_{m}(\widehat F_{t+\tau},F_{t+\tau})
+       + 1-\operatorname{CosSim}_{m}(\widehat F_{t+\tau},F_{t+\tau}),\\
+    \mathcal L_{\mathrm{anchor}} &= \operatorname{MSE}_{m}(\widehat F_t,F_t).
+\end{align}
+The mask \(m\) excludes invalid temporal targets and slots. The no-world and capacity-control arms have no future-feature or anchor loss.
+
+\subsection{Gated World--Action Fusion and Action Chunking}
+The predicted features at both horizons are concatenated and cross-attended by policy-context tokens. A learned scalar gate \(g=\sigma(\gamma)\) scales the resulting residual:
+\begin{equation}
+    \ctx'_t = \ctx_t + g\,\operatorname{CrossAttn}(\ctx_t,\widehat F_{t+\tau}).
+\end{equation}
+The gate is initialized from \(\gamma=-4\); an exact inference override \(g=0\) bypasses the world route. The action expert uses action queries conditioned on \(\ctx'_t\), optional masked state, embodiment ID, and action frequency, and predicts a 50-step normalized action horizon. Training applies a validity-masked Smooth-L1 objective to the available action dimensions. The no-world baseline follows the same action path with an exact fusion bypass. The capacity control keeps the world branch disabled and widens/deepens the action expert to match the residual arm's deployed parameter count within the preregistered tolerance.
+
+The mature closed-loop experiments in this manuscript use the masked L1/Smooth-L1 action expert. A four-step flow-matching action-head comparison has a frozen protocol and CPU tests, but it has not been trained or evaluated; it is not part of the results.
+
+\subsection{Training Objective and Information Boundary}
+For the direct and residual arms, the total objective is
+\begin{equation}
+    \mathcal L = \mathcal L_{\mathrm{action}}
+       +0.1\,\mathcal L_{\mathrm{future}}
+       +0.1\,\mathcal L_{\mathrm{anchor}}.
+\end{equation}
+The frozen target encoder only supplies loss targets. At policy inference, only current images, instruction, optional current state, and embodiment/action-frequency metadata enter the deployed system; ground-truth future frames, actions, and the target encoder are excluded. The VAM2 provider follows a separate versioned request/response boundary and explicit fallback contract. Fixture tests pass for schema, masks, timestamps, leakage, and session isolation, but the reported experiments do not call a real VAM2 runtime.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Questions and Protocol}
+We evaluate three questions: (Q1) does an optional predictive feature route improve closed-loop control over a no-world policy? (Q2) does residual output parameterization improve over direct prediction and an approximately parameter-matched action head? (Q3) does the policy's behavior depend on task language under a paired intervention?
+
+\paragraph{Training data and selection.}
+All mature arms use the same frozen no-noops LIBERO training manifest (1653 train episodes, 40 validation episodes across 40 tasks; manifest SHA-256 \,\texttt{82606248984134d6e0f8b42f1718bfe7069093b539d38171a287332901ca4be6}). Each arm is fully fine-tuned from Qwen3.5-0.8B for 25,000 optimizer steps with effective batch size 96 on the same three-GPU resource cohort. We train three initialization/data-order seeds (0, 1, 2). A fixed validation episode split is used; checkpoint selection minimizes \texttt{val/action\_mse}, and test success does not select checkpoints. The direct/residual arms share target encoder, target times, feature slots, world capacity, action expert, optimizer family, data, and update budget. E2W changes action-head capacity to match E2R's deployment size; it does not receive future-feature supervision.
+
+\paragraph{Closed-loop evaluation.}
+The primary benchmark is LIBERO-10~\citep{liu2023libero}. For every training seed and method, we evaluate 10 tasks with 10 fixed episodes per task (100 episodes per arm), simulator seed 0, action execution chunk 8, and the validation-selected checkpoint. Within a training seed, all four methods share exact episode keys; the same evaluation keys are reused across training seeds. The rollouts are run with the same evaluation device and service protocol. We report equal-weighted mean and sample standard deviation across the three training seeds, per-seed paired differences, and a hierarchical percentile interval resampling training seed, task, and episode with shared paired draws (10,000 draws, seed 20261004). With only three training seeds, the interval is descriptive and not a substitute for a larger-seed confirmatory study.
+
+\subsection{Main Closed-Loop Results}
+Table~\ref{tab:libero10_multiseed} gives the per-seed successes; Table~\ref{tab:libero10_paired_deltas} reports paired changes and uncertainty.
+
+\input{../docs/reports/frozen_indices/libero10_multiseed_main_tables.tex}
+
+Direct prediction has the largest equal-weighted mean (87.7\%), exceeding E1 by 4.0 percentage points on average; its per-seed differences are $+1$, $+13$, and $-2$ points, and the hierarchical interval $[-7.0, +16.7]$ includes zero. Residual prediction averages 85.7\%; its differences versus E1 are $-2$, $+10$, and $-2$ points (interval $[-6.7, +13.7]$), and versus Direct are $-3$, $-3$, and $0$ points (interval $[-9.3, +5.3]$). These intervals include zero and do not establish a residual advantage. Thus Q1 is suggestive but inconclusive for Direct, while Q2 is a no-go under the prespecified criterion: residual is not consistently better than E1, Direct, or the capacity control. We do not pool all rollout episodes as independent training replicates and do not convert bootstrap-positive fractions into p-values.
+
+Per-task descriptive counts are included in Appendix~\ref{app:per_task}. They show substantial task heterogeneity; the aggregate ranking should not be interpreted as uniform improvement across all tasks.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.92\linewidth]{../docs/manuscripts/figures/libero10_multiseed_v1.png}
+    \caption{LIBERO-10 success by training seed. Points are individual seed outcomes; diamonds/error bars show the equal-weighted mean and sample SD across three training seeds. Each method uses 100 paired episodes per seed.}
+    \label{fig:multiseed}
+\end{figure}
+
+\subsection{Feature Prediction Versus Persistence}
+We separately compare world-feature prediction with persistence on 128 held-out samples covering 40 exact tasks and 17 task families. This offline diagnostic is not a closed-loop success test. Table~\ref{tab:persistence} reports OpenCLIP feature MSE at the two physical horizons.
+
+\begin{table}[t]
+\centering
+\caption{Held-out OpenCLIP feature prediction versus current-feature persistence. Relative gain is the MSE reduction relative to persistence. These are 128-sample offline feature metrics, not image-generation scores.}
+\label{tab:persistence}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Arm & Horizon & Prediction MSE & Persistence MSE & MSE reduction \\
+\midrule
+Direct & 0.2 s & 0.0657583 & 0.0716530 & 8.23\% \\
+Direct & 0.4 s & 0.0695912 & 0.1032471 & 32.60\% \\
+Residual & 0.2 s & 0.0651263 & 0.0716530 & 9.11\% \\
+Residual & 0.4 s & 0.0694136 & 0.1032471 & 32.77\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both learned predictors beat the frozen current-feature persistence baseline in this diagnostic, and residual has slightly lower offline MSE than direct. However, a seed-0 intervention setting the world gate to zero changed E2D success from 90/100 to 90/100 and E2R from 83/100 to 82/100 on paired LIBERO-10 keys (exact McNemar \(p=1.0\) for both). The offline prediction result therefore does not establish that the action policy uses the world branch to improve success. Because this OpenCLIP representation has no deterministic decoder in the deployed configuration, PSNR, SSIM, LPIPS, and RGB prediction-video metrics are not applicable; the saved visualizations are feature plots rather than generated frames.
+
+\subsection{Language Counterfactual and Model Size}
+For two seed-0 validation-best checkpoints, we compare correct instructions with a task-level shuffled instruction and an empty instruction over exact paired LIBERO-10 episodes. The environment task and success detector remain the original task in all arms.
+
+\begin{table}[t]
+\centering
+\caption{Seed-0 paired text intervention (successes/100). Exact paired McNemar tests compare each intervention with the same checkpoint's correct-text arm.}
+\label{tab:language}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Correct & Shuffled & $p$ & Zero & $p$ \\
+\midrule
+E1 no-world & 88 & 73 & 0.00260 & 75 & 0.01062 \\
+E2D direct & 92 & 75 & 0.000488 & 80 & 0.00418 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These interventions support sensitivity of original-task success to text for these two checkpoints; they do not show positive completion of the shuffled alternative task because the success detector remains unchanged. This is a seed-0 counterfactual diagnostic, not a multi-seed comparison between E1 and E2D.
+
+\begin{table}[t]
+\centering
+\caption{Unique stored parameters and best deployment-package size. WAM1 is a local slim parameter reference only; no same-protocol success or latency comparison is implied.}
+\label{tab:params}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Arm/reference & Unique parameters & Package size & Change vs. local WAM1 \\
+\midrule
+E1 no-world & 880.203M & 1.690 GiB & 40.23\% fewer \\
+E2D direct & 899.721M & 1.763 GiB & 38.90\% fewer \\
+E2R residual & 899.721M & 1.763 GiB & 38.90\% fewer \\
+E2W capacity control & 899.719M & 1.763 GiB & 38.90\% fewer \\
+Local WAM1 Qwen3.5 slim & 1472.647M & not audited here & reference \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The parameter audit supports the preregistered \(\leq1.20\)B budget and approximately 39--40\% fewer unique stored parameters than the local WAM1 slim reference. It does not measure p50/p95 inference latency, peak GPU memory, or control frequency. The WAM1 reference has not been rerun under the same LIBERO-10 keys, simulator seed, checkpoint-selection rule, and rollout protocol; therefore no success-rate superiority claim over WAM1 is made.
+
+\subsection{Adapter and VAM2 Integration Status}
+The same downstream core has a family-adapter abstraction. A real Qwen3-VL-2B model passes a C1 forward/conformance run with a 64-by-512 context and exact serialization round trip, but C2 multi-step training/resume has not been completed. The VAM2 native bridge passes WAM-owned fixture tests for schema validation, context-only timestamps, camera/time masks, state/action separation, and session-scoped fallback. No VAM2 source package, runnable model, golden request/response, or closed-loop provider result is in this repository state. We label these as engineering/interface evidence only, not full cross-family training generalization or real VAM2 compatibility.
+
+\section{Discussion and Limitations}
+\label{sec:limitations}
+
+The central finding is a separation between prediction quality and control evidence. Direct and residual students outperform persistence in a held-out feature metric, yet the gate-zero audit does not change seed-0 aggregate success and the three-seed comparison does not establish a stable world-route benefit. E2D's +4-point mean over E1 merits follow-up, but its interval is broad and includes zero. Residual parameterization has no supported success advantage over direct prediction or the capacity control. A fair next study should increase training seeds and evaluate on non-saturated/randomized tasks under a frozen protocol before promoting this route.
+
+The model-size result is also limited to stored parameter count and checkpoint bytes. No matched same-accelerator latency, peak-memory, or action-frequency study has been completed. The reference WAM1 checkpoint is local and parameter-audited, but no same-protocol WAM1 closed-loop baseline is available. Hence the original product goal of surpassing WAM1 success is not met by the current evidence; this paper does not reinterpret historical benchmark totals as matched comparisons.
+
+Additional limitations are: (i) all mature control results use one primary VLM family, Qwen3.5-0.8B; the Qwen3-VL test covers only C1 forward/conformance, not training; (ii) the training target is OpenCLIP spatial features without an RGB decoder, so image metrics and generated-video claims are not meaningful; (iii) there is no AcrossWAM2 RoboTwin policy training or randomized rollout evaluation, although a read-only audit of the RoboTwin LeRobot-v3 container passed; (iv) C6 VAM2 fixture tests do not verify the real VAM2 runtime; and (v) only three training seeds are available, with 100 paired rollouts per arm and seed.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented an adapter-based, compact predictive policy interface and a controlled evaluation of optional future-feature prediction. The interface keeps the downstream modules at a fixed 512-dimensional context and separates direct versus residual future-feature parameterization from action-head capacity. Three-seed LIBERO-10 results do not support a residual-induced success gain; Direct is a descriptive leader with substantial uncertainty. The measured deployment parameter count is below 0.90B, but speed and same-protocol WAM1 superiority remain unverified. The next scientific step is not to strengthen the claim, but to collect matched WAM1/runtime and randomized-task evidence, complete second-VLM training and real VAM2 conformance, and expand the seed count.
+
+\subsection*{Reproducibility and Claim Boundary}
+The main paired results are generated from the verified aggregation file \texttt{docs/reports/frozen\_indices/mature\_gpu567\_libero10\_multiseed\_aggregation\_s012\_verified.json}; its verifier checks exact episode pairing, evaluation metadata, and hashes for all 12 validation-best deployment exports. Training configurations are under \texttt{starVLA/config/training/acrosswam2\_libero\_*\_mature\_gpu567\_s*.yaml}; the episode manifest is \texttt{manifests/libero\_task\_stratified\_seed2026.json}. The report paths and test status are listed in the accompanying claim-evidence audit. Missing GPU experiments are explicitly marked unrun rather than inferred from CPU tests or launch scripts.
+
+\subsection*{Ethics Statement}
+Robot policy deployment can cause collisions, damage, or unsafe behavior under distribution shift, ambiguous instructions, or sensor failure. Physical deployment should include workspace limits, collision monitoring, emergency stop, and human supervision. LIBERO is a simulated benchmark and does not establish real-world safety.
+
+\subsection*{AI Use Statement}
+Generative AI assisted with drafting and consistency checks. Authors must independently verify every claim and reference and remain responsible for the manuscript. No experimental result was generated by the writing system.
+
+\bibliography{iclr2027_conference}
+\bibliographystyle{iclr2027_conference}
+
+\appendix
+\section{Experiment Registry and Evidence Boundary}
+\begin{table}[h]
+\centering
+\caption{Additional integration and evaluation gates. A fixture or static test is not a substitute for the corresponding real-model experiment.}
+\label{tab:integration}
+\small
+\begin{tabularx}{\linewidth}{lXc}
+\toprule
+Gate & Current evidence & Status \\
+\midrule
+Qwen3-VL C1 & Real 2B model forward, adapter conformance, serialization round-trip & PASS \\
+Qwen3-VL C2 & 2-step / 200-step / resume training and checkpoint round-trip & NOT RUN \\
+VAM2 C6 fixture & Schema, timestamp, leakage, mask, session/fallback tests & PASS (fixture only) \\
+VAM2 C6 real & Native import, runnable forward, golden sample & BLOCKED / NOT TESTED \\
+RoboTwin data & LeRobot-v3 indices, frames, camera shard integrity & PASS (data audit only) \\
+RoboTwin policy & AcrossWAM2 training and randomized closed-loop rollout & NOT RUN \\
+Runtime efficiency & Matched device/dtype, warm-up, p50/p95, peak memory, control Hz & NOT MEASURED \\
+WAM1 baseline & Same-key LIBERO-10 paired rerun & NOT RUN \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Per-task LIBERO-10 Results}
+\label{app:per_task}
+The entries below sum the 10 paired episodes from each of three training seeds, yielding 30 episodes per task and method. They are a descriptive task breakdown only; they do not make the 30 episodes independent training replicates. Exact task names and seed-wise counts are supplied in \texttt{docs/reports/frozen\_indices/libero10\_per\_task\_multiseed.csv} and the corresponding JSON file.
+
+\input{../docs/reports/frozen_indices/libero10_per_task_multiseed.tex}
+
+\end{document}

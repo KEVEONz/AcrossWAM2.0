@@ -1,0 +1,95 @@
+{
+  "arms": {
+    "e1": {
+      "best_step": 12000,
+      "best_val_action_mse": 0.023608763409512384,
+      "by_module": {
+        "action_expert": 17172512,
+        "fusion": 1053697,
+        "vlm_adapter": 8990720,
+        "vlm_backbone": 852985920
+      },
+      "deploy_checkpoint_bytes": 1815060590,
+      "reduction_vs_wam1_slim_unique_parameters": 0.4022988106825135,
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/acrosswam2/e1_mature_gpu567_s0+acrosswam2_libero_e1_mature_gpu567_s0",
+      "source_checkpoint": "/9950backfile/zhangyafei/AcrossWAM2.0/results/acrosswam2/e1_mature_gpu567_s0+acrosswam2_libero_e1_mature_gpu567_s0/checkpoints/best_step_12000/model.safetensors",
+      "source_checkpoint_bytes": 1814931044,
+      "source_hash_recomputed_now": false,
+      "source_sha256_recorded_by_export": "19e01429fd4c5d834f3b6168597ec726f98881720117cbb251d6519b3928f321",
+      "tensor_count": 617,
+      "under_1p2b_budget": true,
+      "unique_stored_parameters": 880202849
+    },
+    "e2d": {
+      "best_step": 14000,
+      "best_val_action_mse": 0.023852874906290147,
+      "by_module": {
+        "action_expert": 17172512,
+        "fusion": 1053697,
+        "vlm_adapter": 8990720,
+        "vlm_backbone": 852985920,
+        "world": 19517952
+      },
+      "deploy_checkpoint_bytes": 1893167702,
+      "reduction_vs_wam1_slim_unique_parameters": 0.38904515769025694,
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/acrosswam2/e2d_mature_gpu567_s0+acrosswam2_libero_e2d_mature_gpu567_s0",
+      "source_checkpoint": "/9950backfile/zhangyafei/AcrossWAM2.0/results/acrosswam2/e2d_mature_gpu567_s0+acrosswam2_libero_e2d_mature_gpu567_s0/checkpoints/best_step_14000/model.safetensors",
+      "source_checkpoint_bytes": 1893015836,
+      "source_hash_recomputed_now": false,
+      "source_sha256_recorded_by_export": "d92048c41326b54adcecc2c7851d29811eebdc447b886d2018c4b19ac7ba10b8",
+      "tensor_count": 723,
+      "under_1p2b_budget": true,
+      "unique_stored_parameters": 899720801
+    },
+    "e2r": {
+      "best_step": 12000,
+      "best_val_action_mse": 0.02369117500881354,
+      "by_module": {
+        "action_expert": 17172512,
+        "fusion": 1053697,
+        "vlm_adapter": 8990720,
+        "vlm_backbone": 852985920,
+        "world": 19517952
+      },
+      "deploy_checkpoint_bytes": 1893167702,
+      "reduction_vs_wam1_slim_unique_parameters": 0.38904515769025694,
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/acrosswam2/e2r_mature_gpu567_s0+acrosswam2_libero_e2r_mature_gpu567_s0",
+      "source_checkpoint": "/9950backfile/zhangyafei/AcrossWAM2.0/results/acrosswam2/e2r_mature_gpu567_s0+acrosswam2_libero_e2r_mature_gpu567_s0/checkpoints/best_step_12000/model.safetensors",
+      "source_checkpoint_bytes": 1893015836,
+      "source_hash_recomputed_now": false,
+      "source_sha256_recorded_by_export": "7757cf7e55576eb98537e19ac264ba47e691baeac2248e7c155774c38f2f3eaa",
+      "tensor_count": 723,
+      "under_1p2b_budget": true,
+      "unique_stored_parameters": 899720801
+    },
+    "e2w": {
+      "best_step": 10500,
+      "best_val_action_mse": 0.024004358248341653,
+      "by_module": {
+        "action_expert": 36688997,
+        "fusion": 1053697,
+        "vlm_adapter": 8990720,
+        "vlm_backbone": 852985920
+      },
+      "deploy_checkpoint_bytes": 1893157718,
+      "reduction_vs_wam1_slim_unique_parameters": 0.3890461538556814,
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/acrosswam2/e2w_mature_gpu567_s0+acrosswam2_libero_e2w_mature_gpu567_s0",
+      "source_checkpoint": "/9950backfile/zhangyafei/AcrossWAM2.0/results/acrosswam2/e2w_mature_gpu567_s0+acrosswam2_libero_e2w_mature_gpu567_s0/checkpoints/best_step_10500/model.safetensors",
+      "source_checkpoint_bytes": 1893009736,
+      "source_hash_recomputed_now": false,
+      "source_sha256_recorded_by_export": "c2ef4bf0b61cc9ced6bdad32daab2aca5c1b98e9893f9df0770f2cf46d18f722",
+      "tensor_count": 707,
+      "under_1p2b_budget": true,
+      "unique_stored_parameters": 899719334
+    }
+  },
+  "budget_unique_parameters": 1200000000,
+  "measurement": "unique safetensors tensor elements at validation-best; no runtime latency/peak-memory claim",
+  "schema_version": "acrosswam2-s0-parameter-audit/1.0",
+  "status": "PASS",
+  "wam1_slim_reference": {
+    "evidence": "local CPU load-smoke, different checkpoint family; parameter-only comparison",
+    "source": "/9950backfile/zhangyafei/AcrossWAM2.0/docs/metrics/libero_qwen35_0p8b_slim_load_smoke.json",
+    "unique_parameters": 1472646976
+  }
+}

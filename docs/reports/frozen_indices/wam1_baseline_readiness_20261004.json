@@ -1,0 +1,70 @@
+{
+  "schema_version": "acrosswam2-wam1-baseline-readiness/1.0",
+  "created_at": "2026-10-04",
+  "overall_status": "CHECKPOINT_READY_EVALUATION_NOT_RUN",
+  "checkpoint": {
+    "path": "/9950backfile/zhangyafei/AcrossWAM/results/Checkpoints/deploy/libero_qwen35_0p8b_sft_slim/final_model/pytorch_model.pt",
+    "exists": true,
+    "bytes": 4184989936,
+    "sha256": "02978af5846a4205939b9e37655b42968e90e58c13ae4d98e3bcac5549073578",
+    "framework": "LaWAM",
+    "unique_parameters_export_manifest": 1472646976,
+    "cpu_smoke_original_wam1_loader": {
+      "report_path": "/9950backfile/zhangyafei/AcrossWAM2.0/docs/reports/frozen_indices/wam1_slim_candidate_cpu_smoke_wam1_loader_20261004.json",
+      "status": "PASS",
+      "policy_class": "LaWAMFramework",
+      "unique_parameters": 1472646976,
+      "matches_export_manifest": true,
+      "scope": "production-loader materialization and required component presence only; no simulator/action-quality evaluation"
+    }
+  },
+  "normalization": {
+    "action_stats_exact_match_wam1_wam2": true,
+    "state_stats_exact_match_wam1_wam2": true,
+    "wam1_action_stats_sha256": "67e9bf8cb8d3c93f3127129eb6a725ff3673e9a2e7e556158a76ab179cb74b51",
+    "wam2_action_stats_sha256": "67e9bf8cb8d3c93f3127129eb6a725ff3673e9a2e7e556158a76ab179cb74b51",
+    "wam1_state_stats_sha256": "6063e58b0c100b17a2fe86004c6f02d40b996e02bf95b19268077a875b984222",
+    "wam2_state_stats_sha256": "6063e58b0c100b17a2fe86004c6f02d40b996e02bf95b19268077a875b984222"
+  },
+  "training_exposure": {
+    "wam1_train_split_all": true,
+    "wam1_dataset_trajectories": 1693,
+    "wam1_dataset_transitions": 273465,
+    "wam2_train_split_all": false,
+    "wam2_dataset_trajectories": 1653,
+    "wam2_dataset_transitions": 266574,
+    "matched_training_exposure": false,
+    "interpretation": "The existing WAM1 checkpoint is a product/reference comparison, not a same-training-data controlled ablation; it used the all-data split, while WAM2 mature runs used the frozen task-stratified 1653-episode training split."
+  },
+  "loader_compatibility": {
+    "wam1_yaml_lam_inference_only": true,
+    "wam1_json_lam_inference_only": null,
+    "wam2_read_mode_config_prefers": "config.json",
+    "wam2_loader_diagnostic_report": "/9950backfile/zhangyafei/AcrossWAM2.0/docs/reports/frozen_indices/wam1_slim_candidate_wam2_loader_diagnostic_20261004.json",
+    "wam2_loader_diagnostic_parameters": 1883794848,
+    "wam2_loader_matches_wam1_exported_parameter_count": false,
+    "required_action": "For WAM1 evaluation, use AcrossWAM original server loader with its YAML-config semantics; do not load this checkpoint through the WAM2 server until config compatibility is explicitly fixed and audited."
+  },
+  "evaluation": {
+    "status": "NOT_RUN_GPU_AUTHORIZATION_UNAVAILABLE",
+    "planned_suite": "libero_10",
+    "planned_tasks": 10,
+    "planned_episodes_per_task": 10,
+    "simulator_seed": 0,
+    "execution_chunk": 8,
+    "common_episode_keys_verified": false,
+    "launcher_prepared": true,
+    "launcher_dry_run": "PASS; no GPU inspected and no simulator rollout started",
+    "init_state_schedule_generator": "/9950backfile/zhangyafei/AcrossWAM2.0/tools/acrosswam2/create_libero_init_state_manifest.py",
+    "init_state_schedule_generator_cpu_check": "PASS; 100 assignments validated against the reference episodes.jsonl",
+    "schedule_contract_tests": "3 passed; latest full tests/acrosswam2 suite 116 passed, 2 SWIG deprecation warnings",
+    "historical_init_state_asset_bytes_recorded": false,
+    "interpretation": "No WAM1 success rate is produced by this readiness report. The old WAM2 episodes.jsonl does not record init_state_idx; the prepared launcher freezes current LIBERO init-state/BDDL hashes and deterministic modulo assignments before a future WAM1 run, but cannot retroactively prove the historical asset bytes. After supported GPU authorization, verify exact task/task-name/episode keys and report this limitation."
+  },
+  "artifact_hashes": {
+    "wam1_deploy_config_json_sha256": "6073b4d5ee00af92fdcb86a40aa6fcaa3d172a350c13d4018f4ea1ec8cd2cf6d",
+    "wam1_deploy_config_yaml_sha256": "44934e237a3fdd5e228b3d76c61f92dd06c4905e442963e3dc34676b695a6b50",
+    "wam2_e1_s0_config_json_sha256": "3269e5a53d6498cc876b364fbab5c2760652d5b2eee016876207dad39bccd688",
+    "wam2_e1_s0_config_yaml_sha256": "abccb0ffb40d9c46ef66d89ce503b038742267b67783bc1d2658c06fe8839981"
+  }
+}

@@ -1,0 +1,475 @@
+{
+  "schema_version": "acrosswam2-libero10-per-task-multiseed/1.0",
+  "status": "PASS",
+  "source_aggregation_sha256": "07e27414eb434fb0ef4343bc2e68320009fbbcdfa8e1f5fee64424464321014a",
+  "suite": "libero_10",
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "episodes_per_task_per_seed": 10,
+  "interpretation": "Descriptive task breakdown only. Each total is 30 episodes from three training seeds; the primary inferential unit remains the training seed, not 30 pooled episodes.",
+  "tasks": [
+    {
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+      "per_arm": {
+        "e1": {
+          "successes_by_training_seed": [
+            7,
+            7,
+            9
+          ],
+          "successes_total": 23,
+          "episodes_total": 30,
+          "descriptive_rate": 0.7666666666666667
+        },
+        "e2d": {
+          "successes_by_training_seed": [
+            7,
+            9,
+            10
+          ],
+          "successes_total": 26,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8666666666666667
+        },
+        "e2r": {
+          "successes_by_training_seed": [
+            6,
+            7,
+            7
+          ],
+          "successes_total": 20,
+          "episodes_total": 30,
+          "descriptive_rate": 0.6666666666666666
+        },
+        "e2w": {
+          "successes_by_training_seed": [
+            5,
+            10,
+            8
+          ],
+          "successes_total": 23,
+          "episodes_total": 30,
+          "descriptive_rate": 0.7666666666666667
+        }
+      }
+    },
+    {
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+      "per_arm": {
+        "e1": {
+          "successes_by_training_seed": [
+            9,
+            10,
+            10
+          ],
+          "successes_total": 29,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9666666666666667
+        },
+        "e2d": {
+          "successes_by_training_seed": [
+            10,
+            10,
+            9
+          ],
+          "successes_total": 29,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9666666666666667
+        },
+        "e2r": {
+          "successes_by_training_seed": [
+            10,
+            10,
+            10
+          ],
+          "successes_total": 30,
+          "episodes_total": 30,
+          "descriptive_rate": 1.0
+        },
+        "e2w": {
+          "successes_by_training_seed": [
+            10,
+            10,
+            10
+          ],
+          "successes_total": 30,
+          "episodes_total": 30,
+          "descriptive_rate": 1.0
+        }
+      }
+    },
+    {
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "per_arm": {
+        "e1": {
+          "successes_by_training_seed": [
+            10,
+            9,
+            10
+          ],
+          "successes_total": 29,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9666666666666667
+        },
+        "e2d": {
+          "successes_by_training_seed": [
+            10,
+            9,
+            10
+          ],
+          "successes_total": 29,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9666666666666667
+        },
+        "e2r": {
+          "successes_by_training_seed": [
+            9,
+            10,
+            10
+          ],
+          "successes_total": 29,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9666666666666667
+        },
+        "e2w": {
+          "successes_by_training_seed": [
+            6,
+            10,
+            9
+          ],
+          "successes_total": 25,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8333333333333334
+        }
+      }
+    },
+    {
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+      "per_arm": {
+        "e1": {
+          "successes_by_training_seed": [
+            10,
+            9,
+            8
+          ],
+          "successes_total": 27,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9
+        },
+        "e2d": {
+          "successes_by_training_seed": [
+            8,
+            8,
+            9
+          ],
+          "successes_total": 25,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8333333333333334
+        },
+        "e2r": {
+          "successes_by_training_seed": [
+            10,
+            10,
+            8
+          ],
+          "successes_total": 28,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9333333333333333
+        },
+        "e2w": {
+          "successes_by_training_seed": [
+            8,
+            9,
+            9
+          ],
+          "successes_total": 26,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8666666666666667
+        }
+      }
+    },
+    {
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+      "per_arm": {
+        "e1": {
+          "successes_by_training_seed": [
+            5,
+            9,
+            9
+          ],
+          "successes_total": 23,
+          "episodes_total": 30,
+          "descriptive_rate": 0.7666666666666667
+        },
+        "e2d": {
+          "successes_by_training_seed": [
+            10,
+            10,
+            9
+          ],
+          "successes_total": 29,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9666666666666667
+        },
+        "e2r": {
+          "successes_by_training_seed": [
+            6,
+            7,
+            9
+          ],
+          "successes_total": 22,
+          "episodes_total": 30,
+          "descriptive_rate": 0.7333333333333333
+        },
+        "e2w": {
+          "successes_by_training_seed": [
+            7,
+            8,
+            6
+          ],
+          "successes_total": 21,
+          "episodes_total": 30,
+          "descriptive_rate": 0.7
+        }
+      }
+    },
+    {
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "per_arm": {
+        "e1": {
+          "successes_by_training_seed": [
+            10,
+            6,
+            10
+          ],
+          "successes_total": 26,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8666666666666667
+        },
+        "e2d": {
+          "successes_by_training_seed": [
+            8,
+            10,
+            9
+          ],
+          "successes_total": 27,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9
+        },
+        "e2r": {
+          "successes_by_training_seed": [
+            10,
+            10,
+            9
+          ],
+          "successes_total": 29,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9666666666666667
+        },
+        "e2w": {
+          "successes_by_training_seed": [
+            9,
+            10,
+            7
+          ],
+          "successes_total": 26,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8666666666666667
+        }
+      }
+    },
+    {
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+      "per_arm": {
+        "e1": {
+          "successes_by_training_seed": [
+            9,
+            10,
+            6
+          ],
+          "successes_total": 25,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8333333333333334
+        },
+        "e2d": {
+          "successes_by_training_seed": [
+            10,
+            7,
+            8
+          ],
+          "successes_total": 25,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8333333333333334
+        },
+        "e2r": {
+          "successes_by_training_seed": [
+            7,
+            8,
+            6
+          ],
+          "successes_total": 21,
+          "episodes_total": 30,
+          "descriptive_rate": 0.7
+        },
+        "e2w": {
+          "successes_by_training_seed": [
+            9,
+            9,
+            9
+          ],
+          "successes_total": 27,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9
+        }
+      }
+    },
+    {
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+      "per_arm": {
+        "e1": {
+          "successes_by_training_seed": [
+            8,
+            9,
+            9
+          ],
+          "successes_total": 26,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8666666666666667
+        },
+        "e2d": {
+          "successes_by_training_seed": [
+            10,
+            10,
+            10
+          ],
+          "successes_total": 30,
+          "episodes_total": 30,
+          "descriptive_rate": 1.0
+        },
+        "e2r": {
+          "successes_by_training_seed": [
+            10,
+            9,
+            10
+          ],
+          "successes_total": 29,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9666666666666667
+        },
+        "e2w": {
+          "successes_by_training_seed": [
+            10,
+            9,
+            9
+          ],
+          "successes_total": 28,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9333333333333333
+        }
+      }
+    },
+    {
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+      "per_arm": {
+        "e1": {
+          "successes_by_training_seed": [
+            8,
+            1,
+            7
+          ],
+          "successes_total": 16,
+          "episodes_total": 30,
+          "descriptive_rate": 0.5333333333333333
+        },
+        "e2d": {
+          "successes_by_training_seed": [
+            5,
+            9,
+            3
+          ],
+          "successes_total": 17,
+          "episodes_total": 30,
+          "descriptive_rate": 0.5666666666666667
+        },
+        "e2r": {
+          "successes_by_training_seed": [
+            6,
+            9,
+            6
+          ],
+          "successes_total": 21,
+          "episodes_total": 30,
+          "descriptive_rate": 0.7
+        },
+        "e2w": {
+          "successes_by_training_seed": [
+            7,
+            5,
+            8
+          ],
+          "successes_total": 20,
+          "episodes_total": 30,
+          "descriptive_rate": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+      "per_arm": {
+        "e1": {
+          "successes_by_training_seed": [
+            9,
+            9,
+            9
+          ],
+          "successes_total": 27,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9
+        },
+        "e2d": {
+          "successes_by_training_seed": [
+            8,
+            10,
+            8
+          ],
+          "successes_total": 26,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8666666666666667
+        },
+        "e2r": {
+          "successes_by_training_seed": [
+            9,
+            9,
+            10
+          ],
+          "successes_total": 28,
+          "episodes_total": 30,
+          "descriptive_rate": 0.9333333333333333
+        },
+        "e2w": {
+          "successes_by_training_seed": [
+            7,
+            10,
+            8
+          ],
+          "successes_total": 25,
+          "episodes_total": 30,
+          "descriptive_rate": 0.8333333333333334
+        }
+      }
+    }
+  ]
+}

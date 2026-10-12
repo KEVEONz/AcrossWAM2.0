@@ -14,6 +14,7 @@ Conventions:
 import argparse
 import json
 import os
+import shutil
 from pathlib import Path
 from typing import Optional, Tuple
 from torch.utils.data import DataLoader
@@ -64,6 +65,13 @@ LEGACY_METRIC_KEY_ALIASES = {
 
 TRAIN_COMPONENT_METRIC_ALIASES = {
     "train_loss_total": ("total_loss", "loss_total"),
+    "train_loss_action": ("action_loss", "loss_flow", "flow_loss"),
+    "train_loss_future": ("future_loss", "loss_perceptual", "perceptual_loss"),
+    "train_loss_anchor": ("anchor_loss",),
+    "train_loss_language_rank": ("language_rank_loss",),
+    "train_language_rank_active_fraction": ("language_rank_active_fraction",),
+    "train_language_rank_satisfaction": ("language_rank_satisfaction",),
+    "train_negative_action_mse": ("negative_action_mse",),
     "train_loss_flow": ("loss_flow", "flow_loss"),
     "train_loss_perceptual": ("loss_perceptual", "perceptual_loss"),
     "train_loss_distill": ("loss_distill", "distill_loss"),
@@ -226,12 +234,17 @@ class VLATrainer(TrainerUtils):
         self.optimizer = optimizer
         self.lr_scheduler = lr_scheduler
         self.accelerator = accelerator
+        self.accelerator.register_for_checkpointing(self.lr_scheduler)
 
         # training status tracking
         self.completed_steps = 0
         self.total_batch_size = self._calculate_total_batch_size()
         trackers = list(getattr(self.config, "trackers", [])) if hasattr(self.config, "trackers") else []
         self.use_wandb = "wandb" in trackers if trackers else True
+        self.best_metric = None
+        self.best_metric_step = None
+        self.best_checkpoint_path = None
+        self._pending_resume_checkpoint = None
     
     def prepare_training(self):
         rank = dist.get_rank() if dist.is_initialized() else 0
@@ -263,6 +276,7 @@ class VLATrainer(TrainerUtils):
                 )
             )
 
+        self._resume_training_state_if_requested()
         self._init_wandb()
 
     def _calculate_total_batch_size(self):
@@ -299,6 +313,13 @@ class VLATrainer(TrainerUtils):
         os.makedirs(self.checkpoint_dir, exist_ok=True)
 
         pretrained_checkpoint = getattr(self.config.trainer, "pretrained_checkpoint", None)
+        resume_checkpoint = getattr(self.config.trainer, "resume_from_checkpoint", None)
+        if pretrained_checkpoint and resume_checkpoint:
+            raise ValueError("Use either trainer.pretrained_checkpoint or trainer.resume_from_checkpoint, not both.")
+        if resume_checkpoint:
+            self._pending_resume_checkpoint = str(resume_checkpoint)
+            logger.info("Full training-state resume requested from `%s`.", resume_checkpoint)
+            return
         load_pretrained_policy_flow = _coerce_config_bool(
             getattr(self.config.trainer, "load_pretrained_policy_flow", True),
             default=True,
@@ -321,38 +342,229 @@ class VLATrainer(TrainerUtils):
             logger.info("No pretrained checkpoint provided. Starting training from scratch.")
             self.completed_steps = 0
 
-    def _save_checkpoint(self):
-        """save current training state"""
+    def _resolve_resume_checkpoint(self, checkpoint: str) -> Path:
+        path = Path(checkpoint).expanduser()
+        if path.is_file() and path.name == "best_checkpoint.json":
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            path = Path(payload["checkpoint_path"])
+        elif path.is_dir() and (path / "best_checkpoint.json").exists():
+            payload = json.loads((path / "best_checkpoint.json").read_text(encoding="utf-8"))
+            path = Path(payload["checkpoint_path"])
+        if not path.is_absolute():
+            path = (Path(self.config.output_dir) / path).resolve()
+        if not path.is_dir() or not (path / "checkpoint_complete.json").exists():
+            raise FileNotFoundError(f"Incomplete or missing resume checkpoint: {path}")
+        return path
 
-        if self.accelerator.is_main_process:
+    def _register_compact_model_load_hook(self):
+        """Strict-load checkpoints that intentionally omit immutable external modules.
 
-            checkpoint_path = os.path.join(self.checkpoint_dir, f"steps_{self.completed_steps}")
-            # save model state
-            state_dict = self.accelerator.get_state_dict(self.model)
-            torch.save(state_dict, checkpoint_path + "_pytorch_model.pt")
+        Accelerate's safetensors loader compares keys on the prepared DDP wrapper,
+        bypassing a framework-level compact ``load_state_dict`` contract.  This
+        one-shot hook performs an exact compact-key audit, loads the unwrapped
+        framework strictly (which reconstructs allowed external keys), and leaves
+        optimizer/scheduler/RNG restoration to Accelerate.
+        """
 
-            # save training metadata
-            summary_data = {
-                "steps": self.completed_steps,
-            }
-            with open(os.path.join(self.config.output_dir, "summary.jsonl"), "a") as f:
-                f.write(json.dumps(summary_data) + "\n")
-            self.accelerator.print(f"✅ Checkpoint saved at {checkpoint_path}")
-            # ✅ Save accessed configuration only
-            if isinstance(self.config, AccessTrackedConfig):
-                logger.info("📊 Saving accessed configuration...")
-                output_dir = Path(self.config.output_dir)
-                # self.config.save_accessed_config(
-                #     output_dir / "config.json", 
-                #     use_original_values=False
-                # )
-                self.config.save_accessed_config(
-                    output_dir / "config.yaml", 
-                    use_original_values=False 
+        def load_compact_models(models, input_dir):
+            from safetensors import safe_open
+            from safetensors.torch import load_file
+
+            handled = []
+            for model_index, prepared_model in enumerate(tuple(models)):
+                unwrapped = self.accelerator.unwrap_model(prepared_model)
+                allowed_fn = getattr(unwrapped, "allowed_checkpoint_missing_prefixes", None)
+                if not callable(allowed_fn):
+                    continue
+                allowed_prefixes = tuple(str(prefix) for prefix in allowed_fn())
+                if not allowed_prefixes:
+                    continue
+                suffix = f"_{model_index}" if model_index else ""
+                checkpoint_file = Path(input_dir) / f"model{suffix}.safetensors"
+                if not checkpoint_file.exists():
+                    continue
+                with safe_open(str(checkpoint_file), framework="pt", device="cpu") as reader:
+                    checkpoint_keys = set(reader.keys())
+                # A legacy/full checkpoint should use Accelerate's normal strict path.
+                if any(key.startswith(allowed_prefixes) for key in checkpoint_keys):
+                    continue
+                expected_state = unwrapped.state_dict()
+                expected_compact_keys = set(expected_state.keys())
+                raw_missing = sorted(expected_compact_keys - checkpoint_keys)
+                unexpected = sorted(checkpoint_keys - expected_compact_keys)
+                alias_sources = {}
+                for missing_key in raw_missing:
+                    missing_tensor = expected_state[missing_key]
+                    if not torch.is_tensor(missing_tensor):
+                        continue
+                    missing_signature = (
+                        missing_tensor.untyped_storage().data_ptr(),
+                        missing_tensor.storage_offset(),
+                        tuple(missing_tensor.shape),
+                        tuple(missing_tensor.stride()),
+                        missing_tensor.dtype,
+                    )
+                    for candidate_key in checkpoint_keys:
+                        candidate = expected_state.get(candidate_key)
+                        if not torch.is_tensor(candidate):
+                            continue
+                        candidate_signature = (
+                            candidate.untyped_storage().data_ptr(),
+                            candidate.storage_offset(),
+                            tuple(candidate.shape),
+                            tuple(candidate.stride()),
+                            candidate.dtype,
+                        )
+                        if candidate_signature == missing_signature:
+                            alias_sources[missing_key] = candidate_key
+                            break
+                missing = sorted(set(raw_missing) - set(alias_sources))
+                if missing or unexpected:
+                    raise RuntimeError(
+                        "Compact checkpoint key audit failed before resume: "
+                        f"missing={missing[:20]}, unexpected={unexpected[:20]}"
+                    )
+                state = load_file(str(checkpoint_file), device=str(self.accelerator.device))
+                for alias_key, source_key in alias_sources.items():
+                    state[alias_key] = state[source_key]
+                unwrapped.load_state_dict(state, strict=True)
+                handled.append(prepared_model)
+            for prepared_model in handled:
+                models.remove(prepared_model)
+
+        return self.accelerator.register_load_state_pre_hook(load_compact_models)
+
+    def _resume_training_state_if_requested(self) -> None:
+        if not self._pending_resume_checkpoint:
+            return
+        checkpoint = self._resolve_resume_checkpoint(self._pending_resume_checkpoint)
+        compact_hook = self._register_compact_model_load_hook()
+        try:
+            self.accelerator.load_state(str(checkpoint))
+        finally:
+            compact_hook.remove()
+        state_path = checkpoint / "trainer_state.json"
+        if not state_path.exists():
+            raise FileNotFoundError(f"Resume checkpoint lacks trainer_state.json: {checkpoint}")
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        self.completed_steps = int(state["completed_steps"])
+        self.best_metric = state.get("best_metric")
+        self.best_metric_step = state.get("best_metric_step")
+        self.best_checkpoint_path = state.get("best_checkpoint_path")
+        if self.best_checkpoint_path is None:
+            source_pointer = checkpoint.parent / "best_checkpoint.json"
+            if source_pointer.exists():
+                self.best_checkpoint_path = json.loads(source_pointer.read_text(encoding="utf-8")).get(
+                    "checkpoint_path"
                 )
-                logger.info("✅ Configuration files saved")
-
+        self.vla_epoch_count = int(state.get("vla_epoch_count", 0))
+        if self.accelerator.is_main_process and self.best_checkpoint_path is not None:
+            pointer = {
+                "checkpoint_path": self.best_checkpoint_path,
+                "step": self.best_metric_step,
+                "metric": self.best_metric,
+                "selection_metric": str(getattr(self.config.trainer, "selection_metric", "val/action_mse")),
+                "inherited_on_resume": True,
+            }
+            (Path(self.checkpoint_dir) / "best_checkpoint.json").write_text(
+                json.dumps(pointer, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
         self.accelerator.wait_for_everyone()
+        logger.info("Resumed full training state from `%s` at step %d.", checkpoint, self.completed_steps)
+
+    def _is_better_checkpoint(self, metrics) -> bool:
+        metric_name = str(getattr(self.config.trainer, "selection_metric", "val/action_mse"))
+        if metric_name not in metrics:
+            if self.accelerator.is_main_process:
+                logger.warning("Selection metric `%s` missing; best checkpoint unchanged.", metric_name)
+            return False
+        value = float(metrics[metric_name])
+        mode = str(getattr(self.config.trainer, "selection_mode", "min")).lower()
+        min_delta = float(getattr(self.config.trainer, "selection_min_delta", 0.0))
+        if mode not in {"min", "max"}:
+            raise ValueError("trainer.selection_mode must be min or max")
+        if self.best_metric is None:
+            improved = True
+        elif mode == "min":
+            improved = value < float(self.best_metric) - min_delta
+        else:
+            improved = value > float(self.best_metric) + min_delta
+        if improved:
+            self.best_metric = value
+            self.best_metric_step = self.completed_steps
+        return improved
+
+    def _save_checkpoint(self, kind="periodic", metrics=None):
+        """Atomically save model plus optimizer/scheduler/RNG state for exact resume."""
+        if kind not in {"periodic", "best", "final"}:
+            raise ValueError(f"Unknown checkpoint kind: {kind}")
+        stem = f"steps_{self.completed_steps}" if kind == "periodic" else f"{kind}_step_{self.completed_steps}"
+        checkpoint_path = Path(self.checkpoint_dir) / stem
+        temp_path = Path(self.checkpoint_dir) / f".{stem}.tmp"
+        if self.accelerator.is_main_process:
+            if temp_path.exists():
+                shutil.rmtree(temp_path)
+            if checkpoint_path.exists():
+                raise FileExistsError(f"Refusing to overwrite completed checkpoint: {checkpoint_path}")
+            temp_path.mkdir(parents=True)
+        self.accelerator.wait_for_everyone()
+
+        self.accelerator.save_state(str(temp_path))
+        self.accelerator.wait_for_everyone()
+        if self.accelerator.is_main_process:
+            if kind == "best":
+                self.best_checkpoint_path = str(checkpoint_path.resolve())
+            trainer_state = {
+                "completed_steps": self.completed_steps,
+                "best_metric": self.best_metric,
+                "best_metric_step": self.best_metric_step,
+                "best_checkpoint_path": self.best_checkpoint_path,
+                "vla_epoch_count": int(getattr(self, "vla_epoch_count", 0)),
+                "selection_metric": str(getattr(self.config.trainer, "selection_metric", "val/action_mse")),
+                "kind": kind,
+            }
+            (temp_path / "trainer_state.json").write_text(
+                json.dumps(trainer_state, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+            (temp_path / "checkpoint_complete.json").write_text(
+                json.dumps({"complete": True, "step": self.completed_steps, "kind": kind}, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            os.replace(temp_path, checkpoint_path)
+            if kind == "best":
+                pointer = {
+                    "checkpoint_path": self.best_checkpoint_path,
+                    "step": self.completed_steps,
+                    "metric": self.best_metric,
+                    "selection_metric": trainer_state["selection_metric"],
+                }
+                (Path(self.checkpoint_dir) / "best_checkpoint.json").write_text(
+                    json.dumps(pointer, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+                )
+                # A single best snapshot is sufficient. Keep periodic checkpoints for
+                # history/resume and remove superseded best snapshots only after the
+                # new checkpoint and pointer are complete.
+                for previous_best in Path(self.checkpoint_dir).glob("best_step_*"):
+                    if previous_best != checkpoint_path and previous_best.is_dir():
+                        shutil.rmtree(previous_best)
+            with open(os.path.join(self.config.output_dir, "summary.jsonl"), "a", encoding="utf-8") as summary:
+                summary.write(
+                    json.dumps(
+                        {"steps": self.completed_steps, "checkpoint_kind": kind, "metrics": metrics or {}},
+                        sort_keys=True,
+                    )
+                    + "\n"
+                )
+            self.accelerator.print(f"✅ {kind} checkpoint saved at {checkpoint_path}")
+            if isinstance(self.config, AccessTrackedConfig):
+                # Never overwrite the immutable full config used by deployment.
+                # The access trace is a diagnostic artifact, not a reload source.
+                self.config.save_accessed_config(
+                    Path(self.config.output_dir) / "accessed_config.yaml",
+                    use_original_values=False,
+                )
+        self.accelerator.wait_for_everyone()
+        return checkpoint_path
 
     def _get_learning_rate_metrics(self):
         """Collect learning-rate metrics for all optimizer parameter groups."""
@@ -384,6 +596,9 @@ class VLATrainer(TrainerUtils):
                 metrics = self._normalize_metric_aliases(metrics)
                 # Log both the legacy scalar learning rate and named lr groups.
                 metrics.update(self._get_learning_rate_metrics())
+                if torch.cuda.is_available():
+                    metrics["gpu/max_allocated_gib"] = torch.cuda.max_memory_allocated() / (1024**3)
+                    metrics["gpu/max_reserved_gib"] = torch.cuda.max_memory_reserved() / (1024**3)
 
                 # add epoch info
                 metrics["epoch"] = round(self.completed_steps / len(self.vla_train_dataloader), 2)
@@ -396,7 +611,28 @@ class VLATrainer(TrainerUtils):
 
     def _create_data_iterators(self):
         """create data iterators"""
-        self.vla_iter = iter(self.vla_train_dataloader)
+        if self.completed_steps <= 0:
+            self.vla_iter = iter(self.vla_train_dataloader)
+            return
+        micro_batches = self.completed_steps * self.accelerator.gradient_accumulation_steps
+        loader_length = len(self.vla_train_dataloader)
+        if loader_length <= 0:
+            raise ValueError("Cannot resume with an empty training dataloader")
+        self.vla_epoch_count = micro_batches // loader_length
+        batches_to_skip = micro_batches % loader_length
+        dataset = getattr(self.vla_train_dataloader, "dataset", None)
+        if dataset is not None:
+            TrainerUtils._set_epoch_on_dataset_tree(dataset, self.vla_epoch_count)
+        if batches_to_skip:
+            skipped_loader = self.accelerator.skip_first_batches(self.vla_train_dataloader, batches_to_skip)
+            self.vla_iter = iter(skipped_loader)
+        else:
+            self.vla_iter = iter(self.vla_train_dataloader)
+        logger.info(
+            "Resume dataloader position: epoch=%d, skipped_micro_batches=%d.",
+            self.vla_epoch_count,
+            batches_to_skip,
+        )
 
     def _get_next_batch(self):
         """get next batch (automatically handle data loop)"""
@@ -422,7 +658,8 @@ class VLATrainer(TrainerUtils):
 
         # create progress bar
         progress_bar = tqdm(
-            range(self.config.trainer.max_train_steps),
+            total=self.config.trainer.max_train_steps,
+            initial=self.completed_steps,
             desc=str(getattr(self.config, "run_id", "train")),
             disable=not self.accelerator.is_local_main_process,
         )
@@ -458,8 +695,13 @@ class VLATrainer(TrainerUtils):
 
             if step_advanced:
                 # evaluate model
+                ran_evaluation = False
                 if self.completed_steps % self.config.trainer.eval_interval == 0:
                     step_metrics = self.eval_action_model(step_metrics)
+                    ran_evaluation = True
+
+                if ran_evaluation and self._is_better_checkpoint(step_metrics):
+                    self._save_checkpoint(kind="best", metrics=step_metrics)
 
                 # record metrics
                 step_metrics["data_time"] = t_end_data_wait - t_start_data_wait
@@ -468,7 +710,7 @@ class VLATrainer(TrainerUtils):
 
                 # save checkpoint
                 if self.completed_steps % self.config.trainer.save_interval == 0 and self.completed_steps > 0:
-                    self._save_checkpoint()
+                    self._save_checkpoint(kind="periodic", metrics=step_metrics)
 
             # check termination condition
             if self.completed_steps >= self.config.trainer.max_train_steps:
@@ -524,6 +766,17 @@ class VLATrainer(TrainerUtils):
 
         metric_numerator = torch.zeros((), dtype=torch.float64, device=self.accelerator.device)
         metric_denominator = torch.zeros((), dtype=torch.float64, device=self.accelerator.device)
+        action_l1_numerator = torch.zeros((), dtype=torch.float64, device=self.accelerator.device)
+        model_metric_accumulators = {
+            "future_mse": [
+                torch.zeros((), dtype=torch.float64, device=self.accelerator.device),
+                torch.zeros((), dtype=torch.float64, device=self.accelerator.device),
+            ],
+            "anchor_loss": [
+                torch.zeros((), dtype=torch.float64, device=self.accelerator.device),
+                torch.zeros((), dtype=torch.float64, device=self.accelerator.device),
+            ],
+        }
         val_loss_perceptual_numerator = torch.zeros((), dtype=torch.float64, device=self.accelerator.device)
         val_loss_perceptual_denominator = torch.zeros((), dtype=torch.float64, device=self.accelerator.device)
         val_loss_distill_numerator = torch.zeros((), dtype=torch.float64, device=self.accelerator.device)
@@ -532,6 +785,15 @@ class VLATrainer(TrainerUtils):
         policy_backend = getattr(eval_model, "policy_backend", None)
         if policy_backend is not None and hasattr(policy_backend, "set_flow_train_step"):
             policy_backend.set_flow_train_step(self.completed_steps)
+        action_cfg = getattr(getattr(eval_model, "policy_cfg", None), "action", None)
+        flow_validation_generator = None
+        if getattr(action_cfg, "kind", None) == "flow":
+            # Use the same noise sequence at every validation event so that
+            # val/action_mse checkpoint selection is not driven by a new
+            # random action initialization each time. A local Generator does
+            # not perturb the training RNG stream.
+            flow_validation_generator = torch.Generator(device=self.accelerator.device)
+            flow_validation_generator.manual_seed(int(action_cfg.flow_validation_seed))
 
         try:
             with torch.no_grad():
@@ -547,6 +809,12 @@ class VLATrainer(TrainerUtils):
                         if self.accelerator.is_main_process:
                             logger.warning(f"LatentWorld eval skip forward loss metrics due to runtime error: {exc}")
                     else:
+                        for metric_name, (numerator, denominator) in model_metric_accumulators.items():
+                            sum_value = eval_output_dict.get(f"{metric_name}_sum")
+                            count_value = eval_output_dict.get(f"{metric_name}_count")
+                            if torch.is_tensor(sum_value) and torch.is_tensor(count_value):
+                                numerator += sum_value.detach().to(dtype=torch.float64)
+                                denominator += count_value.detach().to(dtype=torch.float64)
                         _accumulate_eval_scalar(
                             val_loss_perceptual_numerator,
                             val_loss_perceptual_denominator,
@@ -559,9 +827,17 @@ class VLATrainer(TrainerUtils):
                         )
 
                     try:
-                        pred_actions, gt_actions, action_mask = (
-                            eval_model.policy_runner.infer_step_with_aligned_targets_from_train_batch(batch)
-                        )
+                        if flow_validation_generator is None:
+                            pred_actions, gt_actions, action_mask = (
+                                eval_model.policy_runner.infer_step_with_aligned_targets_from_train_batch(batch)
+                            )
+                        else:
+                            pred_actions, gt_actions, action_mask = (
+                                eval_model.policy_runner.infer_step_with_aligned_targets_from_train_batch(
+                                    batch,
+                                    generator=flow_validation_generator,
+                                )
+                            )
                     except Exception as exc:
                         if self.accelerator.is_main_process:
                             logger.warning(f"LatentWorld eval skip action MSE metrics due to runtime error: {exc}")
@@ -584,7 +860,9 @@ class VLATrainer(TrainerUtils):
                         continue
 
                     sq_error_sum = ((pred_actions - gt_actions) ** 2).masked_select(action_mask).sum()
+                    abs_error_sum = (pred_actions - gt_actions).abs().masked_select(action_mask).sum()
                     metric_numerator += sq_error_sum.to(dtype=torch.float64)
+                    action_l1_numerator += abs_error_sum.to(dtype=torch.float64)
                     metric_denominator += valid_count.to(dtype=torch.float64)
         finally:
             if model_was_training:
@@ -593,33 +871,38 @@ class VLATrainer(TrainerUtils):
         if dist.is_initialized():
             dist.all_reduce(metric_numerator, op=dist.ReduceOp.SUM)
             dist.all_reduce(metric_denominator, op=dist.ReduceOp.SUM)
+            dist.all_reduce(action_l1_numerator, op=dist.ReduceOp.SUM)
+            for numerator, denominator in model_metric_accumulators.values():
+                dist.all_reduce(numerator, op=dist.ReduceOp.SUM)
+                dist.all_reduce(denominator, op=dist.ReduceOp.SUM)
             dist.all_reduce(val_loss_perceptual_numerator, op=dist.ReduceOp.SUM)
             dist.all_reduce(val_loss_perceptual_denominator, op=dist.ReduceOp.SUM)
             dist.all_reduce(val_loss_distill_numerator, op=dist.ReduceOp.SUM)
             dist.all_reduce(val_loss_distill_denominator, op=dist.ReduceOp.SUM)
 
-        if self.accelerator.is_main_process:
-            if float(metric_denominator.item()) > 0:
-                val_mse_score = float((metric_numerator / metric_denominator).item())
-                step_metrics["val_mse_score"] = val_mse_score
-            else:
+        if float(metric_denominator.item()) > 0:
+            val_mse_score = float((metric_numerator / metric_denominator).item())
+            step_metrics["val_mse_score"] = val_mse_score
+            step_metrics["val/action_mse"] = val_mse_score
+            step_metrics["val/action_l1"] = float((action_l1_numerator / metric_denominator).item())
+        elif self.accelerator.is_main_process:
                 logger.warning(
                     "Validation eval produced no valid batches/elements; skip metric logging for this eval step."
                 )
 
-            if float(val_loss_perceptual_denominator.item()) > 0:
-                step_metrics["val_loss_perceptual"] = float(
-                    (val_loss_perceptual_numerator / val_loss_perceptual_denominator).item()
-                )
-            else:
-                logger.warning("Validation eval produced no valid batches for `val_loss_perceptual`.")
+        for metric_name, (numerator, denominator) in model_metric_accumulators.items():
+            if float(denominator.item()) > 0:
+                step_metrics[f"val/{metric_name}"] = float((numerator / denominator).item())
 
-            if float(val_loss_distill_denominator.item()) > 0:
-                step_metrics["val_loss_distill"] = float(
-                    (val_loss_distill_numerator / val_loss_distill_denominator).item()
-                )
-            else:
-                logger.warning("Validation eval produced no valid batches for `val_loss_distill`.")
+        if float(val_loss_perceptual_denominator.item()) > 0:
+            step_metrics["val_loss_perceptual"] = float(
+                (val_loss_perceptual_numerator / val_loss_perceptual_denominator).item()
+            )
+
+        if float(val_loss_distill_denominator.item()) > 0:
+            step_metrics["val_loss_distill"] = float(
+                (val_loss_distill_numerator / val_loss_distill_denominator).item()
+            )
 
         if dist.is_initialized():
             dist.barrier()  # ensure all processes are synchronized
@@ -674,6 +957,7 @@ class VLATrainer(TrainerUtils):
 
     def _finalize_training(self):
         """training end processing"""
+        self._save_checkpoint(kind="final")
         # save final model
         if self.accelerator.is_main_process:
             final_checkpoint = os.path.join(self.config.output_dir, "final_model")

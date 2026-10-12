@@ -1,0 +1,11 @@
+task_id,task_name,E1_seed0_successes,E1_seed1_successes,E1_seed2_successes,E1_successes_total,E1_episodes_total,E1_rate,E2D_seed0_successes,E2D_seed1_successes,E2D_seed2_successes,E2D_successes_total,E2D_episodes_total,E2D_rate,E2R_seed0_successes,E2R_seed1_successes,E2R_seed2_successes,E2R_successes_total,E2R_episodes_total,E2R_rate,E2W_seed0_successes,E2W_seed1_successes,E2W_seed2_successes,E2W_successes_total,E2W_episodes_total,E2W_rate
+0,LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket,7,7,9,23,30,0.766667,7,9,10,26,30,0.866667,6,7,7,20,30,0.666667,5,10,8,23,30,0.766667
+1,LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket,9,10,10,29,30,0.966667,10,10,9,29,30,0.966667,10,10,10,30,30,1.000000,10,10,10,30,30,1.000000
+2,KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it,10,9,10,29,30,0.966667,10,9,10,29,30,0.966667,9,10,10,29,30,0.966667,6,10,9,25,30,0.833333
+3,KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it,10,9,8,27,30,0.900000,8,8,9,25,30,0.833333,10,10,8,28,30,0.933333,8,9,9,26,30,0.866667
+4,LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate,5,9,9,23,30,0.766667,10,10,9,29,30,0.966667,6,7,9,22,30,0.733333,7,8,6,21,30,0.700000
+5,STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy,10,6,10,26,30,0.866667,8,10,9,27,30,0.900000,10,10,9,29,30,0.966667,9,10,7,26,30,0.866667
+6,LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate,9,10,6,25,30,0.833333,10,7,8,25,30,0.833333,7,8,6,21,30,0.700000,9,9,9,27,30,0.900000
+7,LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket,8,9,9,26,30,0.866667,10,10,10,30,30,1.000000,10,9,10,29,30,0.966667,10,9,9,28,30,0.933333
+8,KITCHEN_SCENE8_put_both_moka_pots_on_the_stove,8,1,7,16,30,0.533333,5,9,3,17,30,0.566667,6,9,6,21,30,0.700000,7,5,8,20,30,0.666667
+9,KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it,9,9,9,27,30,0.900000,8,10,8,26,30,0.866667,9,9,10,28,30,0.933333,7,10,8,25,30,0.833333

@@ -93,18 +93,29 @@ def read_mode_config(pretrained_checkpoint):
         assert checkpoint_pt.suffix == ".pt"
         run_dir = checkpoint_pt.parents[1]
 
-        # Get paths for `config.json`, `dataset_statistics.json` and pretrained checkpoint
-        config_yaml, dataset_statistics_json = run_dir / "config.yaml", run_dir / "dataset_statistics.json"
-        assert config_yaml.exists(), f"Missing `config.yaml` for `{run_dir = }`"
+        # `config.json` is the immutable full merged snapshot. Historical runs
+        # may have had config.yaml overwritten by the access-tracker diagnostic,
+        # so prefer JSON whenever it exists and retain YAML as a legacy fallback.
+        config_json = run_dir / "config.json"
+        config_yaml = run_dir / "config.yaml"
+        dataset_statistics_json = run_dir / "dataset_statistics.json"
+        assert config_json.exists() or config_yaml.exists(), (
+            f"Missing both `config.json` and `config.yaml` for `{run_dir = }`"
+        )
         assert dataset_statistics_json.exists(), f"Missing `dataset_statistics.json` for `{run_dir = }`"
 
         # Otherwise =>> try looking for a match on `model_id_or_path` on the HF Hub (`model_id_or_path`)
         # Load VLA Config (and corresponding base VLM `ModelConfig`) from `config.json`
         try:
-            ocfg = OmegaConf.load(str(config_yaml))
-            global_cfg = OmegaConf.to_container(ocfg, resolve=True)
+            if config_json.exists():
+                with open(config_json, "r", encoding="utf-8") as f:
+                    global_cfg = json.load(f)
+            else:
+                ocfg = OmegaConf.load(str(config_yaml))
+                global_cfg = OmegaConf.to_container(ocfg, resolve=True)
         except Exception as e:
-            overwatch.error(f"❌ Failed to load YAML config `{config_yaml}`: {e}")
+            config_source = config_json if config_json.exists() else config_yaml
+            overwatch.error(f"❌ Failed to load config `{config_source}`: {e}")
             raise
 
         # Load Dataset Statistics for Action Denormalization

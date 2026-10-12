@@ -1,0 +1,100 @@
+{
+  "schema_version": "acrosswam2/backbone-capabilities-v1",
+  "generated_at": "2026-09-14T21:18:17+08:00",
+  "candidate_id": "qwen3vl_2b_instruct_local",
+  "selection": {
+    "status": "selected_for_second_architecture_adapter",
+    "claim_scope": "same-lineage multi-architecture compatibility only",
+    "non_qwen_family_still_required": true,
+    "reason": "complete local 2B VLM asset; materially different model and processor classes from Qwen3.5-0.8B; no complete local non-Qwen VLM asset found in the bounded workspace scan"
+  },
+  "asset": {
+    "path": "/9950backfile/zhangyafei/AcrossWAM/results/Checkpoints/qwen3_weights",
+    "source_model": "Qwen3-VL-2B-Instruct",
+    "license": "apache-2.0",
+    "local_only": true,
+    "checkpoint_file": "model.safetensors",
+    "checkpoint_bytes": 4255140312,
+    "checkpoint_sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+    "tensor_count": 625,
+    "parameter_elements": 2127532032,
+    "weight_dtype": "BF16"
+  },
+  "architecture": {
+    "model_type": "qwen3_vl",
+    "model_class": "Qwen3VLForConditionalGeneration",
+    "config_class": "Qwen3VLConfig",
+    "processor_class": "Qwen3VLProcessor",
+    "text_hidden_size": 2048,
+    "text_layers": 28,
+    "text_attention_heads": 16,
+    "vision_hidden_size": 1024,
+    "vision_output_hidden_size": 2048,
+    "vision_depth": 24,
+    "vision_attention_heads": 16,
+    "vision_patch_size": 16,
+    "vision_spatial_merge_size": 2,
+    "vision_temporal_patch_size": 2,
+    "deepstack_visual_indexes": [5, 11, 17]
+  },
+  "processor_contract": {
+    "runtime_transformers_version": "5.3.0",
+    "padding_side": "left",
+    "image_token_id": 151655,
+    "video_token_id": 151656,
+    "vision_start_token_id": 151652,
+    "vision_end_token_id": 151653,
+    "vision_metadata": ["image_grid_thw"],
+    "adapter_family_key": "qwen3vl",
+    "canonical_output": {
+      "tokens": 64,
+      "content_tokens": 56,
+      "language_tokens": 8,
+      "hidden_size": 512
+    }
+  },
+  "file_identity": {
+    "config.json": {
+      "bytes": 1505,
+      "sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b"
+    },
+    "preprocessor_config.json": {
+      "bytes": 390,
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    "tokenizer_config.json": {
+      "bytes": 10868,
+      "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399"
+    },
+    "chat_template.json": {
+      "bytes": 5502,
+      "sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4"
+    }
+  },
+  "preprocess_smoke": {
+    "status": "pass",
+    "input": "one batch item, two 224x224 RGB images, one instruction",
+    "input_ids_shape": [1, 144],
+    "pixel_values_shape": [512, 1536],
+    "image_grid_thw": [[1, 16, 16], [1, 16, 16]],
+    "image_token_count": 128
+  },
+  "compatibility_gates": {
+    "C0": {
+      "status": "pass",
+      "evidence": "local config, processor, chat template, complete safetensors header and full checkpoint SHA-256 verified"
+    },
+    "C1": {
+      "status": "partial",
+      "evidence": "adapter mock forward/backward, camera mapping, inference preprocessing and freeze policy tests pass; real model GPU forward/backward and serialization remain"
+    },
+    "C2": {
+      "status": "pending",
+      "evidence": "real LIBERO 2-step, 200-step and resume+1 training have not run"
+    },
+    "C3": {
+      "status": "not_required_by_delay_policy",
+      "evidence": "full closed-loop is optional under the current schedule; no performance claim"
+    }
+  }
+}

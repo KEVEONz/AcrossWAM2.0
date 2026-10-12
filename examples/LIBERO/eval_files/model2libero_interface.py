@@ -44,7 +44,10 @@ class ModelClient:
         self.horizon_sec = float(flow_cfg.get("horizon_sec", 1.0))
         if self._is_latent_world_framework(framework_name) and self.horizon_sec <= 0.0:
             raise ValueError(f"`flow_cfg.horizon_sec` must be > 0, got {self.horizon_sec}.")
-        self.fixed_action_horizon = self._resolve_fixed_action_horizon(self.framework_cfg)
+        self.fixed_action_horizon = self._resolve_fixed_action_horizon(
+            self.framework_cfg,
+            framework_name=framework_name,
+        )
         self.eval_action_chunk_len = (
             None if eval_action_chunk_len is None else int(eval_action_chunk_len)
         )
@@ -81,7 +84,16 @@ class ModelClient:
         return cls._normalize_framework_name(framework_name) == "lawam"
 
     @staticmethod
-    def _resolve_fixed_action_horizon(framework_cfg: dict) -> Optional[int]:
+    def _resolve_fixed_action_horizon(
+        framework_cfg: dict,
+        framework_name: str = "",
+    ) -> Optional[int]:
+        normalized_framework = str(framework_name).replace("_", "").lower()
+        if normalized_framework == "acrosswam2":
+            acrosswam2_cfg = framework_cfg.get("acrosswam2", {})
+            acrosswam2_action_cfg = acrosswam2_cfg.get("action", {})
+            if acrosswam2_action_cfg.get("horizon") is not None:
+                return int(acrosswam2_action_cfg["horizon"])
         action_cfg = framework_cfg.get("action_model", {})
         if "action_horizon" in action_cfg and action_cfg["action_horizon"] is not None:
             return int(action_cfg["action_horizon"])

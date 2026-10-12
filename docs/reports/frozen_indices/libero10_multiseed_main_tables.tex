@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{LIBERO-10 paired closed-loop success rate by training seed. Each cell is the percentage of 100 episodes; all methods share exact episode keys within each training seed. The final column is the equal-weighted mean and sample standard deviation across three training seeds. Simulator seed is 0; policy checkpoint is validation-selected.}
+\label{tab:libero10_multiseed}
+\begin{tabular}{lrrrr}
+\toprule
+Arm & Train seed 0 & Train seed 1 & Train seed 2 & Mean $\pm$ SD (\%) \\
+\midrule
+E1 (no world) & \underline{85} & 79 & \textbf{87} & 83.7 $\pm$ 4.2 \\
+E2D (direct) & \textbf{86} & \textbf{92} & \underline{85} & \textbf{87.7 $\pm$ 3.8} \\
+E2R (residual) & 83 & 89 & \underline{85} & \underline{85.7 $\pm$ 3.1} \\
+E2W (capacity control) & 78 & \underline{90} & 83 & 83.7 $\pm$ 6.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Paired change in success rate relative to E1, in percentage points. Hierarchical bootstrap resamples training seeds, tasks, and episodes with shared paired draws (10,000 draws). The descriptive percentile interval is not a hypothesis-test $p$-value; three training seeds provide limited population-level information.}
+\label{tab:libero10_paired_deltas}
+\begin{tabular}{lrrrrr}
+\toprule
+Contrast & Seed 0 & Seed 1 & Seed 2 & Mean & Hierarchical 95\% interval \\
+\midrule
+E2D (direct) $-$ E1 & +1 & +13 & -2 & +4.0 & [-7.0, +16.7] \\
+E2R (residual) $-$ E1 & -2 & +10 & -2 & +2.0 & [-6.7, +13.7] \\
+E2W (capacity control) $-$ E1 & -7 & +11 & -4 & +0.0 & [-11.7, +12.3] \\
+\bottomrule
+\end{tabular}
+\end{table}

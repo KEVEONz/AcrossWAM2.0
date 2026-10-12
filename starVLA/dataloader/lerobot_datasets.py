@@ -167,7 +167,7 @@ def make_LeRobotSingleDataset(
         )
     data_config = copy.deepcopy(ROBOT_TYPE_CONFIG_MAP[robot_type])
     modality_config = data_config.modality_config()
-    is_latent_world = str(framework_name or "").lower() == "lawam"
+    is_latent_world = str(framework_name or "").lower() in {"lawam", "acrosswam2"}
     image_resolution = int(_cfg_get(data_cfg, "image_resolution", 256))
     transform_image_hw = (image_resolution, image_resolution) if is_latent_world else None
     try:
@@ -233,6 +233,9 @@ def make_LeRobotSingleDataset(
         action_hz=resolved_action_hz,
         mode=mode,
         _val_tail_ratio=float(_cfg_get(data_cfg, "val_tail_ratio", 0.001)),
+        _val_split_strategy=str(_cfg_get(data_cfg, "val_split_strategy", "tail")),
+        _val_split_seed=int(_cfg_get(data_cfg, "val_split_seed", 2026)),
+        _episode_split_manifest=_cfg_get(data_cfg, "episode_split_manifest", None),
         video_backend=video_backend,
         data_cfg=data_cfg,
         dataset_statistics_override=dataset_statistics_override,

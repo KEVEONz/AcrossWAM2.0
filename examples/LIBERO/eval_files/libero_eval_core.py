@@ -21,6 +21,11 @@ from examples.LIBERO.eval_files.libero_benchmark_adapters import (
     safe_segment,
 )
 from examples.LIBERO.eval_files.model2libero_interface import ModelClient
+from examples.LIBERO.eval_files.counterfactual_language import (
+    ARMS as LANGUAGE_ARMS,
+    CounterfactualModelClient,
+    LanguageCounterfactual,
+)
 from examples.eval_utils.similarity_video import (
     extract_anchor_feature,
     fit_token_rgb_projection,
@@ -67,6 +72,8 @@ class EvalArgs:
     worker_sync_timeout_sec: float = 1.0
     worker_result_timeout_sec: float = 600.0
     eval_action_chunk_len: Optional[int] = None
+    language_arm: str = "correct"
+    language_manifest: Optional[str] = None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -285,6 +292,10 @@ def _resolve_effective_num_workers(
 
 def _validate_args(args: EvalArgs, adapter: BenchmarkAdapter) -> None:
     _validate_similarity_args(args)
+    if args.language_arm not in LANGUAGE_ARMS:
+        raise ValueError(f"Unsupported language_arm={args.language_arm!r}.")
+    if args.language_arm != "correct" and not args.language_manifest:
+        raise ValueError(f"language_arm={args.language_arm!r} requires a frozen language_manifest.")
     if int(args.num_trials_per_task) <= 0:
         raise ValueError(f"`num_trials_per_task` must be > 0, got {args.num_trials_per_task}.")
     if args.max_tasks is not None and int(args.max_tasks) <= 0:
@@ -315,13 +326,22 @@ def _validate_args(args: EvalArgs, adapter: BenchmarkAdapter) -> None:
         )
 
 
-def _build_model_client(args: EvalArgs) -> ModelClient:
+def _build_model_client(args: EvalArgs) -> ModelClient | CounterfactualModelClient:
     root_logger = logging.getLogger()
     previous_level = root_logger.level
     if previous_level <= logging.INFO:
         root_logger.setLevel(logging.WARNING)
     try:
-        return ModelClient(
+        spec = None
+        if args.language_manifest is not None or args.language_arm != "correct":
+            spec = LanguageCounterfactual.load(
+                arm=args.language_arm,
+                suite=args.task_suite_name,
+                manifest_path=args.language_manifest,
+            )
+            if spec.manifest_sha256 != getattr(args, "_language_manifest_sha256", None):
+                raise ValueError("language manifest changed after suite validation")
+        base = ModelClient(
             policy_ckpt_path=args.pretrained_path,
             unnorm_key=args.unnorm_key,
             host=args.host,
@@ -329,6 +349,9 @@ def _build_model_client(args: EvalArgs) -> ModelClient:
             image_size=args.resize_size,
             eval_action_chunk_len=args.eval_action_chunk_len,
         )
+        if spec is None:
+            return base
+        return CounterfactualModelClient(base, spec)
     finally:
         root_logger.setLevel(previous_level)
 
@@ -648,6 +671,12 @@ def _finalize_results(
     task_metadata: dict[int, tuple[str | None, str]],
     episode_results: list[EpisodeResult],
 ) -> None:
+    if args.language_manifest:
+        spec = LanguageCounterfactual.load(
+            arm=args.language_arm, suite=args.task_suite_name, manifest_path=args.language_manifest
+        )
+        if spec.manifest_sha256 != getattr(args, "_language_manifest_sha256", None):
+            raise ValueError("language manifest changed during closed-loop evaluation")
     category_aggregation_enabled = _resolve_category_aggregation(args, adapter)
     results_sorted = sorted(episode_results, key=lambda item: (item.task_id, item.episode_idx))
     total_episodes = len(results_sorted)
@@ -701,6 +730,10 @@ def _finalize_results(
         "task_suite_name": args.task_suite_name,
         "benchmark_variant": adapter.variant_name,
         "checkpoint_path": args.pretrained_path,
+        "language_arm": args.language_arm,
+        "language_manifest": args.language_manifest,
+        "language_manifest_sha256": getattr(args, "_language_manifest_sha256", None),
+        "world_gate_override": os.environ.get("ACROSSWAM2_WORLD_GATE_OVERRIDE"),
         "total_episodes": int(total_episodes),
         "total_successes": int(total_successes),
         "total_success_rate": float(total_success_rate),
@@ -1544,6 +1577,14 @@ def eval_libero(args: EvalArgs) -> None:
     num_tasks_to_run = num_tasks_in_suite
     if args.max_tasks is not None:
         num_tasks_to_run = min(num_tasks_in_suite, int(args.max_tasks))
+    language_spec = LanguageCounterfactual.load(
+        arm=args.language_arm, suite=args.task_suite_name, manifest_path=args.language_manifest
+    )
+    language_spec.validate_suite(
+        (task_id, task_suite.get_task(task_id).language)
+        for task_id in range(num_tasks_to_run)
+    )
+    args._language_manifest_sha256 = language_spec.manifest_sha256
     _log_suite_progress(
         suite_name=args.task_suite_name,
         completed_tasks=0,

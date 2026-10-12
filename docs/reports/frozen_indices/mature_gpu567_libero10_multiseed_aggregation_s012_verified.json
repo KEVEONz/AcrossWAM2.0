@@ -1,0 +1,1626 @@
+{
+  "episode_pairing": "exact within every training seed and common keys across seeds",
+  "equal_weighted_seed_summary": {
+    "e1": {
+      "mean_training_seed_success_rate": 0.8366666666666667,
+      "per_training_seed_success_rate": [
+        0.85,
+        0.79,
+        0.87
+      ],
+      "range": [
+        0.79,
+        0.87
+      ],
+      "sample_sd_across_training_seeds": 0.04163331998932263
+    },
+    "e2d": {
+      "mean_training_seed_success_rate": 0.8766666666666667,
+      "per_training_seed_success_rate": [
+        0.86,
+        0.92,
+        0.85
+      ],
+      "range": [
+        0.85,
+        0.92
+      ],
+      "sample_sd_across_training_seeds": 0.037859388972001855
+    },
+    "e2r": {
+      "mean_training_seed_success_rate": 0.8566666666666667,
+      "per_training_seed_success_rate": [
+        0.83,
+        0.89,
+        0.85
+      ],
+      "range": [
+        0.83,
+        0.89
+      ],
+      "sample_sd_across_training_seeds": 0.03055050463303896
+    },
+    "e2w": {
+      "mean_training_seed_success_rate": 0.8366666666666667,
+      "per_training_seed_success_rate": [
+        0.78,
+        0.9,
+        0.83
+      ],
+      "range": [
+        0.78,
+        0.9
+      ],
+      "sample_sd_across_training_seeds": 0.060277137733417085
+    }
+  },
+  "hierarchical_bootstrap": {
+    "comparisons": [
+      {
+        "bootstrap_fraction_delta_positive": 0.7331,
+        "delta_b_minus_a_hierarchical_bootstrap_95ci": [
+          -0.07,
+          0.16666666666666666
+        ],
+        "label_a": "e1",
+        "label_b": "e2d",
+        "training_seed_deltas": [
+          0.010000000000000009,
+          0.13,
+          -0.020000000000000018
+        ]
+      },
+      {
+        "bootstrap_fraction_delta_positive": 0.6051,
+        "delta_b_minus_a_hierarchical_bootstrap_95ci": [
+          -0.06666666666666667,
+          0.13666666666666666
+        ],
+        "label_a": "e1",
+        "label_b": "e2r",
+        "training_seed_deltas": [
+          -0.020000000000000018,
+          0.09999999999999998,
+          -0.020000000000000018
+        ]
+      },
+      {
+        "bootstrap_fraction_delta_positive": 0.4863,
+        "delta_b_minus_a_hierarchical_bootstrap_95ci": [
+          -0.11666666666666667,
+          0.12333333333333334
+        ],
+        "label_a": "e1",
+        "label_b": "e2w",
+        "training_seed_deltas": [
+          -0.06999999999999995,
+          0.10999999999999999,
+          -0.040000000000000036
+        ]
+      },
+      {
+        "bootstrap_fraction_delta_positive": 0.2838,
+        "delta_b_minus_a_hierarchical_bootstrap_95ci": [
+          -0.09333333333333334,
+          0.05333333333333334
+        ],
+        "label_a": "e2d",
+        "label_b": "e2r",
+        "training_seed_deltas": [
+          -0.030000000000000027,
+          -0.030000000000000027,
+          0.0
+        ]
+      },
+      {
+        "bootstrap_fraction_delta_positive": 0.1709,
+        "delta_b_minus_a_hierarchical_bootstrap_95ci": [
+          -0.12666666666666668,
+          0.05
+        ],
+        "label_a": "e2d",
+        "label_b": "e2w",
+        "training_seed_deltas": [
+          -0.07999999999999996,
+          -0.020000000000000018,
+          -0.020000000000000018
+        ]
+      },
+      {
+        "bootstrap_fraction_delta_positive": 0.2975,
+        "delta_b_minus_a_hierarchical_bootstrap_95ci": [
+          -0.09666666666666666,
+          0.05666666666666666
+        ],
+        "label_a": "e2r",
+        "label_b": "e2w",
+        "training_seed_deltas": [
+          -0.04999999999999993,
+          0.010000000000000009,
+          -0.020000000000000018
+        ]
+      }
+    ],
+    "inference_note": "Descriptive percentile intervals only: three training seeds provide limited information about the training-seed population; no bootstrap fraction is a hypothesis-test p-value.",
+    "rates": {
+      "e1": {
+        "bootstrap_draws": 10000,
+        "bootstrap_seed": 20261004,
+        "hierarchical_bootstrap_95ci": [
+          0.74,
+          0.91
+        ]
+      },
+      "e2d": {
+        "bootstrap_draws": 10000,
+        "bootstrap_seed": 20261004,
+        "hierarchical_bootstrap_95ci": [
+          0.7966666666666666,
+          0.9433333333333334
+        ]
+      },
+      "e2r": {
+        "bootstrap_draws": 10000,
+        "bootstrap_seed": 20261004,
+        "hierarchical_bootstrap_95ci": [
+          0.7833333333333333,
+          0.9233333333333333
+        ]
+      },
+      "e2w": {
+        "bootstrap_draws": 10000,
+        "bootstrap_seed": 20261004,
+        "hierarchical_bootstrap_95ci": [
+          0.7532500000000001,
+          0.92
+        ]
+      }
+    },
+    "resampling": "training_seed_then_task_then_episode; paired draws shared across arms"
+  },
+  "interpretation": "Use training-seed means, per-seed paired deltas and hierarchical intervals together. Do not pool all rollout episodes as independent training replicates.",
+  "paired_seed_delta_summary": [
+    {
+      "label_a": "e1",
+      "label_b": "e2d",
+      "mean_delta_equal_weighted_over_seeds": 0.04,
+      "per_training_seed_delta_b_minus_a": [
+        0.010000000000000009,
+        0.13,
+        -0.020000000000000018
+      ],
+      "seeds_negative": 1,
+      "seeds_positive": 2,
+      "seeds_tied": 0
+    },
+    {
+      "label_a": "e1",
+      "label_b": "e2r",
+      "mean_delta_equal_weighted_over_seeds": 0.01999999999999998,
+      "per_training_seed_delta_b_minus_a": [
+        -0.020000000000000018,
+        0.09999999999999998,
+        -0.020000000000000018
+      ],
+      "seeds_negative": 2,
+      "seeds_positive": 1,
+      "seeds_tied": 0
+    },
+    {
+      "label_a": "e1",
+      "label_b": "e2w",
+      "mean_delta_equal_weighted_over_seeds": 0.0,
+      "per_training_seed_delta_b_minus_a": [
+        -0.06999999999999995,
+        0.10999999999999999,
+        -0.040000000000000036
+      ],
+      "seeds_negative": 2,
+      "seeds_positive": 1,
+      "seeds_tied": 0
+    },
+    {
+      "label_a": "e2d",
+      "label_b": "e2r",
+      "mean_delta_equal_weighted_over_seeds": -0.020000000000000018,
+      "per_training_seed_delta_b_minus_a": [
+        -0.030000000000000027,
+        -0.030000000000000027,
+        0.0
+      ],
+      "seeds_negative": 2,
+      "seeds_positive": 0,
+      "seeds_tied": 1
+    },
+    {
+      "label_a": "e2d",
+      "label_b": "e2w",
+      "mean_delta_equal_weighted_over_seeds": -0.04,
+      "per_training_seed_delta_b_minus_a": [
+        -0.07999999999999996,
+        -0.020000000000000018,
+        -0.020000000000000018
+      ],
+      "seeds_negative": 3,
+      "seeds_positive": 0,
+      "seeds_tied": 0
+    },
+    {
+      "label_a": "e2r",
+      "label_b": "e2w",
+      "mean_delta_equal_weighted_over_seeds": -0.01999999999999998,
+      "per_training_seed_delta_b_minus_a": [
+        -0.04999999999999993,
+        0.010000000000000009,
+        -0.020000000000000018
+      ],
+      "seeds_negative": 2,
+      "seeds_positive": 1,
+      "seeds_tied": 0
+    }
+  ],
+  "per_training_seed": [
+    {
+      "episode_paths": {
+        "e1": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e1_s0/mature_gpu567_s0_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl",
+        "e2d": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e2d_s0/mature_gpu567_s0_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl",
+        "e2r": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e2r_s0/mature_gpu567_s0_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl",
+        "e2w": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e2w_s0/mature_gpu567_s0_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl"
+      },
+      "episode_sha256": {
+        "e1": "95a4f0e371110399a121e6437b6de0ea15139ee620a76fe28695cbedbfd5230e",
+        "e2d": "ee199c564d122e84e12e6383ca9f0f5e6eaff1fe69e941ef065652897baf5984",
+        "e2r": "3c77789309ae103d711f7312d1d37194d14ce01d85e303e54d2bb2979111cdfc",
+        "e2w": "5d0e54b24aa20015edefb9cc55c8f7e2343cf6e8ed11ea6a0aef607596fd0d6f"
+      },
+      "methods": {
+        "e1": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.85,
+          "micro_success_rate": 0.85,
+          "micro_wilson_95ci": [
+            0.7671644040916763,
+            0.9069401471634337
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.5,
+              "successes": 5,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 85,
+          "task_bootstrap_95ci": [
+            0.75,
+            0.9399999999999998
+          ],
+          "tasks": 10
+        },
+        "e2d": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.86,
+          "micro_success_rate": 0.86,
+          "micro_wilson_95ci": [
+            0.7786281178903616,
+            0.9147365634006086
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.5,
+              "successes": 5,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 86,
+          "task_bootstrap_95ci": [
+            0.75,
+            0.96
+          ],
+          "tasks": 10
+        },
+        "e2r": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.8299999999999998,
+          "micro_success_rate": 0.83,
+          "micro_wilson_95ci": [
+            0.7445199523239887,
+            0.8910643388594006
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 0.6,
+              "successes": 6,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.6,
+              "successes": 6,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.6,
+              "successes": 6,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 83,
+          "task_bootstrap_95ci": [
+            0.72,
+            0.93
+          ],
+          "tasks": 10
+        },
+        "e2w": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.7800000000000001,
+          "micro_success_rate": 0.78,
+          "micro_wilson_95ci": [
+            0.6892964648501421,
+            0.8499871761539459
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 0.5,
+              "successes": 5,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.6,
+              "successes": 6,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 78,
+          "task_bootstrap_95ci": [
+            0.6799999999999999,
+            0.8800000000000001
+          ],
+          "tasks": 10
+        }
+      },
+      "paired_summary": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_seed0_paired/mature_gpu567_s0_libero10_t10e10_chunk8_gpu4/paired_summary.json",
+      "paired_summary_sha256": "b733973f02730b91d63092792f7ea0f4fa8f2b4ec3836ce38dddba05641e66e2",
+      "pairwise": [
+        {
+          "a_only": 11,
+          "b_only": 12,
+          "delta_b_minus_a": 0.01,
+          "exact_mcnemar_p": 1.0,
+          "label_a": "e1",
+          "label_b": "e2d",
+          "paired_episodes": 100,
+          "rate_a": 0.85,
+          "rate_b": 0.86,
+          "success_a": 85,
+          "success_b": 86
+        },
+        {
+          "a_only": 12,
+          "b_only": 10,
+          "delta_b_minus_a": -0.02,
+          "exact_mcnemar_p": 0.8318119049072266,
+          "label_a": "e1",
+          "label_b": "e2r",
+          "paired_episodes": 100,
+          "rate_a": 0.85,
+          "rate_b": 0.83,
+          "success_a": 85,
+          "success_b": 83
+        },
+        {
+          "a_only": 18,
+          "b_only": 11,
+          "delta_b_minus_a": -0.07,
+          "exact_mcnemar_p": 0.26493089646101,
+          "label_a": "e1",
+          "label_b": "e2w",
+          "paired_episodes": 100,
+          "rate_a": 0.85,
+          "rate_b": 0.78,
+          "success_a": 85,
+          "success_b": 78
+        },
+        {
+          "a_only": 12,
+          "b_only": 9,
+          "delta_b_minus_a": -0.03,
+          "exact_mcnemar_p": 0.6636238098144531,
+          "label_a": "e2d",
+          "label_b": "e2r",
+          "paired_episodes": 100,
+          "rate_a": 0.86,
+          "rate_b": 0.83,
+          "success_a": 86,
+          "success_b": 83
+        },
+        {
+          "a_only": 18,
+          "b_only": 10,
+          "delta_b_minus_a": -0.08,
+          "exact_mcnemar_p": 0.1849333420395851,
+          "label_a": "e2d",
+          "label_b": "e2w",
+          "paired_episodes": 100,
+          "rate_a": 0.86,
+          "rate_b": 0.78,
+          "success_a": 86,
+          "success_b": 78
+        },
+        {
+          "a_only": 12,
+          "b_only": 7,
+          "delta_b_minus_a": -0.05,
+          "exact_mcnemar_p": 0.359283447265625,
+          "label_a": "e2r",
+          "label_b": "e2w",
+          "paired_episodes": 100,
+          "rate_a": 0.83,
+          "rate_b": 0.78,
+          "success_a": 83,
+          "success_b": 78
+        }
+      ],
+      "training_seed": 0
+    },
+    {
+      "episode_paths": {
+        "e1": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e1_s1/mature_gpu567_s1_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl",
+        "e2d": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e2d_s1/mature_gpu567_s1_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl",
+        "e2r": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e2r_s1/mature_gpu567_s1_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl",
+        "e2w": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e2w_s1/mature_gpu567_s1_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl"
+      },
+      "episode_sha256": {
+        "e1": "b025605d72eee6507186aab8bd631811ca12ca22baee67f0e7cecc70d80678f5",
+        "e2d": "3437ede36acd7febc0e026f07be986095154a9c32dd06f008b6d09fdb4d58465",
+        "e2r": "362116e897d5c33b12e719d83fe0cd3103438ef7fbf68621efd9ab5c5659794c",
+        "e2w": "1214fd974b6f72d18a4b80594e165f1aed1259e4df0b9ea2ae5293ebd95519e7"
+      },
+      "methods": {
+        "e1": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.79,
+          "micro_success_rate": 0.79,
+          "micro_wilson_95ci": [
+            0.7002003116591013,
+            0.858343459380847
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.6,
+              "successes": 6,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.1,
+              "successes": 1,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 79,
+          "task_bootstrap_95ci": [
+            0.6000000000000001,
+            0.9200000000000002
+          ],
+          "tasks": 10
+        },
+        "e2d": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.9199999999999999,
+          "micro_success_rate": 0.92,
+          "micro_wilson_95ci": [
+            0.8500189229905127,
+            0.9589065385156194
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 92,
+          "task_bootstrap_95ci": [
+            0.86,
+            0.9702499999999964
+          ],
+          "tasks": 10
+        },
+        "e2r": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.89,
+          "micro_success_rate": 0.89,
+          "micro_wilson_95ci": [
+            0.8136870349691969,
+            0.9374580364293543
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 89,
+          "task_bootstrap_95ci": [
+            0.82,
+            0.96
+          ],
+          "tasks": 10
+        },
+        "e2w": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.9,
+          "micro_success_rate": 0.9,
+          "micro_wilson_95ci": [
+            0.8256343384950865,
+            0.9447708629393249
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.5,
+              "successes": 5,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 90,
+          "task_bootstrap_95ci": [
+            0.7900000000000001,
+            0.9800000000000001
+          ],
+          "tasks": 10
+        }
+      },
+      "paired_summary": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_seed1_paired/mature_gpu567_s1_libero10_t10e10_chunk8_gpu4/paired_summary.json",
+      "paired_summary_sha256": "9c5f50f5a390e7037ff54b785adf8525a355afc5a2b6d5a5e534f336e0eb1806",
+      "pairwise": [
+        {
+          "a_only": 5,
+          "b_only": 18,
+          "delta_b_minus_a": 0.13,
+          "exact_mcnemar_p": 0.010622024536132812,
+          "label_a": "e1",
+          "label_b": "e2d",
+          "paired_episodes": 100,
+          "rate_a": 0.79,
+          "rate_b": 0.92,
+          "success_a": 79,
+          "success_b": 92
+        },
+        {
+          "a_only": 8,
+          "b_only": 18,
+          "delta_b_minus_a": 0.1,
+          "exact_mcnemar_p": 0.07551869750022888,
+          "label_a": "e1",
+          "label_b": "e2r",
+          "paired_episodes": 100,
+          "rate_a": 0.79,
+          "rate_b": 0.89,
+          "success_a": 79,
+          "success_b": 89
+        },
+        {
+          "a_only": 6,
+          "b_only": 17,
+          "delta_b_minus_a": 0.11,
+          "exact_mcnemar_p": 0.03468966484069824,
+          "label_a": "e1",
+          "label_b": "e2w",
+          "paired_episodes": 100,
+          "rate_a": 0.79,
+          "rate_b": 0.9,
+          "success_a": 79,
+          "success_b": 90
+        },
+        {
+          "a_only": 8,
+          "b_only": 5,
+          "delta_b_minus_a": -0.03,
+          "exact_mcnemar_p": 0.5810546875,
+          "label_a": "e2d",
+          "label_b": "e2r",
+          "paired_episodes": 100,
+          "rate_a": 0.92,
+          "rate_b": 0.89,
+          "success_a": 92,
+          "success_b": 89
+        },
+        {
+          "a_only": 7,
+          "b_only": 5,
+          "delta_b_minus_a": -0.02,
+          "exact_mcnemar_p": 0.7744140625,
+          "label_a": "e2d",
+          "label_b": "e2w",
+          "paired_episodes": 100,
+          "rate_a": 0.92,
+          "rate_b": 0.9,
+          "success_a": 92,
+          "success_b": 90
+        },
+        {
+          "a_only": 7,
+          "b_only": 8,
+          "delta_b_minus_a": 0.01,
+          "exact_mcnemar_p": 1.0,
+          "label_a": "e2r",
+          "label_b": "e2w",
+          "paired_episodes": 100,
+          "rate_a": 0.89,
+          "rate_b": 0.9,
+          "success_a": 89,
+          "success_b": 90
+        }
+      ],
+      "training_seed": 1
+    },
+    {
+      "episode_paths": {
+        "e1": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e1_s2/mature_gpu567_s2_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl",
+        "e2d": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e2d_s2/mature_gpu567_s2_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl",
+        "e2r": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e2r_s2/mature_gpu567_s2_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl",
+        "e2w": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e2w_s2/mature_gpu567_s2_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl"
+      },
+      "episode_sha256": {
+        "e1": "f71c2daf87b40450a99953c2d385214873d6de29383db6671a38677dc09a7c0d",
+        "e2d": "7961a917b6c94a5a1ae535951ea4172ce3ca1815a2b739d0f48c45d4c9235780",
+        "e2r": "f53a4fa51cd5dc8eb7d942f13a1151affd28095f2043bd5e757117aa63be2d9d",
+        "e2w": "821a8793fae3c79df4caadf99982d1cb997491db03050c5806e8566c14df9d97"
+      },
+      "methods": {
+        "e1": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.8700000000000001,
+          "micro_success_rate": 0.87,
+          "micro_wilson_95ci": [
+            0.7901964855992357,
+            0.9224283257275948
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.6,
+              "successes": 6,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 87,
+          "task_bootstrap_95ci": [
+            0.7899999999999999,
+            0.9400000000000001
+          ],
+          "tasks": 10
+        },
+        "e2d": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.85,
+          "micro_success_rate": 0.85,
+          "micro_wilson_95ci": [
+            0.7671644040916763,
+            0.9069401471634337
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.3,
+              "successes": 3,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 85,
+          "task_bootstrap_95ci": [
+            0.7100000000000001,
+            0.9400000000000002
+          ],
+          "tasks": 10
+        },
+        "e2r": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.85,
+          "micro_success_rate": 0.85,
+          "micro_wilson_95ci": [
+            0.7671644040916763,
+            0.9069401471634337
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.6,
+              "successes": 6,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.6,
+              "successes": 6,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 85,
+          "task_bootstrap_95ci": [
+            0.7499999999999999,
+            0.9400000000000001
+          ],
+          "tasks": 10
+        },
+        "e2w": {
+          "episodes": 100,
+          "failure_category_status": "not_available",
+          "macro_success_rate": 0.8300000000000001,
+          "micro_success_rate": 0.83,
+          "micro_wilson_95ci": [
+            0.7445199523239887,
+            0.8910643388594006
+          ],
+          "per_task": [
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 0,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 1.0,
+              "successes": 10,
+              "task_id": 1,
+              "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 2,
+              "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 3,
+              "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.6,
+              "successes": 6,
+              "task_id": 4,
+              "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.7,
+              "successes": 7,
+              "task_id": 5,
+              "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 6,
+              "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.9,
+              "successes": 9,
+              "task_id": 7,
+              "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 8,
+              "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+            },
+            {
+              "episodes": 10,
+              "success_rate": 0.8,
+              "successes": 8,
+              "task_id": 9,
+              "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+            }
+          ],
+          "successes": 83,
+          "task_bootstrap_95ci": [
+            0.76,
+            0.8900000000000002
+          ],
+          "tasks": 10
+        }
+      },
+      "paired_summary": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_seed2_paired/mature_gpu567_s2_libero10_t10e10_chunk8_gpu4/paired_summary.json",
+      "paired_summary_sha256": "3b46681f6a5053c2cc6ff6f92c06fbda1c8970340ac2325515b0baf10bbd4b0a",
+      "pairwise": [
+        {
+          "a_only": 10,
+          "b_only": 8,
+          "delta_b_minus_a": -0.02,
+          "exact_mcnemar_p": 0.8145294189453125,
+          "label_a": "e1",
+          "label_b": "e2d",
+          "paired_episodes": 100,
+          "rate_a": 0.87,
+          "rate_b": 0.85,
+          "success_a": 87,
+          "success_b": 85
+        },
+        {
+          "a_only": 10,
+          "b_only": 8,
+          "delta_b_minus_a": -0.02,
+          "exact_mcnemar_p": 0.8145294189453125,
+          "label_a": "e1",
+          "label_b": "e2r",
+          "paired_episodes": 100,
+          "rate_a": 0.87,
+          "rate_b": 0.85,
+          "success_a": 87,
+          "success_b": 85
+        },
+        {
+          "a_only": 14,
+          "b_only": 10,
+          "delta_b_minus_a": -0.04,
+          "exact_mcnemar_p": 0.5412561893463135,
+          "label_a": "e1",
+          "label_b": "e2w",
+          "paired_episodes": 100,
+          "rate_a": 0.87,
+          "rate_b": 0.83,
+          "success_a": 87,
+          "success_b": 83
+        },
+        {
+          "a_only": 7,
+          "b_only": 7,
+          "delta_b_minus_a": 0.0,
+          "exact_mcnemar_p": 1.0,
+          "label_a": "e2d",
+          "label_b": "e2r",
+          "paired_episodes": 100,
+          "rate_a": 0.85,
+          "rate_b": 0.85,
+          "success_a": 85,
+          "success_b": 85
+        },
+        {
+          "a_only": 13,
+          "b_only": 11,
+          "delta_b_minus_a": -0.02,
+          "exact_mcnemar_p": 0.8388197422027588,
+          "label_a": "e2d",
+          "label_b": "e2w",
+          "paired_episodes": 100,
+          "rate_a": 0.85,
+          "rate_b": 0.83,
+          "success_a": 85,
+          "success_b": 83
+        },
+        {
+          "a_only": 11,
+          "b_only": 9,
+          "delta_b_minus_a": -0.02,
+          "exact_mcnemar_p": 0.8238029479980469,
+          "label_a": "e2r",
+          "label_b": "e2w",
+          "paired_episodes": 100,
+          "rate_a": 0.85,
+          "rate_b": 0.83,
+          "success_a": 85,
+          "success_b": 83
+        }
+      ],
+      "training_seed": 2
+    }
+  ],
+  "schema_version": "acrosswam2-multiseed-paired-closed-loop/1.0",
+  "simulator_seed": 0,
+  "status": "PASS",
+  "suite": "libero_10",
+  "training_seeds": [
+    0,
+    1,
+    2
+  ]
+}

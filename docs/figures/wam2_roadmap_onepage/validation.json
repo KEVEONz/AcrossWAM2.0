@@ -1,0 +1,13 @@
+{
+  "slides": 1,
+  "native_editable_shapes": 89,
+  "flattened_slide_images": 0,
+  "text_overflow_checks": [],
+  "preview_resolution": [
+    3200,
+    1800
+  ],
+  "preview_renderer": "shared coordinate scene rendered with Pillow",
+  "office_native_render_checked": false,
+  "gpu_used": false
+}

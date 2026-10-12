@@ -32,7 +32,7 @@ if pkg_path is not None:
         except Exception as e:
             logger.warning("Failed to auto-import framework submodule '%s': %s", module_name, e)
         
-def build_framework(cfg):
+def build_framework(cfg, **kwargs):
     """
     Build a framework model from config.
     Args:
@@ -52,6 +52,6 @@ def build_framework(cfg):
         raise NotImplementedError(f"Framework {cfg.framework.name} is not implemented. Plz, python yourframework_py to specify framework module.")
     
     MODLE_CLASS = FRAMEWORK_REGISTRY[framework_id]
-    return MODLE_CLASS(cfg)
+    return MODLE_CLASS(cfg, **kwargs)
 
 __all__ = ["build_framework", "FRAMEWORK_REGISTRY"]

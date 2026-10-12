@@ -1,0 +1,2276 @@
+{
+  "episodes": [
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {
+        "e1": {
+          "bytes": 452699,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode000_failure.mp4",
+          "status": "present"
+        },
+        "e2r": {
+          "bytes": 580756,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode000_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 649878,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode000_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 1,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 579343,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode001_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 741565,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode002_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 694293,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode003_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 4,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 599404,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode004_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": true,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {
+        "e2r": {
+          "bytes": 767452,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode005_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": true,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {
+        "e2r": {
+          "bytes": 797192,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode007_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 8,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 768725,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode008_failure.mp4",
+          "status": "present"
+        },
+        "e2r": {
+          "bytes": 708466,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode008_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 542336,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode008_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 9,
+      "failure_videos": {
+        "e2r": {
+          "bytes": 523666,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode009_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 665915,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode009_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 1,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 789301,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task02_KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_episode001_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 5,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 770912,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task02_KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_episode005_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 6,
+      "failure_videos": {
+        "e2r": {
+          "bytes": 750376,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task02_KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_episode006_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 818249,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task02_KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_episode006_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 0,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 469254,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task03_KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_episode000_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 623884,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task03_KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_episode000_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 670045,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task03_KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_episode002_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 3,
+      "failure_videos": {
+        "e1": {
+          "bytes": 563808,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task03_KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_episode003_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 9,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 447038,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task03_KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_episode009_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {
+        "e1": {
+          "bytes": 583650,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task04_LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_episode001_failure.mp4",
+          "status": "present"
+        },
+        "e2r": {
+          "bytes": 461851,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task04_LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_episode001_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 384416,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task04_LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_episode001_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 2,
+      "failure_videos": {
+        "e1": {
+          "bytes": 558133,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task04_LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_episode002_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": true,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {
+        "e2r": {
+          "bytes": 393875,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task04_LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_episode003_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 5,
+      "failure_videos": {
+        "e2r": {
+          "bytes": 415617,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task04_LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_episode005_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 559846,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task04_LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_episode005_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {
+        "e1": {
+          "bytes": 545617,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task04_LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_episode006_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 362431,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task04_LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_episode006_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 8,
+      "failure_videos": {
+        "e1": {
+          "bytes": 467121,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task04_LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_episode008_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 375731,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task05_STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_episode000_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 460402,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task05_STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_episode007_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 8,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 300358,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task05_STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_episode008_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 0,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 650268,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task06_LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_episode000_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 4,
+      "failure_videos": {
+        "e2r": {
+          "bytes": 507455,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task06_LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_episode004_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 678598,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task06_LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_episode004_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 6,
+      "failure_videos": {
+        "e1": {
+          "bytes": 476437,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task06_LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_episode006_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 9,
+      "failure_videos": {
+        "e1": {
+          "bytes": 568810,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task06_LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_episode009_failure.mp4",
+          "status": "present"
+        },
+        "e2r": {
+          "bytes": 514579,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task06_LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_episode009_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 581039,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task06_LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_episode009_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 1,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 532432,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task07_LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_episode001_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 4,
+      "failure_videos": {
+        "e1": {
+          "bytes": 558031,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task07_LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_episode004_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 9,
+      "failure_videos": {
+        "e1": {
+          "bytes": 540710,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task07_LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_episode009_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 0,
+      "failure_videos": {
+        "e1": {
+          "bytes": 609697,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode000_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 589180,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode001_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": true,
+        "e2w": false
+      },
+      "episode_idx": 2,
+      "failure_videos": {
+        "e2r": {
+          "bytes": 584164,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode002_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 3,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 6,
+      "failure_videos": {
+        "e1": {
+          "bytes": 625018,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode006_failure.mp4",
+          "status": "present"
+        },
+        "e2r": {
+          "bytes": 585648,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode006_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 7,
+      "failure_videos": {
+        "e1": {
+          "bytes": 604490,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode007_failure.mp4",
+          "status": "present"
+        },
+        "e2r": {
+          "bytes": 618324,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode007_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": false,
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "episode_idx": 8,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 642514,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode008_failure.mp4",
+          "status": "present"
+        },
+        "e2r": {
+          "bytes": 718120,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode008_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 725692,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode008_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 9,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 575879,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode009_failure.mp4",
+          "status": "present"
+        },
+        "e2w": {
+          "bytes": 713127,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task08_KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_episode009_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "episode_idx": 0,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 372028,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task09_KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_episode000_failure.mp4",
+          "status": "present"
+        },
+        "e2r": {
+          "bytes": 604178,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task09_KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_episode000_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": true,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 1,
+      "failure_videos": {
+        "e2d": {
+          "bytes": 618979,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task09_KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_episode001_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": false,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 2,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 602659,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task09_KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_episode002_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 3,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 626572,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task09_KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_episode003_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 4,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 5,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 6,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 7,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": false
+      },
+      "episode_idx": 8,
+      "failure_videos": {},
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": true
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    },
+    {
+      "discordant_vs_e1": {
+        "e2d": false,
+        "e2r": false,
+        "e2w": true
+      },
+      "episode_idx": 9,
+      "failure_videos": {
+        "e2w": {
+          "bytes": 698394,
+          "path": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8/suites/libero_10/rollout_task09_KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_episode009_failure.mp4",
+          "status": "present"
+        }
+      },
+      "success": {
+        "e1": true,
+        "e2d": true,
+        "e2r": true,
+        "e2w": false
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    }
+  ],
+  "evidence_scope": "Objective success/failure and video-path inventory only; no manual failure categories or video-content claims.",
+  "inputs": {
+    "e1": {
+      "episodes_sha256": "11a96230d450da1e3dd0880181ae480c9fc50fcd8d1b77b662dc634d1b44f5e6",
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e1_s0/20260920_mature_gpu567_libero10_t10e10_chunk8"
+    },
+    "e2d": {
+      "episodes_sha256": "95dd4e5e562f48be6443e4161e6e58293e069b1b32e714b20f870890b08cc10a",
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2d_s0/20260920_mature_gpu567_libero10_t10e10_chunk8"
+    },
+    "e2r": {
+      "episodes_sha256": "4f8fbb932d459485d0cfa6dcff2db6153bcf8e41cfbbe47d7bb8b568a6afc2ab",
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2r_s0/20260920_mature_gpu567_libero10_t10e10_chunk8"
+    },
+    "e2w": {
+      "episodes_sha256": "cf02e8e424aede426872a1809b5c4be93b736dc63c2eef39f9960b242846bbf0",
+      "run_dir": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_e2w_s0/20260920_mature_gpu567_libero10_t10e10_chunk8"
+    }
+  },
+  "schema_version": "acrosswam2-failure-video-index/1.0",
+  "source_paired_summary": "/9950backfile/zhangyafei/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu567_paired/20260920_mature_gpu567_libero10_t10e10_chunk8/paired_summary.json",
+  "source_paired_summary_sha256": "f230e24ce156e1f1b5ffe1c8aa867729f416f9f00d10861b116cd0a78e06254b",
+  "status": "PASS",
+  "suite": "libero_10",
+  "task_differences": [
+    {
+      "delta_successes_vs_e1": {
+        "e2d": -2,
+        "e2r": -4,
+        "e2w": -4
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 9,
+        "e2d": 7,
+        "e2r": 5,
+        "e2w": 5
+      },
+      "task_id": 0,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": 0,
+        "e2w": 0
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 10,
+        "e2r": 10,
+        "e2w": 10
+      },
+      "task_id": 1,
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": -1,
+        "e2w": -3
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 10,
+        "e2r": 9,
+        "e2w": 7
+      },
+      "task_id": 2,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": -1,
+        "e2r": 1,
+        "e2w": -1
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 9,
+        "e2d": 8,
+        "e2r": 10,
+        "e2w": 8
+      },
+      "task_id": 3,
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 4,
+        "e2r": 1,
+        "e2w": 1
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 6,
+        "e2d": 10,
+        "e2r": 7,
+        "e2w": 7
+      },
+      "task_id": 4,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": -2,
+        "e2r": 0,
+        "e2w": -1
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 8,
+        "e2r": 10,
+        "e2w": 9
+      },
+      "task_id": 5,
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 2,
+        "e2r": 0,
+        "e2w": -1
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 8,
+        "e2d": 10,
+        "e2r": 8,
+        "e2w": 7
+      },
+      "task_id": 6,
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 2,
+        "e2r": 2,
+        "e2w": 1
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 8,
+        "e2d": 10,
+        "e2r": 10,
+        "e2w": 9
+      },
+      "task_id": 7,
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": 0,
+        "e2r": -1,
+        "e2w": 1
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 7,
+        "e2d": 7,
+        "e2r": 6,
+        "e2w": 8
+      },
+      "task_id": 8,
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove"
+    },
+    {
+      "delta_successes_vs_e1": {
+        "e2d": -2,
+        "e2r": -1,
+        "e2w": -3
+      },
+      "episodes": 10,
+      "successes": {
+        "e1": 10,
+        "e2d": 8,
+        "e2r": 9,
+        "e2w": 7
+      },
+      "task_id": 9,
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it"
+    }
+  ],
+  "video_inventory": {
+    "e1": {
+      "missing": 0,
+      "not_recorded": 87,
+      "present": 13
+    },
+    "e2d": {
+      "missing": 0,
+      "not_recorded": 88,
+      "present": 12
+    },
+    "e2r": {
+      "missing": 0,
+      "not_recorded": 84,
+      "present": 16
+    },
+    "e2w": {
+      "missing": 0,
+      "not_recorded": 77,
+      "present": 23
+    }
+  }
+}
