@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from argparse import Namespace
 from pathlib import Path
 import subprocess
 import sys
@@ -53,6 +54,90 @@ def test_dedicated_worker_claims_failed_task_without_exposing_it_to_other_worker
     assert scheduler['in_progress']['stalled_task']['worker_index'] == 5
     assert 'stalled_task' not in scheduler['failed']
     assert runner.claim_next_task(tmp_path, worker_index=2, lease_timeout_sec=600) == 'normal_task'
+
+
+def test_retry_budget_survives_reclaim_and_worker_restart(tmp_path):
+    runner.initialize_task_scheduler(tmp_path, ['stalled_task', 'next_task'])
+    partial = tmp_path / 'partial_episodes.json'
+    partial.write_text(json.dumps({'episodes': [episode()]}))
+    preserved = partial.read_bytes()
+    for _ in range(3):
+        runner.record_infrastructure_failure(tmp_path, {
+            'task_name': 'stalled_task', 'kind': 'infrastructure_failure',
+            'attempt': 2, 'policy_outcome_recorded': False,
+        })
+    assert runner.claim_next_task(tmp_path, worker_index=5, lease_timeout_sec=600,
+                                  preferred_tasks=['stalled_task', 'next_task'],
+                                  max_infrastructure_attempts=3) == 'next_task'
+    runner.finish_claimed_task(tmp_path, task_name='next_task', worker_index=5, return_code=0)
+    # A fresh caller cannot reset the cumulative budget or reinsert the first task.
+    assert runner.claim_next_task(tmp_path, worker_index=6, lease_timeout_sec=600,
+                                  preferred_tasks=['stalled_task', 'next_task'],
+                                  max_infrastructure_attempts=3) is None
+    scheduler = json.loads((tmp_path / '.task_scheduler.json').read_text())
+    assert scheduler['pending'] == []
+    assert scheduler['failed']['stalled_task']['reason'] == 'infrastructure_retry_budget_exhausted'
+    assert scheduler['failed']['stalled_task']['infrastructure_failures'] == 3
+    assert partial.read_bytes() == preserved
+
+
+def test_corrupt_infrastructure_log_cannot_reset_retry_budget(tmp_path):
+    runner.initialize_task_scheduler(tmp_path, ['stalled_task'])
+    (tmp_path / 'infrastructure_events.jsonl').write_text('{truncated event\n')
+    with pytest.raises(ValueError, match='Cannot audit retry budget'):
+        runner.claim_next_task(tmp_path, worker_index=5, lease_timeout_sec=600,
+                               max_infrastructure_attempts=3)
+    scheduler = json.loads((tmp_path / '.task_scheduler.json').read_text())
+    assert scheduler['in_progress'] == {}
+
+
+def test_worker_exhausts_total_attempts_then_advances_and_exits(tmp_path, monkeypatch):
+    run = tmp_path / 'cohort/run'
+    runner.initialize_task_scheduler(run, ['stalled_task', 'next_task'])
+    runner.record_infrastructure_failure(run, {
+        'task_name': 'stalled_task', 'kind': 'infrastructure_failure',
+        'attempt': 0, 'policy_outcome_recorded': False,
+    })
+    monkeypatch.setenv('OUTPUT_ROOT', str(tmp_path))
+    monkeypatch.setenv('ROBOTWIN_RECOVERY_TASKS', 'stalled_task next_task')
+    monkeypatch.setenv('ROBOTWIN_INFRA_RETRIES', '2')
+    monkeypatch.setenv('ROBOTWIN_ISOLATE_RENDER_DEVICE', '0')
+    monkeypatch.setattr(runner, 'detect_gpu_ids', lambda: ['6'])
+    monkeypatch.setattr(runner, 'build_run_group', lambda *a: 'cohort')
+    monkeypatch.setattr(runner, 'build_run_tag', lambda *a: 'run')
+    monkeypatch.setattr(runner, 'find_available_port', lambda *a, **k: 6666)
+    monkeypatch.setattr(runner, 'install_interrupt_handlers', lambda: None)
+    monkeypatch.setattr(runner, 'wait_for_server_ready', lambda **k: None)
+    real_popen = subprocess.Popen
+    bridge_calls = []
+    server_calls = []
+
+    def start_dummy(command, **kwargs):
+        is_server = 'deployment.model_server.server_policy' in command
+        (server_calls if is_server else bridge_calls).append(command)
+        return real_popen([sys.executable, '-c',
+                           'import time; time.sleep(30)' if is_server else 'pass'], **kwargs)
+
+    def wait_for_dummy(proc, **kwargs):
+        if kwargs['task_name'] == 'stalled_task':
+            raise EvaluationInfrastructureError('injected camera stall')
+        return proc.wait(timeout=5)
+
+    monkeypatch.setattr(runner.subprocess, 'Popen', start_dummy)
+    monkeypatch.setattr(runner, 'wait_for_task_completion', wait_for_dummy)
+    current = Namespace(worker_index=5, num_workers=7, task_config='demo_randomized',
+                        ckpt_path=str(tmp_path / 'model.pt'), run_tag='run')
+    assert runner.worker_main(current) == 1
+    tasks = [command[command.index('--task_name') + 1] for command in bridge_calls]
+    assert tasks == ['stalled_task', 'stalled_task', 'next_task']
+    events = [json.loads(line) for line in (run / 'infrastructure_events.jsonl').read_text().splitlines()]
+    assert [event['attempt'] for event in events] == [0, 1, 2]
+    assert all(event['policy_outcome_recorded'] is False for event in events)
+    scheduler = json.loads((run / '.task_scheduler.json').read_text())
+    assert 'next_task' in scheduler['completed'] and not scheduler['in_progress']
+    counts_before = len(bridge_calls), len(server_calls)
+    assert runner.worker_main(current) == 1
+    assert (len(bridge_calls), len(server_calls)) == counts_before
 
 
 def test_new_candidate_does_not_inherit_previous_episode_id(tmp_path):

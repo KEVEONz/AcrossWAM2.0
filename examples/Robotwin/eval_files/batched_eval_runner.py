@@ -319,6 +319,41 @@ def _is_task_completed(
     ).status == "completed"
 
 
+def infrastructure_failure_counts(run_dir: str | os.PathLike[str]) -> dict[str, int]:
+    """Keep retry budgets across claims and worker restarts, using the audit log."""
+    counts: dict[str, int] = {}
+    try:
+        events = (Path(run_dir) / "infrastructure_events.jsonl").open(encoding="utf-8")
+    except FileNotFoundError:
+        return counts
+    with events:
+        fcntl.flock(events, fcntl.LOCK_SH)
+        for line_number, line in enumerate(events, 1):
+            if not line.strip():
+                continue
+            try:
+                event = json.loads(line)
+                if not isinstance(event, dict):
+                    raise ValueError("event is not an object")
+                if event.get("kind") != "infrastructure_failure":
+                    continue
+                task_name = event["task_name"]
+                if not isinstance(task_name, str) or not task_name.strip():
+                    raise ValueError("missing task name")
+            except (ValueError, KeyError) as exc:
+                raise ValueError(f"Cannot audit retry budget: event line {line_number}") from exc
+            counts[task_name] = counts.get(task_name, 0) + 1
+    return counts
+
+
+def record_infrastructure_failure(run_dir: str | os.PathLike[str], event: dict) -> None:
+    with (Path(run_dir) / "infrastructure_events.jsonl").open("a", encoding="utf-8") as events:
+        fcntl.flock(events, fcntl.LOCK_EX)
+        events.write(json.dumps(event, sort_keys=True) + "\n")
+        events.flush()
+        os.fsync(events.fileno())
+
+
 def claim_next_task(
     run_dir: str | os.PathLike[str],
     *,
@@ -326,7 +361,10 @@ def claim_next_task(
     expected_num_episodes: int | None = None,
     lease_timeout_sec: float,
     preferred_tasks: list[str] | None = None,
+    max_infrastructure_attempts: int | None = None,
 ) -> str | None:
+    if max_infrastructure_attempts is not None and max_infrastructure_attempts < 1:
+        raise ValueError("Infrastructure attempt budget must be positive")
     now_ts = time.time()
     now_iso = datetime.now().isoformat(timespec="seconds")
     with locked_task_scheduler_state(run_dir) as state:
@@ -350,10 +388,30 @@ def claim_next_task(
         if reclaimed_tasks:
             state["pending"] = _prepend_unique_tasks(state["pending"], reclaimed_tasks)
 
+        if max_infrastructure_attempts is not None:
+            failures = infrastructure_failure_counts(run_dir)
+            scope = preferred_tasks if preferred_tasks is not None else list(state["pending"])
+            for task_name in scope:
+                if (task_name in state["in_progress"]
+                        or failures.get(task_name, 0) < max_infrastructure_attempts
+                        or (task_name not in state["pending"] and task_name not in state["failed"])
+                        or _is_task_completed(run_dir, task_name, expected_num_episodes=expected_num_episodes)):
+                    continue
+                state["pending"] = [task for task in state["pending"] if task != task_name]
+                state["failed"][task_name] = {
+                    **state["failed"].get(task_name, {}),
+                    "status": "failed", "exit_code": 75,
+                    "reason": "infrastructure_retry_budget_exhausted",
+                    "infrastructure_failures": failures[task_name],
+                    "max_infrastructure_attempts": max_infrastructure_attempts,
+                }
+
         if preferred_tasks is not None:
             choices = [task for task in preferred_tasks
                        if task not in state['in_progress']
                        and (task in state['failed'] or task in state['pending'])
+                       and (max_infrastructure_attempts is None
+                            or failures.get(task, 0) < max_infrastructure_attempts)
                        and not _is_task_completed(run_dir, task, expected_num_episodes=expected_num_episodes)]
             if not choices:
                 return None
@@ -577,12 +635,14 @@ def worker_main(args: argparse.Namespace) -> int:
     current_task_proc: subprocess.Popen | None = None
     current_task_name: str | None = None
     status = 0
-    retry_counts: dict[str, int] = {}
+    failure_counts: dict[str, int] = {}
     max_retries = max(0, int(os.getenv("ROBOTWIN_INFRA_RETRIES", "2")))
+    max_attempts = max_retries + 1
     preferred_tasks = os.getenv('ROBOTWIN_RECOVERY_TASKS', '').split() or None
     retry_task = None
     try:
         install_interrupt_handlers()
+        failure_counts = infrastructure_failure_counts(run_dir)
         if port != requested_port:
             log_line(
                 worker_log,
@@ -600,15 +660,21 @@ def worker_main(args: argparse.Namespace) -> int:
                 expected_num_episodes=expected_test_num if resume_incomplete else None,
                 lease_timeout_sec=lease_timeout_sec,
                 preferred_tasks=preferred_tasks,
+                max_infrastructure_attempts=max_attempts,
             )
             retry_task = None
             if current_task_name is None:
+                if preferred_tasks:
+                    with locked_task_scheduler_state(run_dir) as scheduler:
+                        if any(task in scheduler["failed"] for task in preferred_tasks):
+                            status = 1
                 if not claimed_tasks:
                     log_line(worker_log, f"worker={worker_index} found no pending tasks")
                 else:
                     log_line(worker_log, f"worker={worker_index} finished claimed_tasks={len(claimed_tasks)}")
                 return status
 
+            failure_counts = infrastructure_failure_counts(run_dir)
             claimed_tasks.append(current_task_name)
             tasks_file.write_text("\n".join(claimed_tasks) + "\n", encoding="utf-8")
 
@@ -657,7 +723,7 @@ def worker_main(args: argparse.Namespace) -> int:
             log_line(worker_log, f"worker={worker_index} start task={current_task_name}")
             infra_error = None
             with open(task_log_path, "a", encoding="utf-8") as task_log:
-                log_line(task_log, f"attempt={retry_counts.get(current_task_name, 0)} pid={os.getpid()}")
+                log_line(task_log, f"attempt={failure_counts.get(current_task_name, 0)} pid={os.getpid()}")
                 current_task_proc = subprocess.Popen(
                     (["unshare", "--mount", "--propagation", "private", "bash",
                       str(STARVLA_ROOT / "experiments/run_scripts/robotwin_bridge_device_isolation.sh"), str(gpu_id)]
@@ -687,16 +753,15 @@ def worker_main(args: argparse.Namespace) -> int:
                     return_code = 75
                 if return_code != 0:
                     infra_error = infra_error or f"bridge_exit={return_code}"
-                    event = {"task_name": current_task_name, "worker_index": worker_index, "kind": "infrastructure_failure", "reason": infra_error, "attempt": retry_counts.get(current_task_name, 0), "updated_at": datetime.now().isoformat(), "policy_outcome_recorded": False}
-                    with (run_dir / "infrastructure_events.jsonl").open("a", encoding="utf-8") as events:
-                        events.write(json.dumps(event, sort_keys=True) + "\n")
+                    event = {"task_name": current_task_name, "worker_index": worker_index, "kind": "infrastructure_failure", "reason": infra_error, "attempt": failure_counts.get(current_task_name, 0), "max_infrastructure_attempts": max_attempts, "updated_at": datetime.now().isoformat(), "policy_outcome_recorded": False}
+                    record_infrastructure_failure(run_dir, event)
+                    failure_counts[current_task_name] = failure_counts.get(current_task_name, 0) + 1
                     log_line(worker_log, json.dumps(event, sort_keys=True))
                     terminate_process(current_task_proc)
                     terminate_process(server_proc)
                     server_proc = None
             current_task_proc = None
-            if infra_error and retry_counts.get(current_task_name, 0) < max_retries:
-                retry_counts[current_task_name] = retry_counts.get(current_task_name, 0) + 1
+            if infra_error and failure_counts.get(current_task_name, 0) < max_attempts:
                 heartbeat_claimed_task(run_dir, task_name=current_task_name, worker_index=worker_index)
                 retry_task = current_task_name
                 current_task_name = None
