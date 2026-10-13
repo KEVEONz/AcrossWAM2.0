@@ -1,0 +1,759 @@
+{
+  "schema": "acrosswam2-training-continuation/1",
+  "captured_at": "2026-10-13T14:57:20+08:00",
+  "original_training": {
+    "step": 17657,
+    "target": 25000,
+    "progress_clock": "25:02:28<9:07:22,  4.47s/it, data_times=0.001, model_times=1.385",
+    "latest_validation": {
+      "checkpoint_kind": "best",
+      "metrics": {
+        "train_loss": 0.05178382247686386,
+        "train_loss_action": 0.004003699868917465,
+        "train_loss_anchor": 0.1957642287015915,
+        "train_loss_future": 0.28203701972961426,
+        "train_loss_total": 0.05178382247686386,
+        "val/action_l1": 0.013032285669059665,
+        "val/action_mse": 0.0022291832442095727,
+        "val/anchor_loss": 0.23702162607759436,
+        "val/future_mse": 0.24027535297819014,
+        "val_mse_score": 0.0022291832442095727
+      },
+      "steps": 17500
+    },
+    "frozen_source_files_verified": 82
+  },
+  "vam2": {
+    "status": "TRAINING_COMPLETE_QUALITY_PENDING",
+    "steps": 400,
+    "metrics": [
+      {
+        "batch_index": 1,
+        "cuda_peak_allocated_gib": 10.781949520111084,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 1,
+        "grad_norm": 0.035888671875,
+        "learning_rate": 5e-05,
+        "loss": 0.1960580050945282,
+        "max_cuda_allocated_mib": 11040.71630859375,
+        "optimizer_steps_per_second": 0.40771346498610656,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:47:24.952033+00:00"
+      },
+      {
+        "batch_index": 19,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 10,
+        "grad_norm": 0.06640625,
+        "learning_rate": 5e-05,
+        "loss": 0.0899021103978157,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.6821590587973114,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:47:37.158643+00:00"
+      },
+      {
+        "batch_index": 39,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 20,
+        "grad_norm": 0.0458984375,
+        "learning_rate": 5e-05,
+        "loss": 0.0941348522901535,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7152124919292681,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:47:50.463022+00:00"
+      },
+      {
+        "batch_index": 59,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 30,
+        "grad_norm": 0.061767578125,
+        "learning_rate": 5e-05,
+        "loss": 0.16418366134166718,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7232886141241088,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:48:03.976523+00:00"
+      },
+      {
+        "batch_index": 79,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 40,
+        "grad_norm": 0.06689453125,
+        "learning_rate": 5e-05,
+        "loss": 0.13499292731285095,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7295927744152787,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:48:17.324422+00:00"
+      },
+      {
+        "batch_index": 99,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 50,
+        "grad_norm": 0.10107421875,
+        "learning_rate": 5e-05,
+        "loss": 0.19488048553466797,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7314354701404017,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:48:30.858046+00:00"
+      },
+      {
+        "batch_index": 119,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 60,
+        "grad_norm": 0.041259765625,
+        "learning_rate": 5e-05,
+        "loss": 0.13915538787841797,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7322179436965206,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:48:44.442120+00:00"
+      },
+      {
+        "batch_index": 139,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 70,
+        "grad_norm": 0.07080078125,
+        "learning_rate": 5e-05,
+        "loss": 0.14969226717948914,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7340711707680702,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:48:57.857905+00:00"
+      },
+      {
+        "batch_index": 159,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 80,
+        "grad_norm": 0.030517578125,
+        "learning_rate": 5e-05,
+        "loss": 0.15001223981380463,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7343101937134539,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:49:11.445088+00:00"
+      },
+      {
+        "batch_index": 179,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 90,
+        "grad_norm": 0.041748046875,
+        "learning_rate": 5e-05,
+        "loss": 0.12995898723602295,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7354101345787227,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:49:24.880004+00:00"
+      },
+      {
+        "batch_index": 199,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 100,
+        "grad_norm": 0.040283203125,
+        "learning_rate": 5e-05,
+        "loss": 0.18251252174377441,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7355916258224792,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:49:38.444300+00:00"
+      },
+      {
+        "batch_index": 219,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 110,
+        "grad_norm": 0.146484375,
+        "learning_rate": 5e-05,
+        "loss": 0.21962903439998627,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7354787704200714,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:49:52.061744+00:00"
+      },
+      {
+        "batch_index": 239,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 120,
+        "grad_norm": 0.038818359375,
+        "learning_rate": 5e-05,
+        "loss": 0.1474986970424652,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7362184756799589,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:50:05.494399+00:00"
+      },
+      {
+        "batch_index": 259,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 130,
+        "grad_norm": 0.068359375,
+        "learning_rate": 5e-05,
+        "loss": 0.155646413564682,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7360050867924571,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:50:19.128518+00:00"
+      },
+      {
+        "batch_index": 279,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 140,
+        "grad_norm": 0.01513671875,
+        "learning_rate": 5e-05,
+        "loss": 0.21814517676830292,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7365425882499286,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:50:32.576582+00:00"
+      },
+      {
+        "batch_index": 299,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 150,
+        "grad_norm": 0.0303955078125,
+        "learning_rate": 5e-05,
+        "loss": 0.283450186252594,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7363578125732222,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:50:46.204619+00:00"
+      },
+      {
+        "batch_index": 319,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 160,
+        "grad_norm": 0.05078125,
+        "learning_rate": 5e-05,
+        "loss": 0.14827395975589752,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7367605011822979,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:50:59.666212+00:00"
+      },
+      {
+        "batch_index": 339,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 170,
+        "grad_norm": 0.095703125,
+        "learning_rate": 5e-05,
+        "loss": 0.1765061318874359,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.736564797934472,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:51:13.300451+00:00"
+      },
+      {
+        "batch_index": 359,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 180,
+        "grad_norm": 0.026123046875,
+        "learning_rate": 5e-05,
+        "loss": 0.1663184016942978,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7363314905417365,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:51:26.954420+00:00"
+      },
+      {
+        "batch_index": 379,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 190,
+        "grad_norm": 0.0260009765625,
+        "learning_rate": 5e-05,
+        "loss": 0.13908825814723969,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7365271477442095,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:51:40.466713+00:00"
+      },
+      {
+        "batch_index": 399,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 200,
+        "grad_norm": 0.0128173828125,
+        "learning_rate": 5e-05,
+        "loss": 0.25787055492401123,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7363460815972087,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:51:54.110717+00:00"
+      },
+      {
+        "batch_index": 419,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 210,
+        "grad_norm": 0.025390625,
+        "learning_rate": 5e-05,
+        "loss": 0.14918571710586548,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7355875872907327,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:52:07.985362+00:00"
+      },
+      {
+        "batch_index": 439,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 220,
+        "grad_norm": 0.05419921875,
+        "learning_rate": 5e-05,
+        "loss": 0.09201997518539429,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7357628163172485,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:52:21.508707+00:00"
+      },
+      {
+        "batch_index": 459,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 230,
+        "grad_norm": 0.0257568359375,
+        "learning_rate": 5e-05,
+        "loss": 0.07288768887519836,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7356084130711422,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:52:35.165658+00:00"
+      },
+      {
+        "batch_index": 479,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 240,
+        "grad_norm": 0.01708984375,
+        "learning_rate": 5e-05,
+        "loss": 0.16447143256664276,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7356934380050202,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:52:48.722140+00:00"
+      },
+      {
+        "batch_index": 499,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 0,
+        "global_step": 250,
+        "grad_norm": 0.0849609375,
+        "learning_rate": 5e-05,
+        "loss": 0.15457852184772491,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.735561432857891,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:53:02.375743+00:00"
+      },
+      {
+        "batch_index": 7,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 260,
+        "grad_norm": 0.10888671875,
+        "learning_rate": 5e-05,
+        "loss": 0.22205936908721924,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7356449021639219,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:53:15.930700+00:00"
+      },
+      {
+        "batch_index": 27,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 270,
+        "grad_norm": 0.01556396484375,
+        "learning_rate": 5e-05,
+        "loss": 0.18868213891983032,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7354566649788928,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:53:29.618148+00:00"
+      },
+      {
+        "batch_index": 47,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 280,
+        "grad_norm": 0.07666015625,
+        "learning_rate": 5e-05,
+        "loss": 0.20909430086612701,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7352925867376923,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:53:43.300097+00:00"
+      },
+      {
+        "batch_index": 67,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 290,
+        "grad_norm": 0.020751953125,
+        "learning_rate": 5e-05,
+        "loss": 0.14735759794712067,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7353753388697041,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:53:56.855755+00:00"
+      },
+      {
+        "batch_index": 87,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 300,
+        "grad_norm": 0.036376953125,
+        "learning_rate": 5e-05,
+        "loss": 0.13085995614528656,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7351762541967041,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:54:10.564714+00:00"
+      },
+      {
+        "batch_index": 107,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 310,
+        "grad_norm": 0.04345703125,
+        "learning_rate": 5e-05,
+        "loss": 0.13209183514118195,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7352317563034166,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:54:24.135063+00:00"
+      },
+      {
+        "batch_index": 127,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 320,
+        "grad_norm": 0.034912109375,
+        "learning_rate": 5e-05,
+        "loss": 0.16070733964443207,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7350154421325192,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:54:37.864306+00:00"
+      },
+      {
+        "batch_index": 147,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 330,
+        "grad_norm": 0.036376953125,
+        "learning_rate": 5e-05,
+        "loss": 0.18336205184459686,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7350453122320161,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:54:51.451218+00:00"
+      },
+      {
+        "batch_index": 167,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 340,
+        "grad_norm": 0.045166015625,
+        "learning_rate": 5e-05,
+        "loss": 0.3084418773651123,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7348596088492708,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:55:05.172713+00:00"
+      },
+      {
+        "batch_index": 187,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 350,
+        "grad_norm": 0.09521484375,
+        "learning_rate": 5e-05,
+        "loss": 0.17180819809436798,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7346176297893284,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:55:18.937639+00:00"
+      },
+      {
+        "batch_index": 207,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 360,
+        "grad_norm": 0.04248046875,
+        "learning_rate": 5e-05,
+        "loss": 0.13104484975337982,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7346487398888664,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:55:32.529410+00:00"
+      },
+      {
+        "batch_index": 227,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 370,
+        "grad_norm": 0.059326171875,
+        "learning_rate": 5e-05,
+        "loss": 0.10164003819227219,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7344475063943944,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:55:46.279359+00:00"
+      },
+      {
+        "batch_index": 247,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 380,
+        "grad_norm": 0.10693359375,
+        "learning_rate": 5e-05,
+        "loss": 0.1654713749885559,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7344454252048422,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:55:59.896495+00:00"
+      },
+      {
+        "batch_index": 267,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 390,
+        "grad_norm": 0.044921875,
+        "learning_rate": 5e-05,
+        "loss": 0.1656065583229065,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7343072489689568,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:56:13.612133+00:00"
+      },
+      {
+        "batch_index": 287,
+        "cuda_peak_allocated_gib": 10.8258957862854,
+        "cuda_peak_reserved_gib": 10.921875,
+        "epoch": 1,
+        "global_step": 400,
+        "grad_norm": 0.02099609375,
+        "learning_rate": 5e-05,
+        "loss": 0.14062049984931946,
+        "max_cuda_allocated_mib": 11085.71728515625,
+        "optimizer_steps_per_second": 0.7341029802276785,
+        "run_class": "engineering",
+        "timestamp": "2026-10-13T06:56:27.381985+00:00"
+      }
+    ],
+    "checkpoint_sha256": {
+      "200": {
+        "metadata.json": "e1674ce6414c91f59a67e5fa06898be39a171497ae149955abc8cd6a453ef9d9",
+        "adapter/adapter_model.safetensors": "36421513e34bf155fae4cf7a5827369fd5233eb8e0c2ee2ab14a94a383931800",
+        "adapter/adapter_config.json": "30335c1129a0b32f217292fe9f40df2b754680080c86ca48919f8769dffa17b9",
+        "trainer_state.pt": "33d43d36ddfa21e643038a7ea6b1b38913561acea65c6aadcba5c335eefbc783",
+        "rng.rank00000.pt": "d8b122fc292a01247e2756787db2526baa6c14952a0ed7ee7816c9ddfb16250b"
+      },
+      "400": {
+        "metadata.json": "50972d177629974e45990d0fa7836ed17d950cf16bc3807502941ae40d0c5dce",
+        "adapter/adapter_model.safetensors": "42c90ec545c9292cc2b316e58a08c128e9b90fef83333c0f9c663884d45dd8c8",
+        "adapter/adapter_config.json": "30335c1129a0b32f217292fe9f40df2b754680080c86ca48919f8769dffa17b9",
+        "trainer_state.pt": "3288fe176b65b70d320defebe85e3e44da4a9c4621470bb52bb8ea9a48336406",
+        "rng.rank00000.pt": "9a20bc2f3c261d9c126c686432d163b1d07b87ebf0349fdb8ac172e8a2ebe48f"
+      }
+    },
+    "run": "/data/models/vam2-data-2/training_runs/vam2_robotwin_conditioned_lowmem_20261013",
+    "queue_status": [
+      "[2026-10-13T14:45:46+08:00] WAIT_GPU6_TRAINING_RESOURCES",
+      "[2026-10-13T14:47:09+08:00] START_IMAGE_CONDITIONED_400_STEP_LOWMEM_REPAIR",
+      "[2026-10-13T14:56:29+08:00] COMPLETE_400_STEP_REPAIR",
+      "[2026-10-13T14:56:29+08:00] WAIT_GPU6_QUALITY_GATE_RESOURCES"
+    ]
+  },
+  "evaluation": {
+    "active_claims_count": 0,
+    "completed_episodes": 2406,
+    "completed_tasks": 45,
+    "expected_episodes": 2500,
+    "expected_tasks": 50,
+    "incomplete_tasks": {
+      "move_stapler_pad": {
+        "completed_episodes": 32,
+        "last_episode_age_seconds": 155106,
+        "last_phase_age_seconds": 38,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 32,
+            "mode": "waiting_obs",
+            "seed": 100036
+          }
+        }
+      },
+      "place_fan": {
+        "completed_episodes": 43,
+        "last_episode_age_seconds": 129190,
+        "last_phase_age_seconds": 80486,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 43,
+            "mode": "waiting_obs",
+            "seed": 100061
+          }
+        }
+      },
+      "place_mouse_pad": {
+        "completed_episodes": 44,
+        "last_episode_age_seconds": 124538,
+        "last_phase_age_seconds": 81874,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 44,
+            "mode": "waiting_obs",
+            "seed": 100050
+          }
+        }
+      },
+      "put_object_cabinet": {
+        "completed_episodes": 10,
+        "last_episode_age_seconds": 110942,
+        "last_phase_age_seconds": 82247,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 10,
+            "mode": "waiting_obs",
+            "seed": 100136
+          }
+        }
+      },
+      "stamp_seal": {
+        "completed_episodes": 27,
+        "last_episode_age_seconds": 76271,
+        "last_phase_age_seconds": 75515,
+        "slots": {
+          "0": {
+            "accepted": true,
+            "episode_id": 27,
+            "mode": "waiting_obs",
+            "seed": 100045
+          }
+        }
+      }
+    },
+    "infrastructure_event_count": 225,
+    "interpretation": "No complete benchmark score until every task has the expected number of valid episodes. Binary outcomes cannot identify grasp versus placement versus long-horizon failures.",
+    "outcome_taxonomy": {
+      "success": 648,
+      "unsuccessful_without_recorded_error": 1758
+    },
+    "pending_tasks_count": 0,
+    "scheduler_failed_tasks": [
+      "move_stapler_pad",
+      "place_fan",
+      "place_mouse_pad",
+      "put_object_cabinet",
+      "stamp_seal"
+    ],
+    "schema": "robotwin-recovery-audit/1",
+    "status": "INCOMPLETE",
+    "updated_at": "2026-10-13T14:31:42.605142+08:00"
+  },
+  "queues": {
+    "robotwin_flow_timefix_20261012_s0": {
+      "pid": 276523,
+      "process_state": "sleeping",
+      "status_tail": [
+        "[2026-10-12T13:54:04+08:00] COMPLETE stage=smoke arm=e2dflow steps=200",
+        "[2026-10-12T13:54:05+08:00] START stage=formal arm=e2dflow steps=25000 GPUs=1,2,3,5 effective_batch=96 run=/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/timefix_20261012/formal_e2dflow_timefix_20261012_s0+acrosswam2_robotwin_e2dflow_h36_timefix_s0"
+      ]
+    },
+    "robotwin_bottleneck_study_20261012_s0": {
+      "pid": 503443,
+      "process_state": "sleeping",
+      "status_tail": {
+        "status": "WAIT_CURRENT_MATCHED_PAIR",
+        "time": "2026-10-13T14:56:51.146336+08:00"
+      }
+    },
+    "vam2_conditioned_lowmem_20261013": {
+      "pid": 1460430,
+      "process_state": "sleeping",
+      "status_tail": [
+        "[2026-10-13T14:56:29+08:00] COMPLETE_400_STEP_REPAIR",
+        "[2026-10-13T14:56:29+08:00] WAIT_GPU6_QUALITY_GATE_RESOURCES"
+      ]
+    }
+  },
+  "gpu_rows": [
+    "0, 28101 MiB, 12342 MiB, 0 %",
+    "1, 24701 MiB, 15742 MiB, 37 %",
+    "2, 24725 MiB, 15718 MiB, 40 %",
+    "3, 24701 MiB, 15742 MiB, 27 %",
+    "4, 23284 MiB, 17158 MiB, 0 %",
+    "5, 24677 MiB, 15766 MiB, 41 %",
+    "6, 22433 MiB, 18010 MiB, 0 %",
+    "7, 19637 MiB, 20806 MiB, 0 %"
+  ],
+  "disk_free_gib": 188.7,
+  "quality_conclusion": null,
+  "e3_started": false
+}

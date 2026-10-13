@@ -1008,3 +1008,14 @@ tools/acrosswam2/smoke_qwen35_adapter.py --device cuda:0
 - **排期依据**：原E2D暂估10/14结束，完整配对暂估10/15—16结束；五臂共37.5万更新，2–3s/更新仅是未实测四卡吞吐的规划情景。首臂取得正式验证和保存的墙钟后重算日期，逐臂按真实完成标记串行，不为日期改变预算。新增配对闭环和效率工作明确列为待执行，没有声称已自动排队。
 - **历史措辞校正**：E1-Flow同时改变动作头和预测时域，约12倍预备成功率差异不能单独归因于Flow；公开WAM1成功率不能代替本机同协议结果。VAM2修复尚无质量结论，E3保持关闭，原生渲染停滞尚未根治。
 - **验证范围**：本次为文档与状态快照更新。核验快照与正文一致、逐日日期/星期和相对文档链接；`git diff --check`通过。最近工程测试184 passed、1 skipped和200步GPU冒烟来自既有修复验证，本次没有重跑训练或测试。
+
+### 2026-10-13 — 继续训练、修复累计重试并启动省显存VAM2修复
+
+- **主配对**：用户要求继续推进训练。GPU1/2/3/5的E2D-Flow持续运行，17500步validation action MSE=0.00222918；原82个冻结源码哈希一致，没有更换环境或配置。匹配E1和五臂75k队列继续按既定依赖接续。
+- **累计重试P0已处理**：从基础设施事件日志恢复累计失败数，跨任务认领和worker重启保留默认三次失败预算，耗尽后推进其他任务；坏日志拒绝重置预算，事件追加加锁并fsync。回归覆盖重复旧attempt编号、重启、坏日志、真实dummy子进程中失败任务耗尽后转下一任务。提交`70dc952`。
+- **实际应用**：审计并停止GPU6无限重试worker，仅清理核实的自身进程树；新预算核验worker明确退出。45个summary及全部50个partial文件SHA未变。旧评测仍为45/50任务、2406/2500回合，五个原生停滞任务维持基础设施失败，未伪造策略失败或完整分数。证据在`logs/local_a100/robotwin_retry_budget_20261013/`。
+- **显存解阻塞**：外部teacher service已占用GPU0/4/6/7，保留其进程。新增独立训练wrapper，以non-reentrant、保留RNG的块级激活重算压缩VAM2训练显存；不改外部trainer或Wan源码，不改已修复的条件训练目标、数据、初始化、有效batch、优化器和400步预算。设置15GiB allocator上限，开始前要求GPU6至少16GiB空闲。
+- **真实验证与启动**：5B两步训练loss=0.196058/0.193522，grad norm=0.035889/0.121094，peak allocated/reserved=10.826/10.922GiB，完整检查点齐备。14:47:09在新目录重新初始化400步修复，未继承冒烟权重；200步完整检查点的metadata、optimizer/训练状态和RNG已实际核验。旧等待队列在训练前标记`SUPERSEDED_BEFORE_TRAINING`并替换，原清单保留。
+- **质量门与范围**：新队列日志`logs/local_a100/vam2_conditioned_lowmem_20261013/`，冻结清单`manifests/vam2_conditioned_lowmem_20261013.json`固定65个源码、530个资产及冒烟报告哈希。400步后等待GPU6已有占用低于2000MiB，再执行原16窗口teacher gate；通过后做原256回合特征门。脚本异常与真实质量FAIL分别记录，E3不自动启动。
+- **验证与文档**：完整CPU回归190 passed、1 skipped；实际VAM2 Torch2.4环境的3项激活/梯度/RNG检查通过。`bash -n`、源码编译和`git diff --check`通过。滚动日程v3.13回填10/13实绩，详细执行记录为`docs/reports/TRAINING_CONTINUATION_20261013.md`。
+- **400步终态**：14:56:29训练完成，最终记录loss=0.1406205、grad norm=0.0209961，peak allocated/reserved仍为10.826/10.922GiB；200/400步adapter、optimizer/训练状态与RNG均核验通过。14:57主E2D为17657/25000步，新VAM2队列进入`WAIT_GPU6_QUALITY_GATE_RESOURCES`，尚无质量结论。状态与文件SHA保存在`docs/reports/frozen_indices/training_continue_state_20261013.json`。
