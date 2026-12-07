@@ -1,0 +1,382 @@
+{
+  "task_name": "lift_pot",
+  "task_config": "demo_randomized",
+  "n_episodes": 50,
+  "num_slots": 1,
+  "successes": 39,
+  "success_rate": 0.78,
+  "elapsed_sec": 5228.380991458893,
+  "skip_get_obs_within_replan": true,
+  "model_queries": 404,
+  "cached_action_hits": 8556,
+  "obs_fetch_count": 404,
+  "obs_skip_count": 8556,
+  "obs_wait_sec": 144.75694915093482,
+  "infer_wait_sec": 112.65546581428498,
+  "phase_seconds": {
+    "seeking": 191.57317402306944,
+    "starting": 15.573902648873627,
+    "waiting_obs": 109.67860105168074,
+    "running": 3334.474368797615
+  },
+  "phase_seconds_scope": "current attempt only; legacy episodes and interrupted attempts may lack phase timing",
+  "paired_seed_manifest_sha256": "f30442beb2b9711c4ce17620fe0950d3f43f07ad8c0b9354b764c97a49092dd3",
+  "flow_sampling": "episode_seed_query_index_v1",
+  "recovery": {
+    "preserved_episodes": 11,
+    "interrupted_seed": 100031,
+    "legacy_perf_incomplete": false
+  },
+  "episodes": [
+    {
+      "episode_id": 0,
+      "seed": 100000,
+      "slot_id": 0,
+      "steps": 110,
+      "success": true
+    },
+    {
+      "episode_id": 1,
+      "seed": 100001,
+      "slot_id": 0,
+      "steps": 121,
+      "success": true
+    },
+    {
+      "episode_id": 2,
+      "seed": 100007,
+      "slot_id": 0,
+      "steps": 400,
+      "success": false
+    },
+    {
+      "episode_id": 3,
+      "seed": 100009,
+      "slot_id": 0,
+      "steps": 110,
+      "success": true
+    },
+    {
+      "episode_id": 4,
+      "seed": 100017,
+      "slot_id": 0,
+      "steps": 400,
+      "success": false
+    },
+    {
+      "episode_id": 5,
+      "seed": 100021,
+      "slot_id": 0,
+      "steps": 122,
+      "success": true
+    },
+    {
+      "episode_id": 6,
+      "seed": 100022,
+      "slot_id": 0,
+      "steps": 124,
+      "success": true
+    },
+    {
+      "episode_id": 7,
+      "seed": 100023,
+      "slot_id": 0,
+      "steps": 128,
+      "success": true
+    },
+    {
+      "episode_id": 8,
+      "seed": 100027,
+      "slot_id": 0,
+      "steps": 152,
+      "success": true
+    },
+    {
+      "episode_id": 9,
+      "seed": 100029,
+      "slot_id": 0,
+      "steps": 400,
+      "success": false
+    },
+    {
+      "episode_id": 10,
+      "seed": 100030,
+      "slot_id": 0,
+      "steps": 121,
+      "success": true
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 11,
+      "seed": 100031,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 12,
+      "seed": 100037,
+      "success": true,
+      "steps": 100
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 13,
+      "seed": 100038,
+      "success": true,
+      "steps": 100
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 14,
+      "seed": 100041,
+      "success": true,
+      "steps": 131
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 15,
+      "seed": 100047,
+      "success": true,
+      "steps": 121
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 16,
+      "seed": 100048,
+      "success": true,
+      "steps": 121
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 17,
+      "seed": 100052,
+      "success": true,
+      "steps": 124
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 18,
+      "seed": 100054,
+      "success": true,
+      "steps": 107
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 19,
+      "seed": 100055,
+      "success": true,
+      "steps": 126
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 20,
+      "seed": 100066,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 21,
+      "seed": 100071,
+      "success": true,
+      "steps": 119
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 22,
+      "seed": 100074,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 23,
+      "seed": 100079,
+      "success": true,
+      "steps": 99
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 24,
+      "seed": 100082,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 25,
+      "seed": 100085,
+      "success": true,
+      "steps": 120
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 26,
+      "seed": 100089,
+      "success": true,
+      "steps": 121
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 27,
+      "seed": 100091,
+      "success": true,
+      "steps": 102
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 28,
+      "seed": 100093,
+      "success": true,
+      "steps": 105
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 29,
+      "seed": 100094,
+      "success": true,
+      "steps": 117
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 30,
+      "seed": 100096,
+      "success": true,
+      "steps": 121
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 31,
+      "seed": 100104,
+      "success": true,
+      "steps": 123
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 32,
+      "seed": 100107,
+      "success": true,
+      "steps": 119
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 33,
+      "seed": 100109,
+      "success": true,
+      "steps": 116
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 34,
+      "seed": 100115,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 35,
+      "seed": 100116,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 36,
+      "seed": 100119,
+      "success": true,
+      "steps": 125
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 37,
+      "seed": 100124,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 38,
+      "seed": 100126,
+      "success": true,
+      "steps": 99
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 39,
+      "seed": 100128,
+      "success": true,
+      "steps": 125
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 40,
+      "seed": 100131,
+      "success": true,
+      "steps": 121
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 41,
+      "seed": 100138,
+      "success": true,
+      "steps": 100
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 42,
+      "seed": 100142,
+      "success": true,
+      "steps": 121
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 43,
+      "seed": 100146,
+      "success": true,
+      "steps": 108
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 44,
+      "seed": 100150,
+      "success": true,
+      "steps": 124
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 45,
+      "seed": 100151,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 46,
+      "seed": 100158,
+      "success": true,
+      "steps": 113
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 47,
+      "seed": 100159,
+      "success": true,
+      "steps": 125
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 48,
+      "seed": 100160,
+      "success": true,
+      "steps": 121
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 49,
+      "seed": 100161,
+      "success": true,
+      "steps": 98
+    }
+  ]
+}

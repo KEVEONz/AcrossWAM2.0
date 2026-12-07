@@ -1,0 +1,44 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-pilot-first-validation",
+  "time": "2026-10-22T01:42:00.277760+08:00",
+  "flow12": {
+    "step": 49981,
+    "total": 75000,
+    "log_age_s": 0.1
+  },
+  "vam2_flow36_pilot": {
+    "step": 530,
+    "total": 2000,
+    "log_age_s": 0.3
+  },
+  "vam2_step500_audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/vam2_flow36_pilot_step500_20261022.json",
+  "vam2_step500_val_action_mse": 0.10152688378261196,
+  "eval_coverage": {
+    "vam2": {
+      "completed": 9,
+      "in_progress": 1,
+      "failed": 0,
+      "updated_at": "2026-10-22T01:41:08"
+    },
+    "qwen_direct": {
+      "completed": 21,
+      "in_progress": 1,
+      "failed": 0,
+      "updated_at": "2026-10-22T01:41:38"
+    },
+    "qwen_none": {
+      "completed": 15,
+      "in_progress": 1,
+      "failed": 0,
+      "updated_at": "2026-10-22T01:41:29"
+    }
+  },
+  "gpu7_sidecar": {
+    "gpu": 7,
+    "phase": "WAIT_PILOT_POSTFLIGHT",
+    "time": "2026-10-22T01:35:28+08:00"
+  },
+  "pilot_postflight": "WAIT_PILOT",
+  "qwen_formal": "WAIT_COVERAGE",
+  "note": "Step500 is an engineering validation point, not a head-quality or closed-loop claim."
+}

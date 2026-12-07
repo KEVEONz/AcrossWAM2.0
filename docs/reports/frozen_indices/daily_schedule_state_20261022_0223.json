@@ -1,0 +1,52 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-pilot-complete",
+  "time": "2026-10-22T02:23:39.074484+08:00",
+  "flow12": {
+    "step": 51785,
+    "total": 75000,
+    "state": "RUN_FORMAL"
+  },
+  "vam2_flow36_pilot": {
+    "step": 2000,
+    "total": 2000,
+    "state": "COMPLETE",
+    "val_action_mse": 0.05498284575943318,
+    "val_action_l1": 0.13384813678761323,
+    "best_step": 2000,
+    "best_checkpoint_sha256": "37b9d7829b3dc366dfbbd1350c1d0a2154238f50f34a40c29d69b92b694ac5f8",
+    "audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/vam2_flow36_pilot_step2000_20261022.json"
+  },
+  "pilot_postflight": {
+    "status": "COMPLETE",
+    "p50_ms": 288.1178678944707,
+    "p95_ms": 289.87629297189415,
+    "peak_allocated_gib": 12.958807468414307,
+    "runtime_file": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_pilot_20261022/postflight/runtime.json"
+  },
+  "eval_coverage": {
+    "qwen_direct": {
+      "completed": 29,
+      "in_progress": 1,
+      "pending": 20,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:23:21"
+    },
+    "qwen_none": {
+      "completed": 23,
+      "in_progress": 1,
+      "pending": 26,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:23:35"
+    },
+    "vam2": {
+      "completed": 15,
+      "in_progress": 2,
+      "pending": 33,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:23:30"
+    }
+  },
+  "gpu7_sidecar": "RUNNING",
+  "qwen_formal": "WAIT_COVERAGE",
+  "note": "Pilot MSE and query time are open-loop and fixed-request diagnostics; no pilot closed-loop success result."
+}

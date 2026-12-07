@@ -1,0 +1,157 @@
+{
+  "schema": "robotwin-qwen-selected-vs-coverage-repeatability/1",
+  "status": "DESCRIPTIVE_REPEATABILITY_AUDIT",
+  "snapshot_time": "2026-10-22T02:52:50.393205+08:00",
+  "screen_summary_path": "/data/vam2_backbone_swap_20261018/logs/flow75k_closedloop_screen_20261018/summary.json",
+  "screen_summary_sha256": "94755a12ed9e313a77251b59dbf8a0d051aafda8caa468f8e0f3c6dc0403170f",
+  "arms": {
+    "direct": {
+      "screen_run_dir": "/data/vam2_backbone_swap_20261018/results/eval_runs/robotwin_flow75k_screen_20261018/qwen_flow36_direct_75k_best__demo_randomized/screen_sys10x2_20261018",
+      "coverage_run_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022",
+      "common_tasks": 7,
+      "exact_seed_tasks": 7,
+      "rows": [
+        {
+          "task": "blocks_ranking_rgb",
+          "exact_seed_set": true,
+          "screen_successes": 2,
+          "coverage_successes": 2,
+          "coverage_summary_sha256": "6bc43b42a169bbefcd2c6776992908f480e59e20a15462e868c1f9f8ecb52865"
+        },
+        {
+          "task": "grab_roller",
+          "exact_seed_set": true,
+          "screen_successes": 2,
+          "coverage_successes": 2,
+          "coverage_summary_sha256": "5aacd74c3f3678eb0efb458b28cb730c9d4b4e37b867fa9f3ec511a29a18112a"
+        },
+        {
+          "task": "move_can_pot",
+          "exact_seed_set": true,
+          "screen_successes": 2,
+          "coverage_successes": 2,
+          "coverage_summary_sha256": "a139657a1429e44c25e81834cf35ea2d95e86b6b5c0d8c0b1a6f90b4cd3fb99a"
+        },
+        {
+          "task": "open_microwave",
+          "exact_seed_set": true,
+          "screen_successes": 0,
+          "coverage_successes": 1,
+          "coverage_summary_sha256": "083ed086b9e4819f5ba54d02012de991f882df63836f87bd7bc646116a57536b"
+        },
+        {
+          "task": "place_bread_basket",
+          "exact_seed_set": true,
+          "screen_successes": 1,
+          "coverage_successes": 1,
+          "coverage_summary_sha256": "bcab57d4c4b817f92cbb4727669a9b0aff8bb96d4455bed2fd5c26137f693d98"
+        },
+        {
+          "task": "place_container_plate",
+          "exact_seed_set": true,
+          "screen_successes": 2,
+          "coverage_successes": 2,
+          "coverage_summary_sha256": "88285c642984b62c2a44a1962e1a1e37fdccb16f43d65de83959a59c4f922975"
+        },
+        {
+          "task": "place_object_basket",
+          "exact_seed_set": true,
+          "screen_successes": 2,
+          "coverage_successes": 0,
+          "coverage_summary_sha256": "7e754de6a7fd29ea9914f1091bfda51caf51e4c08bb86e1a481e0ce312d9e858"
+        }
+      ],
+      "outcome_flips_on_exact_seeds": [
+        {
+          "task": "open_microwave",
+          "seed": 100000,
+          "screen_success": false,
+          "coverage_success": true
+        },
+        {
+          "task": "place_object_basket",
+          "seed": 100000,
+          "screen_success": true,
+          "coverage_success": false
+        },
+        {
+          "task": "place_object_basket",
+          "seed": 100002,
+          "screen_success": true,
+          "coverage_success": false
+        }
+      ]
+    },
+    "none": {
+      "screen_run_dir": "/data/vam2_backbone_swap_20261018/results/eval_runs/robotwin_flow75k_screen_20261018/qwen_flow36_none_75k_best__demo_randomized/screen_sys10x2_20261018",
+      "coverage_run_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022",
+      "common_tasks": 6,
+      "exact_seed_tasks": 6,
+      "rows": [
+        {
+          "task": "blocks_ranking_rgb",
+          "exact_seed_set": true,
+          "screen_successes": 0,
+          "coverage_successes": 0,
+          "coverage_summary_sha256": "69bb1bad11206bdfd8046ce57bbbe5d5de1f75d5938df29a7d304267d5e48725"
+        },
+        {
+          "task": "grab_roller",
+          "exact_seed_set": true,
+          "screen_successes": 1,
+          "coverage_successes": 2,
+          "coverage_summary_sha256": "ce27d3e2cdc4fc64a04c5096e32781960c3c4621555310580e13379b362277e4"
+        },
+        {
+          "task": "move_can_pot",
+          "exact_seed_set": true,
+          "screen_successes": 0,
+          "coverage_successes": 0,
+          "coverage_summary_sha256": "5de2f6484e564cfdeb517611b1e66bf2b6a117dfac081c59c5d2323a4802adc3"
+        },
+        {
+          "task": "open_microwave",
+          "exact_seed_set": true,
+          "screen_successes": 0,
+          "coverage_successes": 1,
+          "coverage_summary_sha256": "2cc0782ed9337fe38b04be2e96153f7c0c7ec312ae9ea04490b0092d0c391e53"
+        },
+        {
+          "task": "place_bread_basket",
+          "exact_seed_set": true,
+          "screen_successes": 0,
+          "coverage_successes": 1,
+          "coverage_summary_sha256": "08e7630e1eba7481a249d847cd1170a08cb64d5c5be035dffdf0a6404e383c26"
+        },
+        {
+          "task": "place_container_plate",
+          "exact_seed_set": true,
+          "screen_successes": 1,
+          "coverage_successes": 1,
+          "coverage_summary_sha256": "4aa1b95b53672dcb8dff03652b95d9b9c8bd4217d59b5bec632eba45dbe76fd1"
+        }
+      ],
+      "outcome_flips_on_exact_seeds": [
+        {
+          "task": "grab_roller",
+          "seed": 100001,
+          "screen_success": false,
+          "coverage_success": true
+        },
+        {
+          "task": "open_microwave",
+          "seed": 100000,
+          "screen_success": false,
+          "coverage_success": true
+        },
+        {
+          "task": "place_bread_basket",
+          "seed": 100001,
+          "screen_success": false,
+          "coverage_success": true
+        }
+      ]
+    }
+  },
+  "limitation": "Runs differ in GPU and lack per-episode instruction and action traces; same seed outcome flips do not identify a sole cause."
+}

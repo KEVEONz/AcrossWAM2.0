@@ -1,0 +1,100 @@
+{
+  "updated_at": "2026-10-22T00:21:15.451485+08:00",
+  "prior_snapshot": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/daily_schedule_state_20261022_seed1_queue.json",
+  "qwen_five_arm_queue": {
+    "state": {
+      "arm": "flow_h12_none",
+      "run": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/study_20261012/formal_study_flow_h12_none_20261012_s0+robotwin_study_flow_h12_none_budget75k_s0",
+      "status": "RUN_FORMAL",
+      "steps": 75000,
+      "time": "2026-10-21T06:20:49.855971+08:00"
+    },
+    "flow_h12_observed_step": 46618,
+    "planned_step": 75000
+  },
+  "seed1_pair_queue": {
+    "state": {
+      "observed_status": "RUN_FORMAL",
+      "status": "WAIT_SEED0_QUEUE",
+      "time": "2026-10-22T00:20:18.135622+08:00"
+    },
+    "manifest": "/data/vam2_backbone_swap_20261018/experiments/manifests/flow36_seed1_pair_20261022.json"
+  },
+  "qwen_formal_full50n50_queue": {
+    "state": {
+      "status": "WAIT_COVERAGE",
+      "statuses": {
+        "direct": "RUNNING",
+        "none": "RUNNING"
+      },
+      "time": "2026-10-22T00:20:47.385143+08:00"
+    },
+    "launcher_pid": 2588597,
+    "manifest": "/data/vam2_backbone_swap_20261018/experiments/manifests/qwen_flow36_full50n50_20261022.json",
+    "manifest_sha256": "d98397ab31e1dd7fe985182d64e1d4bc55f3eb4ecb282ab89280f26804bd3ceb",
+    "planned_tasks": 50,
+    "planned_episodes_per_arm": 2500,
+    "direct_gpu_ids": [
+      0,
+      4,
+      6
+    ],
+    "none_gpu_ids": [
+      0,
+      4,
+      6,
+      7
+    ],
+    "result": "NOT_STARTED"
+  },
+  "vam2_50x2_coverage": {
+    "queue_status": "RUNNING",
+    "launcher_pid": 2583591,
+    "gpu_id": 6,
+    "script": "/data/vam2_backbone_swap_20261018/experiments/run_scripts/run_vam2_full50x2_coverage_20261022.sh",
+    "result": "IN_PROGRESS"
+  },
+  "eval_schedulers": {
+    "vam2_10x2": {
+      "source": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/.task_scheduler.json",
+      "completed_tasks": 3,
+      "failed_tasks": 0,
+      "in_progress_tasks": [
+        "open_microwave"
+      ],
+      "pending_tasks": 6,
+      "updated_at": "2026-10-22T00:20:27"
+    },
+    "vam2_50x2": {
+      "source": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json",
+      "completed_tasks": 0,
+      "failed_tasks": 0,
+      "in_progress_tasks": [
+        "adjust_bottle"
+      ],
+      "pending_tasks": 49,
+      "updated_at": "2026-10-22T00:20:19"
+    },
+    "qwen_direct_50x2": {
+      "source": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json",
+      "completed_tasks": 3,
+      "failed_tasks": 0,
+      "in_progress_tasks": [
+        "blocks_ranking_size"
+      ],
+      "pending_tasks": 46,
+      "updated_at": "2026-10-22T00:21:13"
+    },
+    "qwen_none_50x2": {
+      "source": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json",
+      "completed_tasks": 2,
+      "failed_tasks": 0,
+      "in_progress_tasks": [
+        "blocks_ranking_rgb"
+      ],
+      "pending_tasks": 47,
+      "updated_at": "2026-10-22T00:20:24"
+    }
+  },
+  "result_boundary": "VAM2 and Qwen 50x2 coverage are running; the formal Qwen 50x50 queue is only WAIT_COVERAGE. Do not report an aggregate success rate or paired superiority yet."
+}

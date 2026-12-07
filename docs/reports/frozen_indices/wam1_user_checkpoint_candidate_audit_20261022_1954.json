@@ -1,0 +1,32 @@
+{
+  "schema": "wam1-user-checkpoint-candidate-audit/1",
+  "time": "2026-10-22T19:54:31+08:00",
+  "status": "CANDIDATE_IDENTITY_MISMATCH",
+  "expected_wam1_slim": {
+    "path": "/9950backfile/zhangyafei/AcrossWAM/results/Checkpoints/deploy/libero_qwen35_0p8b_sft_slim/final_model/pytorch_model.pt",
+    "bytes": 4184989936,
+    "sha256": "02978af5846a4205939b9e37655b42968e90e58c13ae4d98e3bcac5549073578",
+    "serialized_parameters_from_export_manifest": 1472646976
+  },
+  "user_supplied_candidate": {
+    "path": "/data/models/AcrossWAM2.0/pytorch_model.pt",
+    "bytes": 5830028553,
+    "sha256": "d90db7dea84c0fd75d026a54af5b8853e99d53116d04f1fb7e53ebebdd862a40",
+    "torch_state_dict_keys": 2117,
+    "tensor_elements": 3042399968,
+    "dtype_elements": {
+      "torch.bfloat16": 1705971840,
+      "torch.float32": 1336428128
+    },
+    "key_prefix_examples": [
+      "policy_backend.act_query",
+      "policy_backend.vlm.model.visual.patch_embed.proj.weight",
+      "policy_backend.lam.vision_encoder.model.embeddings.cls_token",
+      "policy_backend.flow.cfg_embeddings",
+      "policy_action_head.DiT.transformer_blocks.15.norm1.linear.weight"
+    ],
+    "metadata_method": "torch.load(map_location='meta', mmap=True, weights_only=True); no tensor values or GPU loaded"
+  },
+  "local_exact_size_search": "find /data -type f -size 4184989936c found no matches and no traversal errors at 19:53 CST",
+  "interpretation": "The supplied candidate cannot substitute for the historically frozen WAM1 slim checkpoint in the same-protocol baseline. Its architecture/provenance cannot be established from an isolated state_dict without matching config, export manifest and original loader. The historical WAM1 slim identity, original AcrossWAM loader, old WAM2 E1 per-episode reference and compatible LIBERO assets remain unavailable on this host."
+}

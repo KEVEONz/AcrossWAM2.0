@@ -1,0 +1,82 @@
+{
+  "result_allocation": [
+    {
+      "result": "Full paired RoboTwin control comparison, 7500 episodes",
+      "class": "qualification",
+      "destination": "supplement only, with a concise main-text scope boundary",
+      "reason": "User judged these extensions insufficiently competitive for main-text emphasis; full evidence is retained without expanding primary claims"
+    },
+    {
+      "result": "VAM2 LIBERO 100k adaptation trajectories",
+      "class": "qualification",
+      "destination": "supplement only, with a concise main-text scope boundary",
+      "reason": "User judged these extensions insufficiently competitive for main-text emphasis; full evidence is retained without expanding primary claims"
+    },
+    {
+      "result": "RoboTwin 12/24 x ensemble factorial",
+      "class": "heterogeneity",
+      "destination": "supplement table; main-text pointer",
+      "reason": "Inference controls change task-wise outcomes with weights fixed"
+    },
+    {
+      "result": "four-step replanning and concurrent baseline",
+      "class": "qualification",
+      "destination": "main paragraph; per-task table in supplement",
+      "reason": "Rules out frequent replanning as a supported repair in tested scenes"
+    },
+    {
+      "result": "historical feature diagnostic",
+      "class": "necessary_support",
+      "destination": "existing main table unchanged",
+      "reason": "Original JSON remains missing; no stronger provenance implied"
+    }
+  ],
+  "evidence_chain": [
+    "three-seed LIBERO world/capacity comparison",
+    "offline prediction and gate-zero qualification",
+    "text sensitivity",
+    "completed transfer/control diagnostics and failure boundaries",
+    "completed exact-paired RoboTwin full control comparison, followed by VAM2 transfer boundary"
+  ],
+  "deletion_log": [
+    "Compressed repeated adapter/provider engineering detail",
+    "Replaced outdated no-VAM2-closed-loop wording with completed trajectory evidence",
+    "Moved long primary-result provenance to supplement",
+    "Kept existing LIBERO tables, feature table and success montage unchanged",
+    "Replaced stale pending raster-v6 status with the newly completed 50-task exact-paired control comparison; retained separate no-world pending boundary",
+    "Removed extended RoboTwin/VAM2 quantitative results from main text, abstract, contributions and conclusion at user direction; moved complete tables and protocol/limitations to supplement",
+    "Reflowed the unchanged parameter values into a one-column table to prevent an isolated table page after the bibliography"
+  ],
+  "statistics_location": "Primary three-seed LIBERO comparison remains in main text. All extended RoboTwin control rates/intervals and VAM2 adaptation trajectories are in the supplement.",
+  "terminology": {
+    "E1": "no-world",
+    "E2D": "Direct",
+    "E2R": "Residual",
+    "E2W": "capacity control",
+    "VAM2 provider": "separate from VAM2 backbone replacement"
+  },
+  "claim_repetition_map": {
+    "Results": "primary paired LIBERO study and concise transfer-scope boundary",
+    "Discussion": "primary inference and unresolved cross-family scope",
+    "Supplement": "complete extended transfer/control records and uncertainties"
+  },
+  "word_count_method": "Whitespace/alphanumeric token count of source including LaTeX commands; for relative change only",
+  "before_subsections": {
+    "Questions and Protocol": 354,
+    "Main Closed-Loop Results": 396,
+    "Feature Prediction Versus Persistence": 355,
+    "Language Counterfactual and Model Size": 362,
+    "Exploratory RoboTwin Evidence": 199,
+    "Adapter and VAM2 Integration Status": 433,
+    "Bounded RoboTwin Policy-Query Efficiency": 140
+  },
+  "after_subsections": {
+    "Questions and Protocol": 354,
+    "Main Closed-Loop Results": 396,
+    "Feature Prediction Versus Persistence": 355,
+    "Language Counterfactual and Model Size": 403,
+    "Bounded RoboTwin Policy-Query Efficiency": 140
+  },
+  "completion_time_note": "At first inspection raster-v6 postflight was stale. Recovery completed during this edit; PASS at 2026-10-30 22:48 Asia/Shanghai. Final text uses the completed result.",
+  "main_text_placement": "Extended RoboTwin/VAM2 results excluded from headline evidence; no unsupported broader capability claim replaces them"
+}

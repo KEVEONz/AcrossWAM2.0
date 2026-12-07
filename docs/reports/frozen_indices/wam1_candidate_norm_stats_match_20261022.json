@@ -1,0 +1,13 @@
+{
+  "schema": "wam1-candidate-normalization-historical-digest-check/1",
+  "time": "2026-10-22T20:24:17.133833+08:00",
+  "status": "PASS_STATS_MATCH_FROZEN_HISTORICAL_WAM1_DIGESTS",
+  "diagnostic_stats_file": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/diagnostic_run/dataset_statistics.json",
+  "diagnostic_stats_file_sha256": "c4127b8e5f26202012599ee6df982ca52a8629a9ede8564941eceb38a49eda1f",
+  "historical_receipt": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/wam1_baseline_readiness_20261004.json",
+  "historical_receipt_sha256": "2c38fb12bdb4daab33917fe4b2325aad9fb38b36d5f17471eee834540d4de8a7",
+  "canonicalization": "sha256(json.dumps(stats[franka][channel],sort_keys=True,separators=(comma,colon)).encode())",
+  "franka_action_digest": "67e9bf8cb8d3c93f3127129eb6a725ff3673e9a2e7e556158a76ab179cb74b51",
+  "franka_state_digest": "6063e58b0c100b17a2fe86004c6f02d40b996e02bf95b19268077a875b984222",
+  "boundary": "The reused WAM2 E1 action/state statistics match the October 4 report of historical WAM1 tensors. This is a digest-to-receipt comparison, not proof that the user-supplied checkpoint was trained with these statistics or is byte-identical to the historical checkpoint."
+}

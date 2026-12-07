@@ -1,0 +1,67 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-vam2-flow36-pilot",
+  "time": "2026-10-22T01:21:48.686143+08:00",
+  "flow12_step_from_live_log": 49087,
+  "flow12_total_steps": 75000,
+  "flow12_log_age_seconds": 0.1,
+  "eval_runs": {
+    "vam2_screen": {
+      "completed_tasks": 10,
+      "in_progress_tasks": 0,
+      "failed_tasks": 0,
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/.task_scheduler.json",
+      "completed_successes": 3,
+      "completed_episodes": 20
+    },
+    "vam2_coverage": {
+      "completed_tasks": 6,
+      "in_progress_tasks": 1,
+      "failed_tasks": 0,
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json"
+    },
+    "qwen_direct_coverage": {
+      "completed_tasks": 17,
+      "in_progress_tasks": 1,
+      "failed_tasks": 0,
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json"
+    },
+    "qwen_none_coverage": {
+      "completed_tasks": 11,
+      "in_progress_tasks": 1,
+      "failed_tasks": 0,
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json"
+    }
+  },
+  "queue_states": {
+    "vam2_screen": {
+      "status": "COMPLETE"
+    },
+    "efficiency": {
+      "screen_status": "RUNNING",
+      "status": "WAIT_VAM_SCREEN",
+      "time": "2026-10-22T01:20:45.224991+08:00"
+    },
+    "vam2_flow36_pilot": {
+      "observed": "WAIT_VAM_SCREEN",
+      "status": "WAIT_EFFICIENCY",
+      "time": "2026-10-22T01:21:27.630750+08:00"
+    },
+    "qwen_formal50x50": {
+      "status": "WAIT_COVERAGE",
+      "statuses": {
+        "direct": "RUNNING",
+        "none": "RUNNING"
+      },
+      "time": "2026-10-22T01:20:51.470449+08:00"
+    },
+    "flow12_closedloop": {
+      "status": "WAIT_TRAINING"
+    },
+    "seed1_pair": {
+      "observed_status": "RUN_FORMAL",
+      "status": "WAIT_SEED0_QUEUE",
+      "time": "2026-10-22T01:21:21.261531+08:00"
+    }
+  },
+  "note": "VAM2 10x2 screen is complete at 3/20 but descriptive; the Flow36 pilot is only queued, and no formal full50 result exists."
+}

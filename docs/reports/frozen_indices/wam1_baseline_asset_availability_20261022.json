@@ -1,0 +1,14 @@
+{
+  "schema": "wam1-baseline-asset-availability/1",
+  "status": "MISSING_LOCAL_ASSET",
+  "time": "2026-10-22T02:41:06.488248+08:00",
+  "expected_checkpoint": "/9950backfile/zhangyafei/AcrossWAM/results/Checkpoints/deploy/libero_qwen35_0p8b_sft_slim/final_model/pytorch_model.pt",
+  "expected_bytes": 4184989936,
+  "expected_sha256": "02978af5846a4205939b9e37655b42968e90e58c13ae4d98e3bcac5549073578",
+  "original_loader_root": "/9950backfile/zhangyafei/AcrossWAM",
+  "host_path_check": "/9950backfile absent in escalated host shell",
+  "local_filename_search": "rg --files -g pytorch_model.pt /data returned 27 candidates; none >3.5e9 bytes or named original WAM1 slim",
+  "local_exact_size_search": "find /data -type f -size 4184989936c -print returned no files",
+  "local_original_loader_search": "rg --files -g smoke_deploy_checkpoint.py /data found only the WAM2 tree, not original AcrossWAM",
+  "interpretation": "Cannot run or claim same-protocol WAM1 success/runtime until a readable original checkpoint and compatible original loader are provided or restored. Existing small WAM2 final_model file is not an accepted substitute."
+}

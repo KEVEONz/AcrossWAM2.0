@@ -1,0 +1,121 @@
+{
+  "evaluations": {
+    "qwen_direct_coverage": {
+      "completed": 7,
+      "failed": 0,
+      "in_progress": 1,
+      "pending": 42,
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json"
+    },
+    "qwen_none_coverage": {
+      "completed": 4,
+      "failed": 0,
+      "in_progress": 1,
+      "pending": 45,
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json"
+    },
+    "vam2_coverage": {
+      "completed": 2,
+      "failed": 0,
+      "in_progress": 1,
+      "pending": 47,
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json"
+    },
+    "vam2_screen": {
+      "completed": 4,
+      "failed": 0,
+      "in_progress": 1,
+      "pending": 5,
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/.task_scheduler.json"
+    }
+  },
+  "flow12_step": 47304,
+  "flow12_target_step": 75000,
+  "free_gib": {
+    "/data": 3.74,
+    "/data/models": 119.98,
+    "/data/models/vam2-data-1": 1094.37
+  },
+  "gpus": [
+    {
+      "index": 0,
+      "memory_free_mib": 36977,
+      "memory_used_mib": 3466,
+      "utilization_percent": 26
+    },
+    {
+      "index": 1,
+      "memory_free_mib": 23535,
+      "memory_used_mib": 16907,
+      "utilization_percent": 47
+    },
+    {
+      "index": 2,
+      "memory_free_mib": 23509,
+      "memory_used_mib": 16933,
+      "utilization_percent": 51
+    },
+    {
+      "index": 3,
+      "memory_free_mib": 23493,
+      "memory_used_mib": 16949,
+      "utilization_percent": 47
+    },
+    {
+      "index": 4,
+      "memory_free_mib": 35288,
+      "memory_used_mib": 5154,
+      "utilization_percent": 0
+    },
+    {
+      "index": 5,
+      "memory_free_mib": 23537,
+      "memory_used_mib": 16905,
+      "utilization_percent": 48
+    },
+    {
+      "index": 6,
+      "memory_free_mib": 6723,
+      "memory_used_mib": 33719,
+      "utilization_percent": 98
+    },
+    {
+      "index": 7,
+      "memory_free_mib": 8689,
+      "memory_used_mib": 31754,
+      "utilization_percent": 100
+    }
+  ],
+  "process_alive": {
+    "flow12_screen_queue": true,
+    "flow12_train": true,
+    "qwen_direct_coverage": true,
+    "qwen_formal50x50_queue": true,
+    "qwen_none_coverage": true,
+    "seed1_train_queue": true,
+    "vam2_coverage": true,
+    "vam2_screen": true
+  },
+  "process_pids": {
+    "flow12_screen_queue": 2571910,
+    "flow12_train": 1868185,
+    "qwen_direct_coverage": 2562339,
+    "qwen_formal50x50_queue": 2588597,
+    "qwen_none_coverage": 2562924,
+    "seed1_train_queue": 2578294,
+    "vam2_coverage": 2584109,
+    "vam2_screen": 2554321
+  },
+  "queues": {
+    "flow12_screen": "WAIT_TRAINING",
+    "qwen_direct_coverage": "RUNNING",
+    "qwen_formal50x50": "WAIT_COVERAGE",
+    "qwen_none_coverage": "RUNNING",
+    "seed1_train": "WAIT_SEED0_QUEUE",
+    "vam2_coverage": "RUNNING",
+    "vam2_screen": "RUNNING"
+  },
+  "schema": "acrosswam2-daily-schedule-state/20261022-live",
+  "timestamp": "2026-10-22T00:37:09+08:00",
+  "vam2_parameter_audit": "/data/vam2_backbone_swap_20261018/logs/vam2_full_deployment_params_20261022.json"
+}

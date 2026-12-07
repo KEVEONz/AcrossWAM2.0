@@ -1,0 +1,33 @@
+{
+  "captured_at_local": "2026-10-28 00:16 Asia/Shanghai",
+  "formal_progress_source": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_deterministic_formal_v5_20261027/formal_progress.json",
+  "formal_progress_updated_at_utc": "2026-10-27T16:13:50.647522+00:00",
+  "formal_progress_status": "RUNNING",
+  "arms": {
+    "baseline12": {"tasks_complete": 2, "episodes_complete": 164, "successes_complete": 83},
+    "ensemble12": {"tasks_complete": 2, "episodes_complete": 132, "successes_complete": 105},
+    "replan24": {"tasks_complete": 2, "episodes_complete": 130, "successes_complete": 108}
+  },
+  "formal_audits": {
+    "audit_qwen_deterministic_formal50x50_20261027.py": "PENDING",
+    "audit_qwen_deterministic_candidate_replan24_20261027.py": "PENDING"
+  },
+  "failed_tasks": {"baseline12": [], "ensemble12": [], "replan24": []},
+  "controller_states": {
+    "seed2_training": "WAIT_FORMAL_V5",
+    "seed2_formal": "WAIT_TRAINING_AND_REFERENCE",
+    "seed0_no_world": "WAIT_REFERENCE",
+    "seed1_formal": "WAIT_TRAINING_AND_REFERENCE",
+    "vam2_trace": "WAIT_IDLE_GPU"
+  },
+  "controller_pids_alive": [1118276, 1181266, 1202751, 1208535, 1219924, 1220088],
+  "gpu_snapshot": {
+    "source": "nvidia-smi, 2026-10-28 00:16 Asia/Shanghai",
+    "used_mib": [10092, 10343, 10614, 9444, 11140, 11076, 1988, 10636],
+    "free_mib": [30350, 30100, 29828, 30998, 29302, 29366, 38454, 29806],
+    "util_pct": [81, 99, 53, 3, 22, 55, 44, 51]
+  },
+  "disk_available_gib": {"/data": 26, "/data/models/vam2-data-1": 813},
+  "audited_qwen_direct_raster_v4": {"success": 511, "episodes": 2500, "success_rate": 0.2044},
+  "interpretation": "Current v5 arm prefixes are incomplete; waiting controllers have not started new training or formal eval episodes."
+}

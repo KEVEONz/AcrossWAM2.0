@@ -1,0 +1,66 @@
+{
+  "updated_at": "2026-10-20T00:30:10+08:00",
+  "project": "AcrossWAM2.0",
+  "schedule_doc": "/data/models/AcrossWAM2.0/docs/acrosswam2_schedule_update_20260922.md",
+  "prior_snapshot": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/daily_schedule_state_20261017.json",
+  "qwen_75k": {
+    "flow36_none": {
+      "status": "COMPLETE",
+      "best_step": 63500,
+      "best_val_action_mse": 0.0017675502628763853,
+      "closed_loop_screen": "6/20"
+    },
+    "flow36_direct": {
+      "status": "COMPLETE",
+      "best_step": 66000,
+      "best_val_action_mse": 0.0014568997131829274,
+      "closed_loop_screen": "14/20"
+    },
+    "l1_h36_none": {
+      "status": "COMPLETE",
+      "best_step": 74000,
+      "best_val_action_mse": 0.0014123169357777375,
+      "closed_loop_screen": "6/20"
+    },
+    "flow_screen_report": "/data/vam2_backbone_swap_20261018/logs/flow75k_closedloop_screen_20261018/summary.json",
+    "flow_screen_sha256": "94755a12ed9e313a77251b59dbf8a0d051aafda8caa468f8e0f3c6dc0403170f",
+    "l1_screen_report": "/data/vam2_backbone_swap_20261018/logs/qwen_l1_75k_closedloop_screen_20261019/summary.json",
+    "l1_screen_sha256": "ce924be09bd42905b2ec598f23ad7052686ec48b7955f57c85dfbf15f716ed36",
+    "screen_scope": "10 tasks x 2 accepted episodes; not the 50 tasks x 50 episodes formal protocol",
+    "flow_pair_exact_accepted_seed_match": true,
+    "l1_vs_flow_accepted_seed_overlap": "19/20"
+  },
+  "vam2_backbone_swap": {
+    "dataset_total_episodes": 27500,
+    "train_episodes": 25707,
+    "validation_episodes": 1793,
+    "config": "/data/vam2_backbone_swap_20261018/starVLA/config/training/local/acrosswam2_robotwin_vam2_multiview_full75k_s0.yaml",
+    "config_sha256": "d8c1084af0435788fc974ee06b87bb536f85ca7564eb18e20cd52614d151219f",
+    "dataset_manifest": "/data/vam2_backbone_swap_20261018/manifests/robotwin_merged_task_stratified_seed2026.json",
+    "dataset_manifest_file_sha256": "9fbc0220d2276663e9ea0ff960b41f8f41c9ddf0648d905dedd67097ad47e41d",
+    "planned_steps": 75000,
+    "initial_process_last_observed_step": 21180,
+    "initial_process_exit": "no exit file and no Python traceback; process absent",
+    "resumed_checkpoint_step": 20000,
+    "resume_log": "/data/vam2_backbone_swap_20261018/logs/vam2_multiview_full75k_20261019/resume_from20k_retry_20261020/train.log",
+    "resume_status_at_snapshot": "RUNNING",
+    "observed_step_at_snapshot": 20094,
+    "best_val_action_mse_at_snapshot": 0.01732557852778377,
+    "best_step_at_snapshot": 17500,
+    "closed_loop_status": "NOT_RUN"
+  },
+  "queue_and_resources": {
+    "bottleneck_queue_status": "WAIT_RESOURCES",
+    "next_arm": "l1_h12_none",
+    "models_filesystem_free_gib": 45.1,
+    "models_filesystem_minimum_gib": 60,
+    "data_filesystem_free_gib_approx": 4,
+    "gpu_requirement": "GPU1/2/3/5 each >= 28672 MiB free",
+    "resource_state_source": "/data/models/AcrossWAM2.0/logs/local_a100/robotwin_bottleneck_study_20261012_s0/state.json"
+  },
+  "separate_teacher_route": {
+    "vam2_future_frame_teacher_gate": "FAIL",
+    "e3_status": "CLOSED",
+    "scope_note": "The direct VAM2 backbone swap is an independent policy experiment."
+  }
+}

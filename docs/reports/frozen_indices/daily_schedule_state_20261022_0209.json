@@ -1,0 +1,49 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-pilot-step1500",
+  "time": "2026-10-22T02:09:10.874444+08:00",
+  "flow12": {
+    "step": 51146,
+    "total": 75000,
+    "log_age_s": 0.3
+  },
+  "vam2_flow36_pilot": {
+    "step": 1530,
+    "total": 2000,
+    "log_age_s": 0.0
+  },
+  "vam2_step500_val_action_mse": 0.10152688378261196,
+  "eval_coverage": {
+    "qwen_direct": {
+      "completed": 27,
+      "in_progress": 1,
+      "pending": 22,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:08:19"
+    },
+    "qwen_none": {
+      "completed": 20,
+      "in_progress": 1,
+      "pending": 29,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:08:18"
+    },
+    "vam2": {
+      "completed": 13,
+      "in_progress": 1,
+      "pending": 36,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:08:37"
+    }
+  },
+  "pilot_postflight": "WAIT_PILOT",
+  "gpu7_sidecar": "WAIT_PILOT_POSTFLIGHT",
+  "qwen_formal": "WAIT_COVERAGE",
+  "paper_pdf_sha256": "d1d37ce0a5bcf6087d4994d70f3e7e23ea5ba0d6834cb956ecfa1ed3c550f69f",
+  "paper_static_audit": "PASS",
+  "paper_libero_numerical_audit": "PASS",
+  "note": "Step1500 has a new best validation MSE; no pilot closed-loop result.",
+  "vam2_step1000_audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/vam2_flow36_pilot_step1000_20261022.json",
+  "vam2_step1000_val_action_mse": 0.07061997649984228,
+  "vam2_step1500_audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/vam2_flow36_pilot_step1500_20261022.json",
+  "vam2_step1500_val_action_mse": 0.06022848844942119
+}

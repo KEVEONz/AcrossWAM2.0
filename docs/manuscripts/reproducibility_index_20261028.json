@@ -1,0 +1,787 @@
+{
+  "schema": "acrosswam2-reproducibility-index/20261028",
+  "status": "PARTIAL_OPEN_ACCEPTANCE",
+  "snapshot_at_utc": "2026-10-29T12:16:00.488473+00:00",
+  "repository": {
+    "path": "/data/models/AcrossWAM2.0",
+    "head": "0b1896964ffd785357e45234e804181c087cea74",
+    "tracked_worktree_dirty": true
+  },
+  "stable_artifacts": {
+    "manuscript_runbook": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/README_20261028.md",
+      "bytes": 7683,
+      "sha256": "7ea6b23614e62bbc17f8892aa5216744b20128a6caa414ed6b162fb78a48df6f"
+    },
+    "internal_review_packet": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/internal_review_20261028/immutable_packet.md",
+      "bytes": 3352,
+      "sha256": "9d5f314dba54ba081cb148f418a6b500b0bc305c93a1e3b1e5f051dd634850ef"
+    },
+    "internal_reviewer_technical": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/internal_review_20261028/reviewer_1_technical.md",
+      "bytes": 14070,
+      "sha256": "543fbf305be32526fc66dc4f1dd4ada7ca5eab80b7122dea3380a38e8951726f"
+    },
+    "internal_reviewer_novelty": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/internal_review_20261028/reviewer_2_novelty.md",
+      "bytes": 13944,
+      "sha256": "f86e60498f38be8dafa3ab5272ebfb77645694fe31f7fbf8183a6f99467ec7f6"
+    },
+    "internal_reviewer_readability": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/internal_review_20261028/reviewer_3_readability.md",
+      "bytes": 13145,
+      "sha256": "ebd804c799f7e14b4a56c913a69e0b44deb825d3a6865a901a2b43ecc9add052"
+    },
+    "internal_review_synthesis": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/internal_review_20261028/cross_review_synthesis.md",
+      "bytes": 6828,
+      "sha256": "b1883aa6f655db2fb072619ded47e0a6ff7bac19404001c476c893b8e41e21d0"
+    },
+    "raw_libero_recovery_check": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/internal_review_20261028/raw_libero_recovery_check.json",
+      "bytes": 599,
+      "sha256": "8b2cbc0d4f317cfe44013c6610895c88e308047547500d84e405f9b700e80892"
+    },
+    "index_generator": {
+      "path": "/data/models/AcrossWAM2.0/tools/acrosswam2/snapshot_reproducibility_index_20261028.py",
+      "bytes": 32508,
+      "sha256": "99e3655655925c137b42bad166fa69c2e63d04f3d2533ec98feb1fe6d09b89fb"
+    },
+    "english_source": {
+      "path": "/data/models/AcrossWAM2.0/iclr2027/acrosswam2_v1.tex",
+      "bytes": 36314,
+      "sha256": "b5e70f230abbcfc08331547252593b2354f1ddb6806e6e1375ec9bfa92373f6f"
+    },
+    "chinese_source": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/acrosswam2_v1_zh.md",
+      "bytes": 24460,
+      "sha256": "95d99e43d5e8c8a31bd0655dc2cab9c7d0f2d9f6e62c48ff2b3ab18bbab57614"
+    },
+    "pdf_build_script": {
+      "path": "/data/models/AcrossWAM2.0/experiments/run_scripts/build_acrosswam2_v1_pdf.sh",
+      "bytes": 1456,
+      "sha256": "eacbf8415a4d2cb88ccdfb42573e3b96369800481b5fabc4b0478014b6174f64"
+    },
+    "paper_bibliography": {
+      "path": "/data/models/AcrossWAM2.0/iclr2027/iclr2027_conference.bib",
+      "bytes": 11399,
+      "sha256": "482d85447b2a6d07a76fc61a0fdf561d5ec72f21d0ff9113d434e844cb2b6e54"
+    },
+    "paper_math_commands": {
+      "path": "/data/models/AcrossWAM2.0/iclr2027/math_commands.tex",
+      "bytes": 12284,
+      "sha256": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9"
+    },
+    "libero_main_table": {
+      "path": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/libero10_multiseed_main_tables.tex",
+      "bytes": 1602,
+      "sha256": "f91aad9734fc0760943907f8bfba6f2b78cd6d47d73f41bd79fe5d302a24aeaf"
+    },
+    "libero_per_task_table": {
+      "path": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/libero10_per_task_multiseed.tex",
+      "bytes": 1229,
+      "sha256": "4d94895aea28338b9f21e88d5083b370beb3749143ec209a8e7f35c28cd15f94"
+    },
+    "architecture_figure": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/figures/acrosswam2_architecture_v1.png",
+      "bytes": 247224,
+      "sha256": "97be19d6b9d63de778de0169d0ddaf2af7b7bf6338576a364e97ae9dd3bc67c6"
+    },
+    "libero_multiseed_figure": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/figures/libero10_paired_comparison_v2.pdf",
+      "bytes": 26073,
+      "sha256": "a430cb04d9f99aef1c161e6b9231bc8dbac197e8218b563daa00d5d828fcdada"
+    },
+    "libero_paired_figure_script": {
+      "path": "/data/models/AcrossWAM2.0/tools/acrosswam2/render_libero_paired_figure.py",
+      "bytes": 8682,
+      "sha256": "d6c13cbefcbb86ef1afc72c298be45d429b31e6e88477c26680008c7dfb5a52b"
+    },
+    "libero_paired_figure_qa": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/figures/libero10_paired_comparison_v2_qa.md",
+      "bytes": 2562,
+      "sha256": "dbe3827ba222f0a0aac6d98d61ca6ebdb4f1ddafd3c23b81bc4b70a3edef66d4"
+    },
+    "libero_paired_figure_rates": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/figures/libero10_paired_figure_rates.csv",
+      "bytes": 282,
+      "sha256": "ab39635873cbc42b0b497a0ee6bf8236533accee65158bea8261ea32e4ce8896"
+    },
+    "libero_paired_figure_deltas": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/figures/libero10_paired_figure_deltas.csv",
+      "bytes": 630,
+      "sha256": "91fd648dcfb03d3f63d6ae80fa42a46ed32a7ba4c7350450d18c65344a622397"
+    },
+    "libero_paired_figure_svg": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/figures/libero10_paired_comparison_v2.svg",
+      "bytes": 28883,
+      "sha256": "619d82d2df430cf64bbf63fb53ee743688d0c1f379fb2e55046ed56d23ccafce"
+    },
+    "libero_paired_figure_tiff": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/figures/libero10_paired_comparison_v2.tiff",
+      "bytes": 29030606,
+      "sha256": "45e0d95e616a13f8f6d4bc3ad659667013583ec593a3eb7830d5f04b4f010d67"
+    },
+    "libero_paired_figure_alignment": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/figures/libero10_paired_comparison_v2.alignment.json",
+      "bytes": 1234,
+      "sha256": "3589822f32b6191989a14c3271207a55665c52fcf4393555f38a2bd9fb8a80e8"
+    },
+    "libero_paired_figure_collision_audit": {
+      "path": "/data/models/AcrossWAM2.0/docs/manuscripts/figures/libero10_paired_comparison_v2.collision-audit.json",
+      "bytes": 533,
+      "sha256": "0c38a659ed47bc1c85c2bd4ac1faffb66300ae015d8b1ac9a9a6570b003c1012"
+    },
+    "pdf": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/paper_build_20261028_raw_recovered/acrosswam2_v1.pdf",
+      "bytes": 411055,
+      "sha256": "5e878218c954ee65ebf3ad7e7bddd648224feafdb0044905ca5962e5b8313aea"
+    },
+    "pdf_build_manifest": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/paper_build_20261028_raw_recovered/build_manifest.json",
+      "bytes": 1353,
+      "sha256": "ff5a22b401268bb32c5c0e72dd9073fc79f43ac5a65e1c6fe345cefd7848a6d8"
+    },
+    "paper_source_audit": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/paper_build_20261028_raw_recovered/source_audit.json",
+      "bytes": 710,
+      "sha256": "9cc4aa8d711db917b1e22bb2caa7f61a6c0a359a3aaa4b14834d7d05834ed389"
+    },
+    "paper_libero_claim_audit": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/paper_build_20261028_raw_recovered/libero_claim_audit.json",
+      "bytes": 543,
+      "sha256": "007c66709f92eee5db5ac8c5b83840eaab931c212ae89c1692ac2c7a01745702"
+    },
+    "paper_extended_claim_audit": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/paper_build_20261028_raw_recovered/extended_claim_audit.json",
+      "bytes": 2333,
+      "sha256": "1b5ba9eb2704bd29df46e6e7f6912520959003a22eb505a31919d19750e37340"
+    },
+    "cvpr2027_author_kit": {
+      "path": "/data/models/AcrossWAM2.0/docs/author-kit-CVPR2027-v1-latex.zip",
+      "bytes": 29645,
+      "sha256": "da1ec5db9b73531ea82a87723e4aedb631083331fe655d1972279b48a7bdb2fe"
+    },
+    "cvpr2027_source_preparer": {
+      "path": "/data/models/AcrossWAM2.0/cvpr2027/prepare_acrosswam2_cvpr.py",
+      "bytes": 7126,
+      "sha256": "fd82f12a89ea1a01d5f2138be6fd0d63d86c99df2cf63d02f701de1f71e86ee1"
+    },
+    "cvpr2027_main_source": {
+      "path": "/data/models/AcrossWAM2.0/cvpr2027/acrosswam2_cvpr2027.tex",
+      "bytes": 32961,
+      "sha256": "21780434a3be957d8f507fb7a90cdffda1a249224fe61f70318e655058cf3893"
+    },
+    "cvpr2027_supplement_source": {
+      "path": "/data/models/AcrossWAM2.0/cvpr2027/acrosswam2_cvpr2027_supplement.tex",
+      "bytes": 2837,
+      "sha256": "8a935a1d2d11ae339bb66e54428e775df5a32b2366b15a401f57fc7a28ebc598"
+    },
+    "cvpr2027_source_package": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/paper_build_cvpr2027_20261029/acrosswam2_cvpr2027_source.zip",
+      "bytes": 294290,
+      "sha256": "cc61c472b6806048b2d861ef26601b5b74e320e1e5452595cbf89486412503bc"
+    },
+    "cvpr2027_main_pdf": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/paper_build_cvpr2027_20261029/acrosswam2_cvpr2027.pdf",
+      "bytes": 429806,
+      "sha256": "264ecb2093dcbb9f1d694d15eeb9e57ababc3f752a57647bea59fd152381a70f"
+    },
+    "cvpr2027_supplement_pdf": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/paper_build_cvpr2027_20261029/acrosswam2_cvpr2027_supplement.pdf",
+      "bytes": 60276,
+      "sha256": "1ad5daf0ccd302590c9d7cfd10b5ec6a64f2483598fba38a310a4159f3cb23ad"
+    },
+    "cvpr2027_build_manifest": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/paper_build_cvpr2027_20261029/build_manifest.json",
+      "bytes": 3304,
+      "sha256": "6ecbb97830d7165efcca12a21091607fc4fc2113f15c44db2b80bb3645784d21"
+    },
+    "libero_three_seed_aggregation": {
+      "path": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/mature_gpu567_libero10_multiseed_aggregation_s012_verified.json",
+      "bytes": 55118,
+      "sha256": "07e27414eb434fb0ef4343bc2e68320009fbbcdfa8e1f5fee64424464321014a"
+    },
+    "libero_embedded_consistency_auditor": {
+      "path": "/data/models/AcrossWAM2.0/tools/acrosswam2/audit_libero_embedded_aggregation.py",
+      "bytes": 8469,
+      "sha256": "329d68f41083d4fce079f8179e74e5ebaf8d2cefc5456ff58fed95194f46702a"
+    },
+    "libero_embedded_consistency_report": {
+      "path": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/libero_embedded_consistency_20261028.json",
+      "bytes": 1639,
+      "sha256": "f90cf3e406a9a7c263598111a516d3c295a124765c6a2e40bf569d761716758c"
+    },
+    "libero_raw_archive": {
+      "path": "/data/models/AcrossWAM2.0/libero10_3seed_4arm_raw_episodes.zip",
+      "bytes": 24667,
+      "sha256": "91ab21834135ab8b79aba7d05f9671b24af3ad68d3893c93811ddb746d32966a"
+    },
+    "libero_raw_reanalysis_auditor": {
+      "path": "/data/models/AcrossWAM2.0/tools/acrosswam2/audit_recovered_libero_zip_20261028.py",
+      "bytes": 7810,
+      "sha256": "b012382cc198a7105ac91bf2caaef9417f66529278cb97927ff0801d4c3e0069"
+    },
+    "libero_raw_reanalysis_receipt": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/libero10_raw_episodes_verified_20261028/audit.json",
+      "bytes": 5457,
+      "sha256": "1af26a8965fc0212994dc8114d923fc672d46e87d18f27641b5ac2c51e0357db"
+    },
+    "robotwin_v4_direct_postflight": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/raster_v4_20261024/queue/direct_audit.json",
+      "bytes": 51021,
+      "sha256": "4dcfeff4a94398318bffb01a38876321ad829328d79542f40a4ccce3491a7137"
+    },
+    "robotwin_v6_formal_manifest": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_formal_manifest_20261028.json",
+      "bytes": 4349,
+      "sha256": "53cf8aa9ce90a1343634e261ffa0b69b80b51ee9b676ea340c9a178c851286fa"
+    },
+    "robotwin_v6_accepted_seeds": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_paired_v4_seeds_20261028.json",
+      "bytes": 37003,
+      "sha256": "9f7e1d6f55826f47987aedcd61f848aee0869aec2554c99bc50f7f7e6c6fb06d"
+    },
+    "robotwin_v6_aux_launcher": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/launch_aux_qwen_detflow_raster_v6_worker_20261028.py",
+      "bytes": 12499,
+      "sha256": "f0caa8490b014b78cda6a7384eac62a9d3d5ca9c1583492e1b8ad83040826251"
+    },
+    "robotwin_v6_seed2_cotraining_sampler": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/sample_qwen_v6_seed2_cotraining_20261028.py",
+      "bytes": 4357,
+      "sha256": "59d6bf6aad64c1e8be8c89d029a4812318c60cbcf851df5e21470020a225ce78"
+    },
+    "robotwin_v6_baseline_gpu4_worker5_preflight": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_baseline12_gpu4_worker5_20261028/preflight.json",
+      "bytes": 2697,
+      "sha256": "7e17e522d35ed7da0cc57a5ee4d72634332ccd22a23c1153c99f2523d9feffba"
+    },
+    "robotwin_v6_ensemble_gpu4_worker5_preflight": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_ensemble12_gpu4_worker5_20261028/preflight.json",
+      "bytes": 2696,
+      "sha256": "4d0b3728e3817e2571a04cedb87f926471312b4ba371e7395c55fbd65a41cd8f"
+    },
+    "robotwin_v6_replan_gpu1_worker3_preflight": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_replan24_gpu1_worker3_20261028/preflight.json",
+      "bytes": 2695,
+      "sha256": "b6149247a7198a4ffb7779225c200ae2a5f8d2f7291d626227f5a9c637b7f1f7"
+    },
+    "robotwin_v6_baseline_gpu2_worker6_preflight": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_baseline12_gpu2_worker6_20261028/preflight.json",
+      "bytes": 2698,
+      "sha256": "60ac5f21207212f71808d7870c5ac7b7d3f56dfc2dd9981cdcfac2c437434933"
+    },
+    "robotwin_v6_ensemble_gpu3_worker6_preflight": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_ensemble12_gpu3_worker6_20261028/preflight.json",
+      "bytes": 2696,
+      "sha256": "a3803c83c91012745a996c51873ca8c700990a0abd34ec6dd8e5942114491bca"
+    },
+    "robotwin_v6_replan_gpu5_worker4_preflight": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_replan24_gpu5_worker4_20261028/preflight.json",
+      "bytes": 2695,
+      "sha256": "2acc9174b3d5d455eb9a74ee6d5772e2a75cee66892dbb96c5d3df8dc68f2aba"
+    },
+    "robotwin_v6_replan_gpu6_worker5_preflight": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_replan24_gpu6_worker5_20261028/preflight.json",
+      "bytes": 2695,
+      "sha256": "e58f9d3504d217b76f39d36b0130723ef7ef377a7d3fc5fcb55c3987e1435e75"
+    },
+    "robotwin_v6_baseline_gpu1_worker7_preflight": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_baseline12_gpu1_worker7_20261028/preflight.json",
+      "bytes": 2697,
+      "sha256": "5dfdc9e7555d92e7fc561318b1839cc003cfab6488ceaca2dcf56907ac5e9df4"
+    },
+    "robotwin_v6_gpu1_rebalance_receipt": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_v6_gpu1_worker_rebalance_20261028.json",
+      "bytes": 2050,
+      "sha256": "f625e9475cdb6acc8ddbac39c60dd0f28de3dfaf571a790737ea9d0f4b5aa9ba"
+    },
+    "robotwin_v6_gpu1_rebalance_initial_throughput": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_v6_gpu1_rebalance_initial_throughput_20261028.json",
+      "bytes": 2161,
+      "sha256": "29861f56a1ed63042080eb5d5df1f6af7c3d25bd2c386db1090688733bf74226"
+    },
+    "robotwin_v6_postrebalance_35min_decision": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_v6_postrebalance_35min_decision_20261028.json",
+      "bytes": 2113,
+      "sha256": "a3f63db9ca9ac2076d6dc278f1a09cba02aecaa9126d44c0a1c58d79475a6fff"
+    },
+    "robotwin_v6_replay_risk_priority_tool": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/prioritize_qwen_v6_replay_risk_tasks_20261028.py",
+      "bytes": 4710,
+      "sha256": "1d4d1fdcfc0a6224577df32effefd528773383596f90e49999301cbc383bd2fd"
+    },
+    "robotwin_v6_replay_risk_priority_receipt": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_v6_replay_risk_task_priority_20261028.json",
+      "bytes": 4274,
+      "sha256": "bb3f5c42a8c6e32c6b27cf525210b658fab9c29bc9fc6c60d363fe589536b08b"
+    },
+    "robotwin_v4_exact_seed_expert_replay_failure_audit": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_v4_exact_seed_expert_replay_failure_audit_20261028.json",
+      "bytes": 2855,
+      "sha256": "6c95ef188f85e814fc1b0ffdc9bbe0e977020f1a36be188ce25f0a5c05e3d351"
+    },
+    "robotwin_v6_paired_seed_recovery_controller": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/auto_recover_qwen_v6_paired_seed_failures_20261028.py",
+      "bytes": 15694,
+      "sha256": "967e6620f0ef5f14d486b29f10723c65ee7ce2437df1e1dfde7ab8ae847a3522"
+    },
+    "robotwin_v6_quarantined_gpu4_launcher": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/launch_aux_qwen_detflow_raster_v6_worker_quarantined_20261028.py",
+      "bytes": 13675,
+      "sha256": "57faa777b06505b28380e31d5ae1e3eda9aa5172bab5b8b0a2597e3dcba251e4"
+    },
+    "robotwin_v6_quarantined_gpu4_waiter": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wait_launch_qwen_v6_quarantined_gpu4_worker7_20261028.py",
+      "bytes": 2825,
+      "sha256": "d48acb6ea4ff9224dc5a2362b9e0ccd05e7be7b7ec143115d3671ff1a9a9378c"
+    },
+    "robotwin_v6_replan_seed_quarantine_receipt": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_v6_place_bread_seed100105_quarantine_20261028.json",
+      "bytes": 716,
+      "sha256": "ede24cdda00614f9da01330dc8f478daa5b5f3deeb2c06826a766dfc4fdfee1b"
+    },
+    "robotwin_v6_paired_seed_recovery_restart_receipt": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_v6_paired_seed_auto_recovery_20261028/restart_handoff_20261028_1009.json",
+      "bytes": 446,
+      "sha256": "a3cef6392da2f68d19e3f1880d1a35bddb69212a793168a486a137b9942d1a08"
+    },
+    "vam2_flow36_exploratory_48": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/vam2_flow36_seed1_raster_v4_20261025/pilot_48_paired_snapshot_20261026.json",
+      "bytes": 7528,
+      "sha256": "6688b45851fdae3663864449b6e070abd8cc5c93c998218511e9a49e4ae96fec"
+    },
+    "vam2_grasp_diagnostic": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_same_scene_grasp_contact_audit_20261028.json",
+      "bytes": 2523,
+      "sha256": "26d27291795d059d8d3d4c7f1e4373ba5ecf9555a30572661384fa9ee0945641"
+    },
+    "vam2_qwen_trainability_audit": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_qwen_trainability_capacity_audit_20261028.json",
+      "bytes": 4228,
+      "sha256": "6cb43ad1eab0d6cc758bd2bd28d187c732600ba80b4e403063cf3c7beacd2062"
+    },
+    "vam2_spatial_camera_order_auditor": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_vam2_spatial_camera_order_20261028.py",
+      "bytes": 4392,
+      "sha256": "8af5b037627fcc14b7c93c859f0f46c516dbe0b50ace193163a00f4706450488"
+    },
+    "vam2_spatial_camera_order_report": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_spatial_camera_order_audit_20261028.json",
+      "bytes": 1513,
+      "sha256": "3131d543ae3615bb6d9e6d4893ecc0b43cdf6c9796bd759f4e62558d2289e78f"
+    },
+    "vam2_spatial_optimizer_auditor": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_vam2_spatial_optimizer_20261028.py",
+      "bytes": 4366,
+      "sha256": "b1fb600bd52f66b4430066e606a9c4106b7181aa3068a5156c728d361502447d"
+    },
+    "vam2_spatial_optimizer_report": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_spatial_optimizer_audit_20261028.json",
+      "bytes": 1357,
+      "sha256": "bca3376b56ad0496dd81ea77204c29f258241092bedbb87a70051a923baef6bf"
+    },
+    "vam2_image_preprocess_auditor": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_vam2_image_preprocess_20261028.py",
+      "bytes": 5591,
+      "sha256": "978b305b354ec55d7c1ec833ab9cbb170d3b7cc1afc3923fd8f03fa2e5ee4f55"
+    },
+    "vam2_image_preprocess_report": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_image_preprocess_audit_20261028.json",
+      "bytes": 3407,
+      "sha256": "1a5cb1a83c0cf39215a33878f737849a9851c41f3c0ac23f341c25ddc1795357"
+    },
+    "vam2_restored_null_text_context": {
+      "path": "/data/vam2_family_balanced_shadow_20261022/artifacts/vam2_target/null_text_context_umt5xxl.pt",
+      "bytes": 4195702,
+      "sha256": "0544293a45ba76d9352dcad492e2c489c4af7c7e3710c3f55efedf2aa68f1b48"
+    },
+    "vam2_real_constructor_cache_auditor": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_vam2_real_constructor_cache_20261028.py",
+      "bytes": 4443,
+      "sha256": "f4d7de580343c2b9bf0ec64814f22a6fc8b8845a54c395b080016bb7b2bcd689"
+    },
+    "vam2_real_constructor_cache_report": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_real_constructor_cache_audit_20261028.json",
+      "bytes": 2355,
+      "sha256": "168942a0af9225f1204cdf293e349046b8f219a0392e4b5c71ab92f9b7c5c78d"
+    },
+    "vam2_real_visual_cpu_load_auditor": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_vam2_real_visual_cpu_load_20261028.py",
+      "bytes": 3329,
+      "sha256": "3ebe286f7c806c19ae86463cb03714dfe28d54ea9f690c27c6e72bff7f5ea2d1"
+    },
+    "vam2_real_visual_cpu_load_report": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_real_visual_cpu_load_audit_20261028.json",
+      "bytes": 810,
+      "sha256": "c24939b527e314c856b917f5388e4649d67424ecdfada589f34694e67493f3d0"
+    },
+    "vam2_uncached_text_cpu_auditor": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_vam2_uncached_text_cpu_20261028.py",
+      "bytes": 4063,
+      "sha256": "f40a207b577a8ed415199b1dfeea7bb138bfef438a31c93b260849150e2fd3bb"
+    },
+    "vam2_uncached_text_cpu_report": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_uncached_text_cpu_audit_20261028.json",
+      "bytes": 638,
+      "sha256": "98908138ccbc88d1ec0140abb402afc5191730ecebd7e9e3d21eca88fcb4d5b4"
+    },
+    "vam2_text_cache_cpu_benchmark_script": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/benchmark_vam2_text_cache_cpu_20261028.py",
+      "bytes": 3142,
+      "sha256": "d92c8499dc2155867a3e6d4b6882a7c2457ab4aac7b36e2311f4cc0290c27177"
+    },
+    "vam2_text_padding_lengths_auditor": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_vam2_text_padding_lengths_20261028.py",
+      "bytes": 2055,
+      "sha256": "3c7b228291c3c4e1bead1a31edf1b4bd1c2fc99a470ec051aa7964ae3aef15f9"
+    },
+    "vam2_text_padding_lengths_report": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_text_padding_lengths_20261028.json",
+      "bytes": 610,
+      "sha256": "5588450a1ce9a921d07af59f6d0a11d3c323ff07fd177c53cc32ee7b19146fd3"
+    },
+    "vam2_trimmed_umt5_equivalence_auditor": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_vam2_trimmed_umt5_equivalence_20261028.py",
+      "bytes": 5413,
+      "sha256": "73130dff49c97be2c02ce62346b315ac7f206a2fb92b54110b30ed460613896f"
+    },
+    "vam2_trimmed_umt5_equivalence_report": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_trimmed_umt5_equivalence_20261028.json",
+      "bytes": 1835,
+      "sha256": "9ed1db7333ee19edc67251224c3e99f8d7bd41d5dfe729bd570da32f1c82ef94"
+    },
+    "vam2_family_text_chunk_precomputer": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/precompute_vam2_family_text_chunks_20261028.py",
+      "bytes": 8557,
+      "sha256": "b3368161ea28eea0f989f99061287cbd81f65f23c92611120dd5b521e81efb3c"
+    },
+    "vam2_family_text_cache_merger": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/merge_vam2_family_text_cache_20261028.py",
+      "bytes": 5108,
+      "sha256": "fbee14d05e6a63436922116ed3d4090b7ac9240b6990b78c1e3fa3bf5798ec71"
+    },
+    "vam2_family_text_cache_merge_waiter": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wait_merge_vam2_family_text_cache_20261028.py",
+      "bytes": 7218,
+      "sha256": "fe28bbf577b31a85c27edc68bebdd8a61bb6ad3a4b2cde2e7534e534234ef749"
+    },
+    "vam2_family_merged_cache_adapter_auditor": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_vam2_merged_cache_adapter_20261028.py",
+      "bytes": 4033,
+      "sha256": "37792ec3d3049ca9d11de28ee3796a10401002abf000c8018ca99355117776e4"
+    },
+    "vam2_cache_adoption_chain_auditor": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_vam2_cache_adoption_chain_20261028.py",
+      "bytes": 4592,
+      "sha256": "672d52f1764bf6fd2a8993d105ef7814dfd6c8cc9d2664528bdbbc0047ceffb7"
+    },
+    "vam2_cache_adoption_chain_report": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_cache_adoption_chain_20261028.json",
+      "bytes": 2845,
+      "sha256": "975c24ee9c0c33c42ebca08d92efac87219d0ccd3bf9e3d93ad662cd6600ddd9"
+    },
+    "vam2_cached_refreeze_stager": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/stage_vam2_cached_refreeze_20261028.py",
+      "bytes": 8985,
+      "sha256": "57b54d7245fd2928be3ad0c56d95c3eda718542dff00928ab50547ad6c959433"
+    },
+    "wam1_exact_slim_identity": {
+      "path": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/wam1_exact_slim_identity_current_host_20261023.json",
+      "bytes": 2089,
+      "sha256": "439498d6a6989f93dfd382854d0c62d40cd9a6f044b0835ba650378609516527"
+    },
+    "wam1_matched_launch_gaps": {
+      "path": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/wam1_matched_launch_gaps_20261028.json",
+      "bytes": 3289,
+      "sha256": "5c83464109de9c6f771c60f7a17d7dae42cf23b909947f496d4bc7f8db86237b"
+    },
+    "seed2_training_manifest": {
+      "path": "/data/vam2_backbone_swap_20261018/experiments/manifests/flow36_seed2_pair_20261022.json",
+      "bytes": 1920,
+      "sha256": "b0fc3748c92740e9e4e710eb8b636a5b5407637f374942436ee94840c70ffb7c"
+    },
+    "seed2_colocated_controller": {
+      "path": "/data/vam2_backbone_swap_20261018/experiments/run_scripts/run_flow36_seed2_colocated_20261028.py",
+      "bytes": 6335,
+      "sha256": "696c5e5c8a2d10faf75bf5e0cb9cb10983fb3d76c07944bc14cd657f53ef2eb2"
+    },
+    "seed2_v6_handoff_controller": {
+      "path": "/data/vam2_backbone_swap_20261018/experiments/run_scripts/run_flow36_seed2_colocated_v6_handoff_20261028.py",
+      "bytes": 11519,
+      "sha256": "35d8986f88e9e2ff23581c930189f15333dab5cbb08c1c83fc69de3327b202ff"
+    },
+    "seed2_v6_handoff_restart_receipt": {
+      "path": "/data/vam2_backbone_swap_20261018/logs/flow36_seed2_pair_20261022/v6_handoff_restart_20261028_1013.json",
+      "bytes": 571,
+      "sha256": "9f1f0bc39d108d0e2229d2ba8a7bdc45517e46a9b6aa198734aa4ad7c044da67"
+    },
+    "vam2_spatial_training_manifest": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/queue/manifest.json",
+      "bytes": 6237,
+      "sha256": "cb96e648440ae349ecd682079fa0b57718279c031f090ab8d12dfb113b6e608a"
+    },
+    "seed0_no_world_v6_controller": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/run_qwen_seed0_none_raster_v6_after_reference_20261028.py",
+      "bytes": 14969,
+      "sha256": "5f437aeac684ad7c333d03f96863c7a20e63f784f20b0abd9770e79c03cca80e"
+    },
+    "seed2_raster_v6_controller": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/run_qwen_seed2_raster_v6_after_training_20261028.py",
+      "bytes": 19614,
+      "sha256": "e14f679c56600743e25da47568f3aafbaf0863e72e20c559c5caf7f7d036b8a4"
+    },
+    "vam2_spatial_training_controller": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/run_vam2_spatial_after_v6_20261028.py",
+      "bytes": 12933,
+      "sha256": "8b46f21ba171a3d2a3894c0c7b3863501bfd820cbf8120679a876d93c2b471ce"
+    },
+    "vam2_spatial_pilot48_controller": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/run_vam2_spatial_pilot48_after_training_20261028.py",
+      "bytes": 20415,
+      "sha256": "6fd66eea436f36cc5789722cf8d5ec7262b6b736f2ad0225b3e54d6a19fa8eb6"
+    },
+    "vam2_spatial_pilot48_manifest": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/pilot48_after_training/manifest.json",
+      "bytes": 2950,
+      "sha256": "67e243418c4540aea4e7c39d762b48e7330b14249205a50039b31d8e21e22d85"
+    },
+    "vam2_spatial_pilot48_accepted_seeds": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/pilot48_after_training/accepted_seed_schedule.json",
+      "bytes": 2021,
+      "sha256": "41ed7065b681aa07c477a4b3984fade64a95c1e3a7ce4f33b90562200220cfc8"
+    },
+    "vam2_spatial_gpu6_early_smoke_controller": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/run_vam2_spatial_gpu6_early_smoke_20261028.py",
+      "bytes": 11783,
+      "sha256": "446b5c952650ea58e94c57c8128973c5f1754f5576a91122cbfb6d57ebbeccb3"
+    },
+    "vam2_spatial_gpu6_early_smoke_manifest": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/gpu6_early_smoke/manifest.json",
+      "bytes": 1334,
+      "sha256": "b5f2c60088eef671183ff61a9270887c3a353eca164539a63d2e1d65e52afc5b"
+    },
+    "vam2_spatial_formal50_controller": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/run_vam2_spatial_formal50_after_pilot_20261028.py",
+      "bytes": 19213,
+      "sha256": "feb007886814c2a32a2679c08503c7ce283777aebe7008a23c08a372b3ba50be"
+    },
+    "vam2_spatial_formal50_manifest": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/formal50_after_pilot/manifest.json",
+      "bytes": 2845,
+      "sha256": "76e4873b7c58933bbeee81a754761e2016b1c228a24d4695c190d5a011448b0c"
+    },
+    "vam2_spatial_eval_adapter": {
+      "path": "/data/vam2_spatial_eval_20261028/starVLA/model/framework/acrosswam2/adapters/vam2.py",
+      "bytes": 13768,
+      "sha256": "de1d3fdd35c713c563d3fd1ad0352dbbeb61c4d7fd3fbe2f4c499f4a43a3688c"
+    }
+  },
+  "volatile_state_snapshots": {
+    "robotwin_v6_postflight": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/formal_audit.json",
+      "status_at_snapshot": "FAIL",
+      "updated_at_utc": "2026-10-29T10:31:20.132860+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_completed_task_pairs": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_completed_task_pairs_20261028.json",
+      "status_at_snapshot": "WAIT_FAILED_TASK_RECOVERY",
+      "updated_at_utc": "2026-10-28T09:39:58.423493+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_paired_seed_recovery": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_v6_paired_seed_auto_recovery_20261028/state.json",
+      "status_at_snapshot": "RECOVERING",
+      "updated_at_utc": null,
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_quarantined_gpu4_wait": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_v6_quarantined_gpu4_worker7_wait_20261028/state.json",
+      "status_at_snapshot": "LAUNCHER_FINISHED",
+      "updated_at_utc": "2026-10-29T11:51:22.608010+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_baseline_gpu4_worker5": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_baseline12_gpu4_worker5_20261028/state.json",
+      "status_at_snapshot": "EXITED",
+      "updated_at_utc": "2026-10-29T08:54:32.405486+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_ensemble_gpu4_worker5": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_ensemble12_gpu4_worker5_20261028/state.json",
+      "status_at_snapshot": "FAILED",
+      "updated_at_utc": "2026-10-29T09:09:37.178286+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_replan_gpu1_worker3": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_replan24_gpu1_worker3_20261028/state.json",
+      "status_at_snapshot": "STOPPED",
+      "updated_at_utc": "2026-10-28T01:05:48.411507+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_baseline_gpu2_worker6": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_baseline12_gpu2_worker6_20261028/state.json",
+      "status_at_snapshot": "RUNNING",
+      "updated_at_utc": "2026-10-29T12:15:37.810814+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_ensemble_gpu3_worker6": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_ensemble12_gpu3_worker6_20261028/state.json",
+      "status_at_snapshot": "EXITED",
+      "updated_at_utc": "2026-10-29T04:49:18.404127+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_replan_gpu5_worker4": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_replan24_gpu5_worker4_20261028/state.json",
+      "status_at_snapshot": "RUNNING",
+      "updated_at_utc": "2026-10-29T12:15:46.057350+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_replan_gpu6_worker5": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_replan24_gpu6_worker5_20261028/state.json",
+      "status_at_snapshot": "STOPPED_RESOURCE_GUARD",
+      "updated_at_utc": "2026-10-28T05:50:17.371268+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "robotwin_v6_baseline_gpu1_worker7": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_aux_baseline12_gpu1_worker7_20261028/state.json",
+      "status_at_snapshot": "EXITED",
+      "updated_at_utc": "2026-10-29T08:27:35.373693+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "seed2_training": {
+      "path": "/data/vam2_backbone_swap_20261018/logs/flow36_seed2_pair_20261022/state.json",
+      "status_at_snapshot": "RUN_FORMAL",
+      "updated_at_utc": null,
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "seed2_v6_handoff": {
+      "path": "/data/vam2_backbone_swap_20261018/logs/flow36_seed2_pair_20261022/v6_handoff_state.json",
+      "status_at_snapshot": "WAIT_OLD_NO_WORLD_CONTROLLER",
+      "updated_at_utc": "2026-10-29T12:15:22.170420+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "seed2_no_world_current_best_audit": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/flow36_seed2_no_world_current_best_audit_20261028.json",
+      "status_at_snapshot": "PASS_CHECKPOINT_AUDIT",
+      "updated_at_utc": null,
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "seed2_evaluation_queue": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_seed2_detflow_raster_v6_20261028/queue/state.json",
+      "status_at_snapshot": "WAIT_TRAINING",
+      "updated_at_utc": "2026-10-28T09:39:24.170071+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "seed0_no_world_v6_queue": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_seed0_none_detflow_raster_v6_20261028/queue/state.json",
+      "status_at_snapshot": "WAIT_REFERENCE",
+      "updated_at_utc": "2026-10-29T12:15:13.700850+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_spatial_training_queue": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/queue/state.json",
+      "status_at_snapshot": "WAIT_QWEN_V6_POSTFLIGHT",
+      "updated_at_utc": "2026-10-28T09:39:59.690388+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_spatial_pilot48_queue": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/pilot48_after_training/state.json",
+      "status_at_snapshot": "WAIT_TRAINING",
+      "updated_at_utc": "2026-10-29T12:15:00.438338+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_spatial_pilot48_result": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/pilot48_after_training/pilot_audit.json",
+      "status_at_snapshot": "NOT_CREATED",
+      "updated_at_utc": null,
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_spatial_gpu6_early_smoke_queue": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/gpu6_early_smoke/state.json",
+      "status_at_snapshot": "WAIT_QWEN_SEED0_ON_0_4_7",
+      "updated_at_utc": "2026-10-29T12:15:10.931123+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_spatial_gpu6_early_smoke_result": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/gpu6_early_smoke/preview_audit.json",
+      "status_at_snapshot": "NOT_CREATED",
+      "updated_at_utc": null,
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_spatial_formal50_queue": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/formal50_after_pilot/state.json",
+      "status_at_snapshot": "WAIT_PILOT",
+      "updated_at_utc": "2026-10-29T12:15:52.568998+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_spatial_formal50_result": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_adapter_family_balanced_seed0_20261028/formal50_after_pilot/formal_audit.json",
+      "status_at_snapshot": "NOT_CREATED",
+      "updated_at_utc": null,
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_text_cache_worker0": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_text_cache_precompute_20261028/worker00_of_04.json",
+      "status_at_snapshot": "PASS_CHUNKS_COMPLETE",
+      "updated_at_utc": "2026-10-28T06:18:25.251905+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_text_cache_worker1": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_text_cache_precompute_20261028/worker01_of_04.json",
+      "status_at_snapshot": "PASS_CHUNKS_COMPLETE",
+      "updated_at_utc": "2026-10-28T06:14:09.600607+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_text_cache_worker2": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_text_cache_precompute_20261028/worker02_of_04.json",
+      "status_at_snapshot": "PASS_CHUNKS_COMPLETE",
+      "updated_at_utc": "2026-10-28T06:12:06.063454+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_text_cache_worker3": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_text_cache_precompute_20261028/worker03_of_04.json",
+      "status_at_snapshot": "PASS_CHUNKS_COMPLETE",
+      "updated_at_utc": "2026-10-28T06:19:12.732703+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    },
+    "vam2_text_cache_merge_waiter": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_spatial_text_cache_precompute_20261028/merge_waiter_state.json",
+      "status_at_snapshot": "PASS_STAGED_NOT_APPLIED",
+      "updated_at_utc": "2026-10-28T06:20:59.728311+00:00",
+      "scope": "State-file snapshot only; inspect host processes and final postflight separately."
+    }
+  },
+  "verified_completed_results": {
+    "libero_three_seed": "PASS source-to-manuscript, embedded-count arithmetic, and recovered 12-file raw episode reanalysis (1200 episodes; exact pairing and 10000-draw bootstrap)",
+    "robotwin_seed0_direct_raster_v4": {
+      "successes": 511,
+      "episodes": 2500,
+      "success_rate": 0.2044
+    },
+    "vam2_flow36_exploratory": {
+      "vam2_successes": 0,
+      "qwen_successes": 16,
+      "episodes_per_arm": 48,
+      "scope": "selected paired task-seed screen only"
+    },
+    "wam1_slim_identity": "Exact local checkpoint and diagnostic repository-loader smoke PASS; original AcrossWAM loader and same-protocol rollout are absent"
+  },
+  "open_acceptance": [
+    "RoboTwin raster-v6 three arms each need 50 tasks x 50 accepted seeds and final independent postflight PASS; replan24 place_bread_skillet seed 100105 is quarantined after nonreproducible expert prefilter replay, so current postflight is FAIL.",
+    "Seed-0 no-world raster-v6 needs its own 50x50 postflight and exact paired comparison.",
+    "Qwen seed-2 no-world and direct-world each need complete 75k training, best exports, and formal 50x50 rollouts.",
+    "VAM2 spatial-adapter smoke, 75k training and closed-loop quality gate remain pending.",
+    "Conditional GPU6 single-card 200-step engineering preview may start only while Qwen seed-0 rollout occupies 0/4/7; it cannot replace the formal four-card smoke/75k.",
+    "VAM2 spatial 24-task x 2-seed exact-key pilot waits for completed training/export; it is exploratory and cannot replace formal 50x50.",
+    "VAM2 spatial formal 50x50 queue waits for a nonzero 48-episode quality signal and all-eight-GPU resource gate; its 2500 episodes and final postflight remain pending.",
+    "WAM1 same-protocol closed-loop and runtime comparisons remain pending.",
+    "LIBERO raw episodes are recovered and reanalyzed; historical checkpoint and simulator asset bytes were not revalidated by that archive.",
+    "End-to-end robot control frequency and human manuscript review remain pending."
+  ],
+  "training_step_observed_in_log": 74631,
+  "note": "Stored hashes bind completed files at this instant; volatile state files and partial episodes are not final results. The manuscript remains an internal draft."
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "robotwin-qwen-vam2-l1-screen-alignment/1",
+  "time": "2026-10-22T01:56:43.655147+08:00",
+  "status": "DESCRIPTIVE_ALIGNMENT_ONLY",
+  "qwen_summary": "/data/vam2_backbone_swap_20261018/logs/qwen_l1_75k_closedloop_screen_20261019/summary.json",
+  "qwen_summary_sha256": "ce924be09bd42905b2ec598f23ad7052686ec48b7955f57c85dfbf15f716ed36",
+  "vam2_summary": "/data/vam2_backbone_swap_20261018/logs/vam2_full75k_closedloop_screen_20261021/summary.json",
+  "vam2_summary_sha256": "b7b94eaca6fac19e02539c87c620c4197ca4722898ba39e4e072a3f3b1a2185b",
+  "task_count": 10,
+  "episodes_each": 20,
+  "shared_task_seed_keys": 19,
+  "qwen_successes_all": 6,
+  "vam2_successes_all": 3,
+  "qwen_successes_shared": 6,
+  "vam2_successes_shared": 3,
+  "qwen_only_successes_shared": 3,
+  "vam2_only_successes_shared": 0,
+  "unmatched_qwen": [
+    {
+      "task": "place_bread_basket",
+      "seed": 100003,
+      "success": false
+    }
+  ],
+  "unmatched_vam2": [
+    {
+      "task": "place_bread_basket",
+      "seed": 100000,
+      "success": false
+    }
+  ],
+  "limits": [
+    "ten selected tasks and two accepted episodes each",
+    "one task-seed key differs",
+    "evaluation source revisions were not frozen as identical",
+    "not a same-version controlled backbone effect or full50 success rate"
+  ]
+}

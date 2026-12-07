@@ -1,0 +1,56 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-pilot-running",
+  "time": "2026-10-22T01:28:13.979175+08:00",
+  "flow12": {
+    "step": 49381,
+    "total": 75000,
+    "log_age_seconds": 0.4
+  },
+  "vam2_flow36_pilot": {
+    "step": 25,
+    "total": 2000,
+    "log_age_seconds": 0.1,
+    "queue_state": "RUNNING"
+  },
+  "gpu7": {
+    "memory_used_mib": 25958,
+    "memory_free_mib": 14484,
+    "utilization_pct": 88
+  },
+  "eval_runs": {
+    "vam2_screen": {
+      "completed_tasks": 10,
+      "in_progress_tasks": 0,
+      "failed_tasks": 0,
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/.task_scheduler.json",
+      "successes": 3,
+      "episodes": 20
+    },
+    "vam2_coverage": {
+      "completed_tasks": 8,
+      "in_progress_tasks": 1,
+      "failed_tasks": 0,
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json"
+    },
+    "qwen_direct_coverage": {
+      "completed_tasks": 18,
+      "in_progress_tasks": 1,
+      "failed_tasks": 0,
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json"
+    },
+    "qwen_none_coverage": {
+      "completed_tasks": 12,
+      "in_progress_tasks": 1,
+      "failed_tasks": 0,
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json"
+    }
+  },
+  "efficiency": {
+    "status": "COMPLETE",
+    "audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/robotwin_deployment_efficiency_audit_20261022.json"
+  },
+  "qwen_formal50x50": "WAIT_COVERAGE",
+  "flow12_screen": "WAIT_TRAINING",
+  "seed1_pair": "WAIT_SEED0_QUEUE",
+  "note": "VAM2 10x2 is descriptive; VAM2 Flow36 pilot has actual training steps but no checkpoint or closed-loop result yet."
+}

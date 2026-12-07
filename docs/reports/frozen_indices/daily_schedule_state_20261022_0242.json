@@ -1,0 +1,46 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-flow12-best52000",
+  "time": "2026-10-22T02:41:36.039241+08:00",
+  "flow12": {
+    "step": 52547,
+    "total": 75000,
+    "log_age_s": 0.0,
+    "queue_status": "RUN_FORMAL",
+    "best_step": 52000,
+    "best_val_action_mse": 0.00249629423152429,
+    "best_audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/flow12_75k_best_step52000_20261022.json"
+  },
+  "coverage": {
+    "qwen_direct": {
+      "completed": 32,
+      "in_progress": 1,
+      "pending": 17,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:41:35"
+    },
+    "qwen_none": {
+      "completed": 26,
+      "in_progress": 1,
+      "pending": 23,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:40:50"
+    },
+    "vam2": {
+      "completed": 19,
+      "in_progress": 2,
+      "pending": 29,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:41:17"
+    }
+  },
+  "qwen_formal": "WAIT_COVERAGE",
+  "vam2_flow36_full75k": {
+    "queue_status": "WAIT_HIGHER_PRIORITY",
+    "controller_pid": 2780263,
+    "controller_live": true,
+    "trainer_started": false
+  },
+  "wam1_baseline_asset_status": "MISSING_LOCAL_ASSET",
+  "wam1_asset_audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/wam1_baseline_asset_availability_20261022.json",
+  "note": "Flow12 best is open-loop validation only; no formal 50x50 success result or WAM1 same-protocol baseline."
+}

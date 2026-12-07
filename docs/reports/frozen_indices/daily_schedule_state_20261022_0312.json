@@ -1,0 +1,98 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-vam2-paired-queue",
+  "time": "2026-10-22T03:12:13.914963+08:00",
+  "flow12": {
+    "step": 53889,
+    "total_steps": 75000,
+    "log_age_s": 0.7
+  },
+  "coverage": {
+    "qwen_direct": {
+      "completed": 39,
+      "in_progress": 1,
+      "pending": 10,
+      "failed": 0
+    },
+    "qwen_none": {
+      "completed": 33,
+      "in_progress": 1,
+      "pending": 16,
+      "failed": 0
+    },
+    "vam2_l1": {
+      "completed": 27,
+      "in_progress": 2,
+      "pending": 21,
+      "failed": 0
+    }
+  },
+  "queues": {
+    "qwen_formal": {
+      "status": "WAIT_COVERAGE",
+      "handle": {
+        "pid": 2813522,
+        "live": true
+      }
+    },
+    "vam2_flow36_75k": {
+      "status": "WAIT_HIGHER_PRIORITY",
+      "handle": {
+        "pid": 2816616,
+        "live": true
+      }
+    },
+    "overlay_bridge_fix": {
+      "status": "WAIT_COVERAGE",
+      "handle": {
+        "pid": 2834603,
+        "live": true
+      }
+    },
+    "vam2_flow36_paired_50x50": {
+      "status": "WAIT_DEPENDENCIES",
+      "handle": {
+        "pid": 2838150,
+        "live": true
+      }
+    }
+  },
+  "gpu": {
+    "0": {
+      "used_mib": 4896,
+      "util_pct": 31
+    },
+    "1": {
+      "used_mib": 16907,
+      "util_pct": 91
+    },
+    "2": {
+      "used_mib": 16933,
+      "util_pct": 100
+    },
+    "3": {
+      "used_mib": 16949,
+      "util_pct": 100
+    },
+    "4": {
+      "used_mib": 9023,
+      "util_pct": 36
+    },
+    "5": {
+      "used_mib": 16905,
+      "util_pct": 100
+    },
+    "6": {
+      "used_mib": 31759,
+      "util_pct": 50
+    },
+    "7": {
+      "used_mib": 31971,
+      "util_pct": 32
+    }
+  },
+  "free_gib": {
+    "models": 120.0,
+    "independent": 1088.7
+  },
+  "note": "VAM2 paired eval and post-coverage repair are waiting controllers; no new trainer or formal VAM2 evaluator was started."
+}

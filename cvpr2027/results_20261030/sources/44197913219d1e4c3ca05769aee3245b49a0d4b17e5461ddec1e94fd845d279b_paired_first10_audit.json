@@ -1,0 +1,260 @@
+{
+  "status": "PASS",
+  "tasks": [
+    {
+      "task": "grab_roller",
+      "seeds": [
+        100000,
+        100001,
+        100002,
+        100004,
+        100006,
+        100007,
+        100008,
+        100009,
+        100011,
+        100012
+      ],
+      "original_replan12_successes": 3,
+      "repeat_replan12_successes": 8,
+      "pilot_replan4_successes": 3,
+      "original_summary_sha256": "2d9c99d40ba9dcd5c78c91792b542144aa0bd4b0d9b30275bc3edfe509ec804f",
+      "repeat_summary_sha256": "ad2e91d03cf7bd2fd2de37344d24b963987c33965278f9c9f680ab33f9cea767",
+      "pilot_summary_sha256": "1f1d8b8d79bbf240634657bbdd6cb79f8d579c13506df98cf3b63c8430ee4e13",
+      "paired_outcomes": [
+        {
+          "seed": 100000,
+          "original_replan12": true,
+          "repeat_replan12": true,
+          "replan4": true
+        },
+        {
+          "seed": 100001,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": false
+        },
+        {
+          "seed": 100002,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": true
+        },
+        {
+          "seed": 100004,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": true
+        },
+        {
+          "seed": 100006,
+          "original_replan12": false,
+          "repeat_replan12": false,
+          "replan4": false
+        },
+        {
+          "seed": 100007,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": false
+        },
+        {
+          "seed": 100008,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": false
+        },
+        {
+          "seed": 100009,
+          "original_replan12": true,
+          "repeat_replan12": true,
+          "replan4": false
+        },
+        {
+          "seed": 100011,
+          "original_replan12": false,
+          "repeat_replan12": false,
+          "replan4": false
+        },
+        {
+          "seed": 100012,
+          "original_replan12": true,
+          "repeat_replan12": true,
+          "replan4": false
+        }
+      ]
+    },
+    {
+      "task": "beat_block_hammer",
+      "seeds": [
+        100001,
+        100002,
+        100003,
+        100004,
+        100005,
+        100006,
+        100010,
+        100011,
+        100012,
+        100013
+      ],
+      "original_replan12_successes": 0,
+      "repeat_replan12_successes": 6,
+      "pilot_replan4_successes": 3,
+      "original_summary_sha256": "9055c5241faf4c0ac76531bef5baa0b1fe2af16d247c141aab896f59ca102f3a",
+      "repeat_summary_sha256": "dec38c5cd8e0e2a44de8348c42d55f303e07a9f44162e70bdea82d3c9d52b610",
+      "pilot_summary_sha256": "285315fb2ffd627dc9bfcf72a4c948cd8e3e2edc98ee1c2d7f0fa261f8da639f",
+      "paired_outcomes": [
+        {
+          "seed": 100001,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": true
+        },
+        {
+          "seed": 100002,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": false
+        },
+        {
+          "seed": 100003,
+          "original_replan12": false,
+          "repeat_replan12": false,
+          "replan4": false
+        },
+        {
+          "seed": 100004,
+          "original_replan12": false,
+          "repeat_replan12": false,
+          "replan4": false
+        },
+        {
+          "seed": 100005,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": true
+        },
+        {
+          "seed": 100006,
+          "original_replan12": false,
+          "repeat_replan12": false,
+          "replan4": false
+        },
+        {
+          "seed": 100010,
+          "original_replan12": false,
+          "repeat_replan12": false,
+          "replan4": false
+        },
+        {
+          "seed": 100011,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": false
+        },
+        {
+          "seed": 100012,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": false
+        },
+        {
+          "seed": 100013,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": true
+        }
+      ]
+    },
+    {
+      "task": "place_object_stand",
+      "seeds": [
+        100001,
+        100002,
+        100003,
+        100004,
+        100005,
+        100006,
+        100007,
+        100008,
+        100009,
+        100010
+      ],
+      "original_replan12_successes": 4,
+      "repeat_replan12_successes": 8,
+      "pilot_replan4_successes": 6,
+      "original_summary_sha256": "d51ca341a23fc4a349286a587ea27515de41df2376444193a2c115c494781751",
+      "repeat_summary_sha256": "7f5da4e0f5d42dac197bcf3f391fcdba7b00c8292948cd87cf72bb99056cb1f7",
+      "pilot_summary_sha256": "c2418a026f567e2aceb73df3e71c6cc24441c2192e941cf2d884e7168e7adca3",
+      "paired_outcomes": [
+        {
+          "seed": 100001,
+          "original_replan12": true,
+          "repeat_replan12": true,
+          "replan4": true
+        },
+        {
+          "seed": 100002,
+          "original_replan12": false,
+          "repeat_replan12": false,
+          "replan4": false
+        },
+        {
+          "seed": 100003,
+          "original_replan12": false,
+          "repeat_replan12": false,
+          "replan4": false
+        },
+        {
+          "seed": 100004,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": true
+        },
+        {
+          "seed": 100005,
+          "original_replan12": true,
+          "repeat_replan12": true,
+          "replan4": true
+        },
+        {
+          "seed": 100006,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": false
+        },
+        {
+          "seed": 100007,
+          "original_replan12": true,
+          "repeat_replan12": true,
+          "replan4": true
+        },
+        {
+          "seed": 100008,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": false
+        },
+        {
+          "seed": 100009,
+          "original_replan12": false,
+          "repeat_replan12": true,
+          "replan4": true
+        },
+        {
+          "seed": 100010,
+          "original_replan12": true,
+          "repeat_replan12": true,
+          "replan4": true
+        }
+      ]
+    }
+  ],
+  "pending_tasks": [],
+  "schedule_sha256": "715ec352664e186958d1faa9be91bee1de07ede2f26a355d8633b94ece3c436b",
+  "protocol": "RoboTwin demo_randomized, same checkpoint and first ten accepted seeds per task; replan 4 versus a concurrent replan-12 repeat, with the original formal replan-12 result recorded separately. Exploratory three-task diagnostic, not a full 50x50 estimate.",
+  "original_replan12_successes": 7,
+  "repeat_replan12_successes": 22,
+  "pilot_successes": 12
+}

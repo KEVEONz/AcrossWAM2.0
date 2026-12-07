@@ -81,6 +81,32 @@ def test_retry_budget_survives_reclaim_and_worker_restart(tmp_path):
     assert partial.read_bytes() == preserved
 
 
+def test_retry_epoch_is_explicit_and_does_not_recount_old_renderer_failures(tmp_path):
+    runner.initialize_task_scheduler(tmp_path, ['stalled_task'])
+    for _ in range(3):
+        runner.record_infrastructure_failure(tmp_path, {
+            'task_name': 'stalled_task', 'kind': 'infrastructure_failure',
+            'retry_epoch': 0, 'policy_outcome_recorded': False,
+        })
+    assert runner.infrastructure_failure_counts(tmp_path, retry_epoch=0) == {'stalled_task': 3}
+    assert runner.infrastructure_failure_counts(tmp_path, retry_epoch=1) == {}
+    with runner.locked_task_scheduler_state(tmp_path) as scheduler:
+        scheduler['infrastructure_retry_epoch'] = 1
+        scheduler['failed']['stalled_task'] = {'status': 'failed', 'exit_code': 75}
+        scheduler['pending'] = ['stalled_task']
+    assert runner.claim_next_task(
+        tmp_path, worker_index=9, lease_timeout_sec=600,
+        preferred_tasks=['stalled_task'], max_infrastructure_attempts=3,
+    ) == 'stalled_task'
+
+
+def test_renderer_isolation_probe_fails_closed(monkeypatch):
+    monkeypatch.setattr(runner.subprocess, 'run', lambda *args, **kwargs: Namespace(returncode=1))
+    assert runner.renderer_isolation_available() is False
+    monkeypatch.setattr(runner.subprocess, 'run', lambda *args, **kwargs: Namespace(returncode=0))
+    assert runner.renderer_isolation_available() is True
+
+
 def test_corrupt_infrastructure_log_cannot_reset_retry_budget(tmp_path):
     runner.initialize_task_scheduler(tmp_path, ['stalled_task'])
     (tmp_path / 'infrastructure_events.jsonl').write_text('{truncated event\n')

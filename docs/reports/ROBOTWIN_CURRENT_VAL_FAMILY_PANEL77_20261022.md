@@ -1,0 +1,9 @@
+# 当前RoboTwin留出集的39任务族诊断面板（2026-10-22 18:19）
+
+[只读CPU审计脚本](/data/vam2_backbone_swap_20261018/tools/acrosswam2/audit_current_val_family_panel77_20261022.py)从已冻结的[未来100窗口候选](/data/vam2_family_balanced_shadow_20261022/manifests/robotwin_merged_family_panel100_seed20261022.json)中**仅保留原RoboTwin验证划分已有的episode**，逐项对照现行split、episode长度、数据parquet、VAM2动作统计及上游512条适配clip索引。[机器结果](/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/robotwin_current_val_family_panel77_hold_20261022.json)为`PASS_CPU_AUDIT`：77个不同留出episode各取一处36步窗口，覆盖推定39/50个任务族；38族各2个窗口，`place_fan`只有1个；77窗口均无episode末尾动作填充、均未被512条上游VAM2适配clip使用。任务族身份依赖此前的数据块和指令模板重建，不是官方逐episode标签；“留出”指episode，不代表指令全文未在训练集中出现。
+
+同一现行VAM2动作统计下，“保持当前末端位姿”在77窗口上的动作空间MSE为**全36步0.06547362、前12步0.01427989**；按39族等权的全36步MSE为**0.06473329**。任务族平均基线差异很大，例如`open_microwave`为`0.00027294`、`pick_dual_bottles`为`0.19456857`；它们各只含两个窗口，不能据此推断任务难度或模型成功率。[现行best选择用的固定80窗口基线](/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/robotwin_vam2_flow36_fixed80_hold_pose_20261022.json)为`0.04644964`，而本面板的0.06547362约高**41.0%**。两组不仅任务族权重不同，也选择了不同episode/step，不能把该差值归因于某单一因素。
+
+**原80窗口内的权重分解。** [可重跑CPU逐族审计](/data/vam2_backbone_swap_20261018/tools/acrosswam2/audit_fixed80_hold_family_contributions_20261022.py)逐行核对原面板与保持位姿误差、冻结split和先前50族映射；[机器回执](/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/robotwin_vam2_fixed80_hold_family_contributions_20261022.json)重建原窗口平均`0.04644964`，对其已覆盖的19族先各取均值再等权为`0.04762554`。采样最多的`stack_bowls_three`、`stack_blocks_three`、`open_microwave`、`blocks_ranking_size`共42/80窗口，贡献全部**保持位姿**平方误差的48.4%。在原19族内部重加权只使这项简单基线上升约2.5%；77窗口的更大差异同时涉及新增20族及不同episode/step，**不能拆成已识别的单一因果来源**，更不是模型逐族误差证据。
+
+**使用边界。** 本次只运行CPU数据与简单基线，没有在77窗口上运行VAM2或Qwen模型；不能把当前Flow36固定80窗口模型MSE`0.04226029`与本面板保持位姿MSE相减或相除。当前75k训练的best选择仍按原80窗口规则，不回溯改动。若未来有安全GPU窗口，可对**同77窗口**计算模型逐任务、前12步与全36步误差，作为诊断；VAM2质量门仍须同seed完整50×50闭环和失败轨迹。原划分缺11个任务族，完整任务覆盖最终只能由正式闭环提供。

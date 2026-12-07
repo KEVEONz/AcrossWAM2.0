@@ -1,0 +1,30 @@
+{
+  "schema": "vam2-flow36-full75k-early-validation/1",
+  "status": "STEP500_VERIFIED",
+  "time": "2026-10-22T13:29:54.621371+08:00",
+  "run": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_full75k_20261022/after_formal_20261022+robotwin_vam2_multiview_flow36_full75k_s0",
+  "step": 500,
+  "config_sha256": "a14d5f36d4956be04f57c34871c387f2f2cadaf17f05d3ab32161a8d929cfc55",
+  "trainer_sha256": "4d17f30150fd2a75bbd211e1cb2db1193b2c06e2a7e5a86f00f11fdc9a29f774",
+  "queue_preflight_sha256": "ccd6622f17592d4806a5c72236a9459694b64021551304066e967cab46bc6c2a",
+  "run_config_sha256": "0ba66c1fe23646fe0586bdede14dd342229bcd81d76ed7378b1d6a48127f29d5",
+  "summary_jsonl_sha256_at_audit": "00e24030cb4d8d96f7fc36186786a3eb8ddd62b13f7ad3b7f63aa82e751b9203",
+  "val_action_mse": 0.10145322336918777,
+  "val_action_l1": 0.2253528712524308,
+  "rmse_model_space": 0.31851722617338574,
+  "best_checkpoint_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_full75k_20261022/after_formal_20261022+robotwin_vam2_multiview_flow36_full75k_s0/checkpoints/best_step_500",
+  "best_model_sha256": "315703a4e257acf5aca65b49e05c6a4ee4e772d8415bd5be6e3a08460ce84a67",
+  "checkpoint_complete_marker": {
+    "complete": true,
+    "kind": "best",
+    "step": 500
+  },
+  "resumable_state_files": [
+    "model.safetensors",
+    "optimizer.bin",
+    "custom_checkpoint_0.pkl",
+    "random_states_0.pkl"
+  ],
+  "queue_status_at_audit": "RUNNING_EARLY",
+  "interpretation": "First open-loop validation and full resume-state identity only; not a RoboTwin closed-loop success rate or a quality-pass threshold."
+}

@@ -127,6 +127,20 @@ def terminate_process(proc: subprocess.Popen | None) -> None:
         pass
 
 
+def renderer_isolation_available() -> bool:
+    """Return whether this host can create the private mount namespace we use."""
+    try:
+        probe = subprocess.run(
+            ["unshare", "--mount", "--propagation", "private", "true"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return probe.returncode == 0
+
+
 def build_bridge_command(
     *,
     ckpt_path: str,
@@ -250,6 +264,10 @@ def _normalize_scheduler_state(payload: Any) -> dict[str, Any]:
         "in_progress": {str(task): dict(info) for task, info in in_progress.items() if str(task).strip()},
         "completed": {str(task): dict(info) for task, info in completed.items() if str(task).strip()},
         "failed": {str(task): dict(info) for task, info in failed.items() if str(task).strip()},
+        # An explicit recovery epoch lets a renderer fix receive a fresh,
+        # auditable retry budget without rewriting or discounting the original
+        # infrastructure history.
+        "infrastructure_retry_epoch": max(0, int(payload.get("infrastructure_retry_epoch", 0))),
         "updated_at": str(payload.get("updated_at", "")),
     }
 
@@ -291,6 +309,7 @@ def initialize_task_scheduler(run_dir: str | os.PathLike[str], scheduled_tasks: 
                 "in_progress": {},
                 "completed": {},
                 "failed": {},
+                "infrastructure_retry_epoch": 0,
             }
         )
 
@@ -319,8 +338,17 @@ def _is_task_completed(
     ).status == "completed"
 
 
-def infrastructure_failure_counts(run_dir: str | os.PathLike[str]) -> dict[str, int]:
-    """Keep retry budgets across claims and worker restarts, using the audit log."""
+def infrastructure_failure_counts(
+    run_dir: str | os.PathLike[str],
+    *,
+    retry_epoch: int | None = None,
+) -> dict[str, int]:
+    """Keep retry budgets across claims and worker restarts.
+
+    Old events have no epoch and belong to epoch zero.  A deliberate recovery
+    epoch can therefore retry a task after a renderer fix while retaining the
+    complete historical event log.
+    """
     counts: dict[str, int] = {}
     try:
         events = (Path(run_dir) / "infrastructure_events.jsonl").open(encoding="utf-8")
@@ -340,6 +368,8 @@ def infrastructure_failure_counts(run_dir: str | os.PathLike[str]) -> dict[str, 
                 task_name = event["task_name"]
                 if not isinstance(task_name, str) or not task_name.strip():
                     raise ValueError("missing task name")
+                if retry_epoch is not None and int(event.get("retry_epoch", 0)) != int(retry_epoch):
+                    continue
             except (ValueError, KeyError) as exc:
                 raise ValueError(f"Cannot audit retry budget: event line {line_number}") from exc
             counts[task_name] = counts.get(task_name, 0) + 1
@@ -352,6 +382,11 @@ def record_infrastructure_failure(run_dir: str | os.PathLike[str], event: dict) 
         events.write(json.dumps(event, sort_keys=True) + "\n")
         events.flush()
         os.fsync(events.fileno())
+
+
+def current_infrastructure_retry_epoch(run_dir: str | os.PathLike[str]) -> int:
+    with locked_task_scheduler_state(run_dir) as state:
+        return int(state.get("infrastructure_retry_epoch", 0))
 
 
 def claim_next_task(
@@ -388,8 +423,10 @@ def claim_next_task(
         if reclaimed_tasks:
             state["pending"] = _prepend_unique_tasks(state["pending"], reclaimed_tasks)
 
+        retry_epoch = int(state.get("infrastructure_retry_epoch", 0))
+        failures: dict[str, int] = {}
         if max_infrastructure_attempts is not None:
-            failures = infrastructure_failure_counts(run_dir)
+            failures = infrastructure_failure_counts(run_dir, retry_epoch=retry_epoch)
             scope = preferred_tasks if preferred_tasks is not None else list(state["pending"])
             for task_name in scope:
                 if (task_name in state["in_progress"]
@@ -638,11 +675,20 @@ def worker_main(args: argparse.Namespace) -> int:
     failure_counts: dict[str, int] = {}
     max_retries = max(0, int(os.getenv("ROBOTWIN_INFRA_RETRIES", "2")))
     max_attempts = max_retries + 1
+    isolate_render_device = normalize_bool_env(
+        os.getenv("ROBOTWIN_ISOLATE_RENDER_DEVICE"), default=True
+    )
+    if isolate_render_device and not renderer_isolation_available():
+        raise RuntimeError(
+            "ROBOTWIN_ISOLATE_RENDER_DEVICE=1 requires unshare mount-namespace support; "
+            "refusing to run a native renderer without the isolation guard"
+        )
     preferred_tasks = os.getenv('ROBOTWIN_RECOVERY_TASKS', '').split() or None
     retry_task = None
     try:
         install_interrupt_handlers()
-        failure_counts = infrastructure_failure_counts(run_dir)
+        retry_epoch = current_infrastructure_retry_epoch(run_dir)
+        failure_counts = infrastructure_failure_counts(run_dir, retry_epoch=retry_epoch)
         if port != requested_port:
             log_line(
                 worker_log,
@@ -674,7 +720,8 @@ def worker_main(args: argparse.Namespace) -> int:
                     log_line(worker_log, f"worker={worker_index} finished claimed_tasks={len(claimed_tasks)}")
                 return status
 
-            failure_counts = infrastructure_failure_counts(run_dir)
+            retry_epoch = current_infrastructure_retry_epoch(run_dir)
+            failure_counts = infrastructure_failure_counts(run_dir, retry_epoch=retry_epoch)
             claimed_tasks.append(current_task_name)
             tasks_file.write_text("\n".join(claimed_tasks) + "\n", encoding="utf-8")
 
@@ -727,7 +774,7 @@ def worker_main(args: argparse.Namespace) -> int:
                 current_task_proc = subprocess.Popen(
                     (["unshare", "--mount", "--propagation", "private", "bash",
                       str(STARVLA_ROOT / "experiments/run_scripts/robotwin_bridge_device_isolation.sh"), str(gpu_id)]
-                     if normalize_bool_env(os.getenv("ROBOTWIN_ISOLATE_RENDER_DEVICE"), default=False) else []) + build_bridge_command(
+                     if isolate_render_device else []) + build_bridge_command(
                         ckpt_path=ckpt_path,
                         task_name=current_task_name,
                         task_config=task_config,
@@ -753,7 +800,7 @@ def worker_main(args: argparse.Namespace) -> int:
                     return_code = 75
                 if return_code != 0:
                     infra_error = infra_error or f"bridge_exit={return_code}"
-                    event = {"task_name": current_task_name, "worker_index": worker_index, "kind": "infrastructure_failure", "reason": infra_error, "attempt": failure_counts.get(current_task_name, 0), "max_infrastructure_attempts": max_attempts, "updated_at": datetime.now().isoformat(), "policy_outcome_recorded": False}
+                    event = {"task_name": current_task_name, "worker_index": worker_index, "kind": "infrastructure_failure", "reason": infra_error, "attempt": failure_counts.get(current_task_name, 0), "max_infrastructure_attempts": max_attempts, "retry_epoch": retry_epoch, "updated_at": datetime.now().isoformat(), "policy_outcome_recorded": False}
                     record_infrastructure_failure(run_dir, event)
                     failure_counts[current_task_name] = failure_counts.get(current_task_name, 0) + 1
                     log_line(worker_log, json.dumps(event, sort_keys=True))
@@ -885,6 +932,9 @@ def master_main(args: argparse.Namespace) -> int:
             "save_video": str(os.getenv("ROBOTWIN_SAVE_VIDEO", "0")).strip().lower() in {"1", "true", "yes", "on"},
             "task_heartbeat_sec": resolve_task_scheduler_heartbeat_sec(),
             "task_lease_timeout_sec": resolve_task_scheduler_lease_timeout_sec(resolve_task_scheduler_heartbeat_sec()),
+            "render_device_isolation_requested": normalize_bool_env(
+                os.getenv("ROBOTWIN_ISOLATE_RENDER_DEVICE"), default=True
+            ),
         },
     )
 

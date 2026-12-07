@@ -1,0 +1,85 @@
+{
+  "arms": [
+    {
+      "action_shape": [
+        1,
+        36,
+        16
+      ],
+      "arm": "qwen_flow36_direct",
+      "checkpoint_sha256": "6b6b5f2c6b7ec2643d5b5f44fcac13fca323107469fb5635612291998458dea3",
+      "file": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/efficiency_20261022/qwen_flow36_direct_runtime.json",
+      "file_sha256": "1c793076192f07e25fe9e91e482eedc5e5a2c453ba898dffc0bace9e6df61598",
+      "inference_peak_allocated_gib": 1.7639579772949219,
+      "p50_ms": 94.42904032766819,
+      "p95_ms": 96.48769875057042
+    },
+    {
+      "action_shape": [
+        1,
+        36,
+        16
+      ],
+      "arm": "qwen_flow36_none",
+      "checkpoint_sha256": "1565ade6ee18ab31608dc5c9f488c455408f9917dc6571a3b45cf32990411f3d",
+      "file": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/efficiency_20261022/qwen_flow36_none_runtime.json",
+      "file_sha256": "09f1ead823653b3f4f0c9585f9c961aeef1bce089ee0e52998738e4af295d57d",
+      "inference_peak_allocated_gib": 1.7248945236206055,
+      "p50_ms": 88.6220708489418,
+      "p95_ms": 91.30098768509924
+    },
+    {
+      "action_shape": [
+        1,
+        36,
+        16
+      ],
+      "arm": "qwen_l1h36_none",
+      "checkpoint_sha256": "e2a3a2a440545d4597c45cd416814aeaeee02176ff77b6b02763063b83feefcc",
+      "file": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/efficiency_20261022/qwen_l1h36_none_runtime.json",
+      "file_sha256": "177669d59bf87d71b14f1e4f37b7c6bc7d88096e0f629a1c125d7c067121d240",
+      "inference_peak_allocated_gib": 1.7243871688842773,
+      "p50_ms": 78.57845397666097,
+      "p95_ms": 84.3441086821258
+    },
+    {
+      "action_shape": [
+        1,
+        12,
+        16
+      ],
+      "arm": "qwen_l1h12_none",
+      "checkpoint_sha256": "f6dfb434e0d499c80c76f712c1eff8d69e1c93352e585b845fb2db6837dfe204",
+      "file": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/efficiency_20261022/qwen_l1h12_none_runtime.json",
+      "file_sha256": "e139bf9f94f6c9bc57c5aa5b2482d268c6a3ba18e0a605df128f679f6d783a00",
+      "inference_peak_allocated_gib": 1.7243642807006836,
+      "p50_ms": 76.17229409515858,
+      "p95_ms": 77.69434060901403
+    },
+    {
+      "action_shape": [
+        1,
+        36,
+        16
+      ],
+      "arm": "vam2_multiview_full",
+      "checkpoint_sha256": "dcc183d5dcba954c21fefec2aab9ee40127b6d12beca397e3c5f4265e8dbc5fc",
+      "file": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/efficiency_20261022/vam2_multiview_full_runtime.json",
+      "file_sha256": "6bd237e6ad7bf5dad18ed09fbe89fb65c03f839991daa52b7c1fcbbed0ae9be3",
+      "inference_peak_allocated_gib": 12.958300113677979,
+      "p50_ms": 274.7865878045559,
+      "p95_ms": 278.6539461929351
+    }
+  ],
+  "dtype": "bfloat16",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "input_sha256": "8d193c1817fb5282aa23142dc87e695ec3bdd21ff89e78f043a8deb042d5bdb1",
+  "measured_calls": 20,
+  "physical_gpu": 7,
+  "replan_interval_ms": 400,
+  "schema": "robotwin-efficiency-audit/1",
+  "scope": "warm policy query on one fixed real observation; excludes end-to-end loop",
+  "status": "PASS",
+  "time": "2026-10-22T01:27:02.475207+08:00",
+  "warmup_calls": 3
+}

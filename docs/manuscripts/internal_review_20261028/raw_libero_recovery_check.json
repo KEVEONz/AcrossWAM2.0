@@ -1,0 +1,13 @@
+{
+  "schema": "acrosswam2-libero-raw-recovery-check/1",
+  "checked_at_utc": "2026-10-28T00:34:16.129880+00:00",
+  "aggregation_path": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/mature_gpu567_libero10_multiseed_aggregation_s012_verified.json",
+  "search_root": "/data",
+  "filename_pattern": "episodes.jsonl",
+  "candidate_count": 56,
+  "expected_count": 12,
+  "exact_sha256_matches": [],
+  "historical_mount_available": false,
+  "status": "MISSING_PRIMARY_EPISODES",
+  "scope": "Exact filename and SHA-256 search over visible /data files; does not rule out renamed or external copies"
+}

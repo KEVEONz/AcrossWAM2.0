@@ -1,0 +1,32 @@
+{
+  "schema": "wam1-user-checkpoint-slim-derivation/1",
+  "time": "2026-10-22T20:00:00+08:00",
+  "status": "STRUCTURE_MATCHES_HISTORICAL_EXPORT_BUT_BYTES_DIFFER",
+  "source": {
+    "path": "/data/models/AcrossWAM2.0/pytorch_model.pt",
+    "bytes": 5830028553,
+    "sha256": "d90db7dea84c0fd75d026a54af5b8853e99d53116d04f1fb7e53ebebdd862a40",
+    "state_dict_tensors": 2117,
+    "unique_storage_count": 1399,
+    "policy_backend_elements": 1883794848,
+    "duplicate_alias_keys": 718,
+    "training_only_lam_keys": 321
+  },
+  "derivation": {
+    "rules_source": "/data/models/AcrossWAM2.0/tools/export_deploy_checkpoint.py",
+    "rules": "Drop policy_backend.lam.encoder, policy_backend.lam.state_decoder, policy_backend.lam.vq, policy_action_head and policy_vlm_adapter; clone and torch.save remaining keys in original order.",
+    "kept_keys": 1078,
+    "kept_elements": 1472646976,
+    "fastpath_torch_version": "2.6.0+cu124",
+    "default_torch_version": "2.4.0",
+    "both_serializations_same_sha256": true,
+    "candidate_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_full_to_slim_identity_fastpath_20261022/final_model/pytorch_model.pt",
+    "candidate_bytes": 4184989936,
+    "candidate_sha256": "3896921cfc4b0034fa461a4d3a03d42a3a7dbcdcd47b28eaf227f1aa4a10ef72",
+    "historical_wam1_slim_bytes": 4184989936,
+    "historical_wam1_slim_sha256": "02978af5846a4205939b9e37655b42968e90e58c13ae4d98e3bcac5549073578",
+    "historical_byte_identity": false,
+    "source_to_candidate_tensor_verifier": "PASS: 1078/1078 kept bitwise-equal; 321 training-only keys dropped; 718 aliases map bitwise-identically to retained tensors; no unexplained keys"
+  },
+  "boundary": "Architecture, counts and exported file size match the historical LaWAM slimming recipe, and the derived candidate preserves this supplied source's inference tensors. The candidate has a different SHA-256 from the historically frozen LIBERO WAM1 slim checkpoint. Without source-run provenance, original config/statistics and compatible loader, it is not the approved WAM1 product baseline; no historical model or simulator success-rate identity is claimed."
+}

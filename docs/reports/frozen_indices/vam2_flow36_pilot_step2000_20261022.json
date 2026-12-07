@@ -1,0 +1,27 @@
+{
+  "schema": "vam2-flow36-pilot-validation/2",
+  "status": "STEP2000_VERIFIED",
+  "time": "2026-10-22T02:22:03.103688+08:00",
+  "run": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_pilot_20261022/pilot2k_20261022+robotwin_vam2_multiview_flow36_pilot2k_s0",
+  "config_sha256": "a08a825c99fa1d27c728e9d21fb55835890b8ba549fdfcf9dccb6597fd8691a2",
+  "step": 2000,
+  "val_action_mse": 0.05498284575943318,
+  "val_action_l1": 0.13384813678761323,
+  "rmse_normalized_action": 0.23448421217521911,
+  "previous_validation_step": 1500,
+  "previous_val_action_mse": 0.06022848844942119,
+  "mse_delta_from_previous": -0.005245642689988013,
+  "periodic_checkpoint": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_pilot_20261022/pilot2k_20261022+robotwin_vam2_multiview_flow36_pilot2k_s0/checkpoints/steps_2000/model.safetensors",
+  "periodic_checkpoint_sha256": "37b9d7829b3dc366dfbbd1350c1d0a2154238f50f34a40c29d69b92b694ac5f8",
+  "periodic_complete_marker": {
+    "complete": true,
+    "kind": "periodic",
+    "step": 2000
+  },
+  "best_step_at_audit": 2000,
+  "best_val_action_mse_at_audit": 0.05498284575943318,
+  "best_checkpoint": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_pilot_20261022/pilot2k_20261022+robotwin_vam2_multiview_flow36_pilot2k_s0/checkpoints/best_step_2000/model.safetensors",
+  "best_checkpoint_sha256": "37b9d7829b3dc366dfbbd1350c1d0a2154238f50f34a40c29d69b92b694ac5f8",
+  "summary_jsonl_sha256_at_audit": "b78d564ee462030fec92b8e4836d4c03e0b1d891a780073b31ce84de1ac61919",
+  "interpretation": "Open-loop normalized-action fit only; not a RoboTwin success rate."
+}

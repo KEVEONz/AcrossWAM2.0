@@ -1,0 +1,145 @@
+{
+  "gpu": [
+    {
+      "index": 0,
+      "memory_used_mib": 10659,
+      "pci_bus_id": "00000000:3D:00.0",
+      "utilization_percent": 46
+    },
+    {
+      "index": 1,
+      "memory_used_mib": 16923,
+      "pci_bus_id": "00000000:3E:00.0",
+      "utilization_percent": 100
+    },
+    {
+      "index": 2,
+      "memory_used_mib": 16947,
+      "pci_bus_id": "00000000:40:00.0",
+      "utilization_percent": 60
+    },
+    {
+      "index": 3,
+      "memory_used_mib": 16903,
+      "pci_bus_id": "00000000:41:00.0",
+      "utilization_percent": 81
+    },
+    {
+      "index": 4,
+      "memory_used_mib": 9859,
+      "pci_bus_id": "00000000:B1:00.0",
+      "utilization_percent": 100
+    },
+    {
+      "index": 5,
+      "memory_used_mib": 16939,
+      "pci_bus_id": "00000000:B2:00.0",
+      "utilization_percent": 46
+    },
+    {
+      "index": 6,
+      "memory_used_mib": 10465,
+      "pci_bus_id": "00000000:B4:00.0",
+      "utilization_percent": 56
+    },
+    {
+      "index": 7,
+      "memory_used_mib": 25960,
+      "pci_bus_id": "00000000:B5:00.0",
+      "utilization_percent": 76
+    }
+  ],
+  "processes": {
+    "gpu0_repair_observer": {
+      "alive": true,
+      "cmdline": "/data/envs/acrosswam2-fastpath-20261012/bin/python -u /data/qwen_direct_formal_repair_20261022/run_after_terminal.py --wait ",
+      "pid": 3583081
+    },
+    "qwen_seed0_direct_controller": {
+      "alive": true,
+      "cmdline": "/data/envs/acrosswam2-fastpath-20261012/bin/python /data/vam2_backbone_swap_20261018/experiments/run_scripts/run_qwen_flow36_full50n50_after_coverage_20261022.py ",
+      "pid": 2813522
+    },
+    "qwen_seed0_direct_master": {
+      "alive": true,
+      "cmdline": "/data/envs/acrosswam2-fastpath-20261012/bin/python /data/models/AcrossWAM2.0/examples/Robotwin/eval_files/batched_eval_runner.py --mode master --ckpt_path /data/models/AcrossWAM2.0/results/acrosswam2_robotwin/study_20261012/formal_study_flow_h36_direct_20261012_s0+robotwin_study_flow_h36_direct_budget75k_s0/deploy_best/final_model/pytorch_model.pt --task_config demo_randomized --run_tag formal_ful",
+      "pid": 2982679
+    },
+    "qwen_seed1_eval_waiter": {
+      "alive": true,
+      "cmdline": "/data/envs/acrosswam2-fastpath-20261012/bin/python -u /data/vam2_backbone_swap_20261018/experiments/run_scripts/run_qwen_flow36_seed1_paired_full50n50_after_training_20261022.py ",
+      "pid": 3417839
+    },
+    "qwen_seed1_training_controller": {
+      "alive": true,
+      "cmdline": "/data/envs/acrosswam2-fastpath-20261012/bin/python /data/vam2_backbone_swap_20261018/experiments/run_scripts/run_flow36_seed1_pair_after_study_20261022.py ",
+      "pid": 2578294
+    },
+    "qwen_seed2_training_waiter": {
+      "alive": true,
+      "cmdline": "/data/envs/acrosswam2-fastpath-20261012/bin/python -u /data/vam2_backbone_swap_20261018/experiments/run_scripts/run_flow36_seed2_pair_after_seed1_20261022.py ",
+      "pid": 3450543
+    },
+    "vam2_training_controller": {
+      "alive": true,
+      "cmdline": "/data/envs/acrosswam2-fastpath-20261012/bin/python /data/vam2_backbone_swap_20261018/experiments/run_scripts/run_vam2_flow36_full75k_after_formal_20261022.py ",
+      "pid": 3352080
+    },
+    "vam2_training_worker": {
+      "alive": true,
+      "cmdline": "/data/envs/acrosswam2-fastpath-20261012/bin/python -m starVLA.training.train_starvla --config_yaml /data/vam2_backbone_swap_20261018/starVLA/config/training/local/acrosswam2_robotwin_vam2_multiview_flow36_full75k_s0.yaml ",
+      "pid": 3352455
+    }
+  },
+  "qwen_seed0_direct": {
+    "active_tasks": {
+      "open_laptop": {
+        "completed_episodes": 34,
+        "heartbeat_at_iso": "2026-10-22T16:44:13",
+        "next_episode_id": 35
+      },
+      "open_microwave": {
+        "completed_episodes": 8,
+        "heartbeat_at_iso": "2026-10-22T16:43:55",
+        "next_episode_id": 9
+      },
+      "pick_diverse_bottles": {
+        "completed_episodes": 9,
+        "heartbeat_at_iso": "2026-10-22T16:44:33",
+        "next_episode_id": 10
+      }
+    },
+    "completed_tasks": 15,
+    "failed_tasks": [
+      "move_stapler_pad"
+    ],
+    "pending_tasks": 31
+  },
+  "qwen_seed1_no_world": {
+    "best": {
+      "step": 12000,
+      "val_action_mse": 0.005424899779501613
+    },
+    "step": 12197
+  },
+  "repair_observer": {
+    "original_status": "RUN_FORMAL",
+    "status": "WAIT_ORIGINAL",
+    "time": "2026-10-22T16:44:34.310378+08:00"
+  },
+  "schema": "robotwin-runtime-progress-snapshot/1",
+  "time": "2026-10-22T16:44:44.110036+08:00",
+  "vam2_flow36": {
+    "best": {
+      "step": 6000,
+      "val_action_mse": 0.04526542846320404
+    },
+    "step": 8055
+  },
+  "xid_today": [
+    "[Thu Oct 22 16:10:26 2026] NVRM: Xid (PCI:0000:b4:00): 109, pid=3495220, name=pt_main_thread, channel 0x00000039, errorString CTX SWITCH TIMEOUT, Info 0x3c017",
+    "[Thu Oct 22 16:17:17 2026] NVRM: Xid (PCI:0000:b4:00): 109, pid=3557375, name=pt_main_thread, channel 0x00000039, errorString CTX SWITCH TIMEOUT, Info 0x3c017",
+    "[Thu Oct 22 16:24:10 2026] NVRM: Xid (PCI:0000:b4:00): 109, pid=3564287, name=pt_main_thread, channel 0x00000039, errorString CTX SWITCH TIMEOUT, Info 0x3c017"
+  ],
+  "xid_today_count": 3
+}

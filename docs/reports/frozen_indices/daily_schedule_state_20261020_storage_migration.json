@@ -1,0 +1,52 @@
+{
+  "updated_at": "2026-10-20T01:04:06+08:00",
+  "project": "AcrossWAM2.0",
+  "prior_snapshot": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/daily_schedule_state_20261020.json",
+  "schedule_doc": "/data/models/AcrossWAM2.0/docs/acrosswam2_schedule_update_20260922.md",
+  "storage_migration": {
+    "status": "COMPLETE",
+    "source_path": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/study_20261012",
+    "target_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/study_20261012",
+    "source_is_symlink_to_target": true,
+    "filesystem_separate": true,
+    "copied_tree_du_approx_gib": 85,
+    "rsync_content_checksum_verification_exit": 0,
+    "rsync_difference_file": "/data/vam2_backbone_swap_20261018/logs/study_disk_migration_20261020.verify.diff",
+    "rsync_difference_file_bytes": 0,
+    "rsync_error_file": "/data/vam2_backbone_swap_20261018/logs/study_disk_migration_20261020.verify.err",
+    "rsync_error_file_bytes": 0,
+    "three_prior_final_checkpoint_markers_verified": true,
+    "old_verified_copy_removed_after_cutover": true,
+    "cutover_script": "/data/vam2_backbone_swap_20261018/experiments/run_scripts/cutover_study_to_vam2_data1_20261020.sh",
+    "models_filesystem_free_gib_before_approx": 45.1,
+    "models_filesystem_free_gib_after": 125.85,
+    "target_filesystem_free_gib_after": 1361.9,
+    "queue_minimum_models_free_gib": 60
+  },
+  "bottleneck_queue": {
+    "state_source": "/data/models/AcrossWAM2.0/logs/local_a100/robotwin_bottleneck_study_20261012_s0/state.json",
+    "state_at_snapshot": {
+      "arm": "l1_h12_none",
+      "run": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/study_20261012/formal_study_l1_h12_none_20261012_s0+robotwin_study_l1_h12_none_budget75k_s0",
+      "status": "RUN_FORMAL",
+      "steps": 75000,
+      "time": "2026-10-20T01:00:22.766409+08:00"
+    },
+    "fourth_arm_log": "/data/models/AcrossWAM2.0/logs/local_a100/robotwin_bottleneck_study_20261012_s0/formal_study_l1_h12_none_20261012_s0.log",
+    "fourth_arm_last_progress_step_at_snapshot": 94,
+    "fourth_arm_total_steps": 75000,
+    "fourth_arm_output_resolves_to_target_disk": true,
+    "fifth_arm": "flow_h12_none",
+    "fifth_arm_status": "WAIT_PREVIOUS_ARM"
+  },
+  "vam2_direct_backbone": {
+    "status_at_snapshot": "RUNNING",
+    "resume_log": "/data/vam2_backbone_swap_20261018/logs/vam2_multiview_full75k_20261019/resume_from20k_retry_20261020/train.log",
+    "observed_step_at_snapshot": 21414,
+    "planned_steps": 75000,
+    "original_process_last_observed_step": 21180,
+    "run_dir": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/vam2_fullrobotwin_20261019/formal_full75k_20261019+robotwin_vam2_multiview_full75k_s0",
+    "closed_loop_status": "NOT_RUN"
+  },
+  "result_boundary": "Three Qwen arms completed; 10-task x 2-episode screens are descriptive. VAM2 75k and fourth/fifth Qwen arms have no final closed-loop success rate."
+}

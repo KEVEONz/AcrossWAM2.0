@@ -1,0 +1,20 @@
+{
+  "best_checkpoint": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_pilot_20261022/pilot2k_20261022+robotwin_vam2_multiview_flow36_pilot2k_s0/checkpoints/best_step_500/model.safetensors",
+  "best_checkpoint_sha256": "7b60bb4a2e150703197d882422ad844e649005f2fed27fef9a1024959e23caeb",
+  "comparison_note": "Original VAM2 L1-36 step500 val/action_mse=0.050008514; LR schedules differ, so no causal action-head ranking.",
+  "complete_marker": {
+    "complete": true,
+    "kind": "best",
+    "step": 500
+  },
+  "config_sha256": "a08a825c99fa1d27c728e9d21fb55835890b8ba549fdfcf9dccb6597fd8691a2",
+  "run": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_pilot_20261022/pilot2k_20261022+robotwin_vam2_multiview_flow36_pilot2k_s0",
+  "schema": "vam2-flow36-pilot-validation/1",
+  "status": "STEP500_VERIFIED",
+  "step": 500,
+  "summary_jsonl_sha256_at_step500": "943243aeaad995a4cb3ff36ffc9c2ef5a6eaa445fa9ced7bf0b909d92aae1197",
+  "time": "2026-10-22T01:41:40.079077+08:00",
+  "train_loss_action_flow_velocity": 0.344014048576355,
+  "val_action_l1": 0.23042626993523704,
+  "val_action_mse": 0.10152688378261196
+}

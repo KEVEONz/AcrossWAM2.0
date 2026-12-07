@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Completed paired RoboTwin control comparison. All arms share one validation-selected Qwen Direct checkpoint, 50 tasks, and the same 50 accepted seeds per task under default-raster rendering. Intervals use 5,000 shared task--seed bootstrap draws. They describe this checkpoint and protocol, without resampling training runs.}
+\label{tab:robotwin_full_controls}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+Inference setting & Successes/2,500 & Rate (\%) \\
+\midrule
+12-step, no ensemble & 496 & 19.84 \\
+12-step, ensemble & 994 & 39.76 \\
+24-step, no ensemble & 1,000 & 40.00 \\
+\midrule
+Change vs. baseline & Mean (pp) & 95\% interval \\
+\midrule
+12-step, ensemble & +19.92 & [+15.04, +25.12] \\
+24-step, no ensemble & +20.16 & [+15.36, +25.24] \\
+\bottomrule
+\end{tabular}
+\end{table}

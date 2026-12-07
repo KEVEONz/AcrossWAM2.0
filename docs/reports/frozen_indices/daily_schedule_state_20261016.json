@@ -1,0 +1,124 @@
+{
+  "updated_at": "2026-10-16T23:55:22+08:00",
+  "project": "AcrossWAM2.0",
+  "matched_pair": {
+    "queue": "/data/models/AcrossWAM2.0/logs/local_a100/robotwin_flow_timefix_20261012_s0/queue.status",
+    "e2d_flow": {
+      "status": "complete",
+      "steps": 25000,
+      "completed_at": "2026-10-14T00:29:19+08:00"
+    },
+    "e1_flow": {
+      "status": "complete",
+      "steps": 25000,
+      "completed_at": "2026-10-15T03:42:09+08:00"
+    },
+    "queue_exit": 0
+  },
+  "bottleneck_study": {
+    "queue_state": "/data/models/AcrossWAM2.0/logs/local_a100/robotwin_bottleneck_study_20261012_s0/state.json",
+    "flow_h36_none": {
+      "status": "complete",
+      "steps": 75000,
+      "completed_at": "2026-10-16T10:17:00+08:00",
+      "gate": "PASS",
+      "best_action_mse": 0.0017675502628763853
+    },
+    "flow_h36_direct": {
+      "status": "running",
+      "steps_target": 75000,
+      "observed_step": 21857,
+      "observed_at": "2026-10-16T23:54:23+08:00",
+      "observed_seconds_per_step": 2.2,
+      "gpu_ids": [
+        1,
+        2,
+        3,
+        5
+      ]
+    }
+  },
+  "vam2": {
+    "run": "/data/models/vam2-data-2/training_runs/vam2_robotwin_conditioned_prompt_aligned_20261015",
+    "training_step": 10000,
+    "continuation_target_step": 10000,
+    "continuation_status": "complete",
+    "continuation_learning_rate": 1e-05,
+    "gpu_idle_gate": true,
+    "teacher_gate": "FAIL",
+    "moving_mean_pred_db": 15.096681260333227,
+    "moving_mean_persistence_db": 15.627922399085193,
+    "all_mean_pred_db": 15.32892440964727,
+    "all_mean_persistence_db": 18.261765311913198,
+    "mean_context_reconstruction_db": 49.74407509652086,
+    "e3_policy_training": "DISABLED",
+    "next": "Keep E3 closed; retain the step-10000 negative result and diagnose hard windows before any new teacher/probe attempt",
+    "latest_observed_step": 10000,
+    "latest_observed_at": "2026-10-16T21:51:22+08:00",
+    "effective_learning_rate": 1e-05,
+    "resume_learning_rate_override": "applied and verified; step-10000 log records effective 1e-5",
+    "teacher_gate_release_step": "step-00010000",
+    "teacher_gate_completed_at": "2026-10-16T21:55:19+08:00",
+    "teacher_gate_n_windows": 16,
+    "teacher_gate_n_moving": 14,
+    "teacher_gate_moving_wins": 8,
+    "moving_mean_delta_db": -0.531241139851966,
+    "all_mean_delta_db": -2.932841901265928,
+    "feature_probe": "NOT_RUN_DUE_TEACHER_GATE_FAIL",
+    "teacher_gate_step10000": {
+      "status": "FAIL",
+      "report": "/data/models/AcrossWAM2.0/results/vam2_teacher_gate_robotwin_conditioned_prompt_aligned_step10000_20261015/teacher_gate.json",
+      "attribution": "/data/models/AcrossWAM2.0/results/vam2_teacher_gate_robotwin_conditioned_prompt_aligned_step10000_20261015/window_attribution.md",
+      "rule_failure": "moving-window mean prediction remains below persistence despite 8/14 wins",
+      "moving_mean_delta_db": -0.531241139851966
+    }
+  },
+  "robotwin_recovery": {
+    "run": "/data/models/AcrossWAM2.0/results/eval_runs/robotwin_full50_randomized/deploy_e1flow_h36_a10040_s0_best__demo_randomized/e1flow_h36_a10040_s0_best_full50",
+    "scheduler": "/data/models/AcrossWAM2.0/results/eval_runs/robotwin_full50_randomized/deploy_e1flow_h36_a10040_s0_best__demo_randomized/e1flow_h36_a10040_s0_best_full50/.task_scheduler.json",
+    "epoch": 3,
+    "completed_task_summaries_before_epoch3": 49,
+    "completed_task_summaries_after_epoch3": 50,
+    "in_progress": [],
+    "failed": [],
+    "status": "COMPLETE",
+    "completed_episodes": 2500,
+    "infrastructure_event_count": 243,
+    "gpu_id": 6,
+    "camera_shader": "default",
+    "progress_timeout_sec": 900,
+    "audit_dir": "/data/models/AcrossWAM2.0/results/eval_runs/robotwin_full50_randomized/recovery_epoch_20261016_move_stapler",
+    "postcondition": "PASSED: all 49 existing completed summaries remained hash-identical; scheduler and recovery audit are COMPLETE",
+    "policy_eval": {
+      "method": "E1-Flow h36 validation-best",
+      "summary_root": "/data/models/AcrossWAM2.0/results/eval_runs/robotwin_full50_randomized/deploy_e1flow_h36_a10040_s0_best__demo_randomized/e1flow_h36_a10040_s0_best_full50/tasks",
+      "tasks": 50,
+      "episodes": 2500,
+      "successes": 648,
+      "success_rate": 0.2592,
+      "macro_task_success_rate": 0.2592,
+      "min_task_success_rate": 0.0,
+      "max_task_success_rate": 0.66,
+      "aggregation_status": "DESCRIPTIVE_COMPLETE; paired comparison blocked until WAM1/E2D runs are available",
+      "descriptive_summary": "/data/models/AcrossWAM2.0/results/eval_runs/robotwin_full50_randomized/deploy_e1flow_h36_a10040_s0_best__demo_randomized/e1flow_h36_a10040_s0_best_full50/descriptive_summary.json"
+    }
+  },
+  "schedule_next": [
+    "Keep E3 disabled after the step-10000 VAM2 teacher gate FAIL; use the window attribution to design the next bounded diagnostic rather than launching policy training.",
+    "Continue Flow36 direct-world to full final/best, then run deployment evaluation under the frozen contract.",
+    "Use the completed E1-Flow full50 descriptive result (648/2500 = 25.92%) and completed RoboTwin audit; do not call it a paired comparative result."
+  ],
+  "evidence": [
+    "/data/models/AcrossWAM2.0/docs/acrosswam2_schedule_update_20260922.md",
+    "/data/models/AcrossWAM2.0/logs/local_a100/vam2_conditioned_prompt_aligned_20261015/queue.status",
+    "/data/models/AcrossWAM2.0/results/vam2_teacher_gate_robotwin_conditioned_prompt_aligned_step2000_20261015/teacher_gate.json",
+    "/data/models/AcrossWAM2.0/logs/local_a100/robotwin_bottleneck_study_20261012_s0/formal_study_flow_h36_none_20261012_s0_gate.json",
+    "/data/models/AcrossWAM2.0/results/eval_runs/robotwin_full50_randomized/recovery_epoch_20261016_move_stapler/queue.status",
+    "/data/models/AcrossWAM2.0/results/eval_runs/robotwin_full50_randomized/recovery_epoch_20261016_move_stapler/recovery_audit.json",
+    "/data/models/AcrossWAM2.0/results/vam2_teacher_gate_robotwin_conditioned_prompt_aligned_step2000_20261015/window_attribution.md",
+    "/data/models/AcrossWAM2.0/tools/acrosswam2/train_vam2_robotwin_conditioned.py",
+    "/data/models/AcrossWAM2.0/results/vam2_teacher_gate_robotwin_conditioned_prompt_aligned_step10000_20261015/teacher_gate.json",
+    "/data/models/AcrossWAM2.0/results/vam2_teacher_gate_robotwin_conditioned_prompt_aligned_step10000_20261015/window_attribution.md",
+    "/data/models/AcrossWAM2.0/results/eval_runs/robotwin_full50_randomized/deploy_e1flow_h36_a10040_s0_best__demo_randomized/e1flow_h36_a10040_s0_best_full50/descriptive_summary.json"
+  ]
+}

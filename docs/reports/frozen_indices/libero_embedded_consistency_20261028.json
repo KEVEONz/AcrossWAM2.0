@@ -1,0 +1,66 @@
+{
+  "status": "PASS_DERIVED_COUNTS_ONLY",
+  "checked_training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "checked_methods_per_seed": 4,
+  "checked_tasks_per_method": 10,
+  "checked_episodes_per_method": 100,
+  "checked_pairwise_comparisons_per_seed": 6,
+  "per_seed": [
+    {
+      "training_seed": 0,
+      "rates": {
+        "e1": 0.85,
+        "e2d": 0.86,
+        "e2r": 0.83,
+        "e2w": 0.78
+      },
+      "tasks_per_method": 10,
+      "episodes_per_method": 100,
+      "pairwise_comparisons": 6
+    },
+    {
+      "training_seed": 1,
+      "rates": {
+        "e1": 0.79,
+        "e2d": 0.92,
+        "e2r": 0.89,
+        "e2w": 0.9
+      },
+      "tasks_per_method": 10,
+      "episodes_per_method": 100,
+      "pairwise_comparisons": 6
+    },
+    {
+      "training_seed": 2,
+      "rates": {
+        "e1": 0.87,
+        "e2d": 0.85,
+        "e2r": 0.85,
+        "e2w": 0.83
+      },
+      "tasks_per_method": 10,
+      "episodes_per_method": 100,
+      "pairwise_comparisons": 6
+    }
+  ],
+  "verified_from_embedded_counts": [
+    "task and method rates",
+    "Wilson intervals",
+    "task bootstrap intervals",
+    "seed means and sample SD",
+    "paired delta arithmetic",
+    "discordance identities",
+    "exact McNemar p-values"
+  ],
+  "not_verified_without_raw_episodes": [
+    "episode keys and exact pairing",
+    "checkpoint/protocol provenance",
+    "hierarchical paired bootstrap intervals"
+  ],
+  "source_path": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/mature_gpu567_libero10_multiseed_aggregation_s012_verified.json",
+  "source_sha256": "07e27414eb434fb0ef4343bc2e68320009fbbcdfa8e1f5fee64424464321014a"
+}

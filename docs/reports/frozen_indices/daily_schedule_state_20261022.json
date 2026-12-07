@@ -1,0 +1,123 @@
+{
+  "updated_at": "2026-10-22T00:05:25+08:00",
+  "project": "AcrossWAM2.0",
+  "schedule_doc": "/data/models/AcrossWAM2.0/docs/acrosswam2_schedule_update_20260922.md",
+  "prior_snapshot": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/daily_schedule_state_20261020_storage_migration.json",
+  "qwen_five_arm_queue": {
+    "state_source": "/data/models/AcrossWAM2.0/logs/local_a100/robotwin_bottleneck_study_20261012_s0/state.json",
+    "state_at_snapshot": {
+      "arm": "flow_h12_none",
+      "run": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/study_20261012/formal_study_flow_h12_none_20261012_s0+robotwin_study_flow_h12_none_budget75k_s0",
+      "status": "RUN_FORMAL",
+      "steps": 75000,
+      "time": "2026-10-21T06:20:49.855971+08:00"
+    },
+    "completed_arms": [
+      "flow_h36_none",
+      "flow_h36_direct",
+      "l1_h36_none",
+      "l1_h12_none"
+    ],
+    "l1_h12_none": {
+      "status": "COMPLETE",
+      "planned_steps": 75000,
+      "best": {
+        "step": 58000,
+        "val_action_mse": 0.0009604277875597391,
+        "source": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/study_20261012/formal_study_l1_h12_none_20261012_s0+robotwin_study_l1_h12_none_budget75k_s0/checkpoints/best_checkpoint.json"
+      },
+      "gate": {
+        "best_action_mse": 0.0009604277875597391,
+        "status": "PASS",
+        "validation_events": 50
+      },
+      "final_checkpoint_marker": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/study_20261012/formal_study_l1_h12_none_20261012_s0+robotwin_study_l1_h12_none_budget75k_s0/checkpoints/final_step_75000/checkpoint_complete.json"
+    },
+    "flow_h12_none": {
+      "status": "RUN_FORMAL",
+      "observed_step_at_snapshot": 45965,
+      "planned_steps": 75000,
+      "best_so_far": {
+        "step": 41000,
+        "val_action_mse": 0.0027791185037737403,
+        "source": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/study_20261012/formal_study_flow_h12_none_20261012_s0+robotwin_study_flow_h12_none_budget75k_s0/checkpoints/best_checkpoint.json"
+      },
+      "log": "/data/models/AcrossWAM2.0/logs/local_a100/robotwin_bottleneck_study_20261012_s0/formal_study_flow_h12_none_20261012_s0.log"
+    }
+  },
+  "vam2_direct_backbone": {
+    "status": "COMPLETE",
+    "planned_steps": 75000,
+    "trainer_exit_code": 0,
+    "best": {
+      "step": 71000,
+      "val_action_mse": 0.006019665359296293,
+      "source": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/vam2_fullrobotwin_20261019/formal_full75k_20261019+robotwin_vam2_multiview_full75k_s0/checkpoints/best_checkpoint.json"
+    },
+    "final_checkpoint_marker": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/vam2_fullrobotwin_20261019/formal_full75k_20261019+robotwin_vam2_multiview_full75k_s0/checkpoints/final_step_75000/checkpoint_complete.json",
+    "deploy_manifest": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/vam2_fullrobotwin_20261019/formal_full75k_20261019+robotwin_vam2_multiview_full75k_s0/deploy_best/export_manifest.json",
+    "deploy_contract_audit": "/data/vam2_backbone_swap_20261018/logs/vam2_full75k_closedloop_screen_20261021/deploy_contract.json",
+    "closed_loop_screen": {
+      "status": "RUNNING",
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/.task_scheduler.json",
+      "completed_tasks_at_snapshot": 0,
+      "in_progress_tasks_at_snapshot": [
+        "blocks_ranking_rgb"
+      ],
+      "pending_tasks_at_snapshot": 9,
+      "failed_tasks_at_snapshot": 0,
+      "last_scheduler_update": "2026-10-22T00:05:00"
+    }
+  },
+  "qwen_flow36_coverage": {
+    "task_count": 50,
+    "accepted_episodes_per_task_planned": 2,
+    "formal_full50x50": false,
+    "protocol_source": "/data/models/AcrossWAM2.0/manifests/robotwin_randomized_full50_seed0_protocol_v1.json",
+    "direct": {
+      "status": "RUNNING",
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json",
+      "completed_tasks_at_snapshot": 0,
+      "in_progress_tasks_at_snapshot": [
+        "adjust_bottle"
+      ],
+      "pending_tasks_at_snapshot": 49,
+      "failed_tasks_at_snapshot": 0,
+      "last_scheduler_update": "2026-10-22T00:04:41"
+    },
+    "none": {
+      "status": "RUNNING",
+      "scheduler": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json",
+      "completed_tasks_at_snapshot": 0,
+      "in_progress_tasks_at_snapshot": [
+        "adjust_bottle"
+      ],
+      "pending_tasks_at_snapshot": 49,
+      "failed_tasks_at_snapshot": 0,
+      "last_scheduler_update": "2026-10-22T00:05:03"
+    }
+  },
+  "resources": {
+    "models_filesystem_free_gib": 119.98,
+    "vam2_data1_free_gib": 1100.07,
+    "data_filesystem_free_gib": 3.75,
+    "active_training_gpu_ids": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "active_eval_gpu_ids": {
+      "vam2": [
+        7
+      ],
+      "qwen_direct": [
+        0
+      ],
+      "qwen_none": [
+        4
+      ]
+    }
+  },
+  "result_boundary": "Only completed run artifacts and old 10x2 screens have success counts. The three new screens are in progress, and no 50x50 matched conclusion exists."
+}

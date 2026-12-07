@@ -1,0 +1,34 @@
+{
+  "archive_sha256": "91ab21834135ab8b79aba7d05f9671b24af3ad68d3893c93811ddb746d32966a",
+  "frozen_sha256": "07e27414eb434fb0ef4343bc2e68320009fbbcdfa8e1f5fee64424464321014a",
+  "arms": [
+    "E1",
+    "E2D"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "tasks": 10,
+  "episodes_per_task": 10,
+  "joint_counts": {
+    "both_fail": 11,
+    "e1_only": 26,
+    "e2d_only": 38,
+    "both_success": 225
+  },
+  "net_e2d_minus_e1_by_task": [
+    3,
+    0,
+    0,
+    -2,
+    6,
+    1,
+    0,
+    4,
+    1,
+    -1
+  ],
+  "net_e2d_minus_e1_all_300": 12
+}

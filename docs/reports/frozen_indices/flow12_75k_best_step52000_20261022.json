@@ -1,0 +1,29 @@
+{
+  "schema": "acrosswam2-flow12-progress-best/1",
+  "status": "STEP52000_BEST_VERIFIED",
+  "time": "2026-10-22T02:40:47.976676+08:00",
+  "run": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/study_20261012/formal_study_flow_h12_none_20261012_s0+robotwin_study_flow_h12_none_budget75k_s0",
+  "training_queue_status": "RUN_FORMAL",
+  "step": 52000,
+  "val_action_mse": 0.00249629423152429,
+  "val_action_l1": 0.012824550739282535,
+  "previous_best_step": 46000,
+  "previous_best_val_action_mse": 0.002546241976031322,
+  "best_pointer": {
+    "checkpoint_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/study_20261012/formal_study_flow_h12_none_20261012_s0+robotwin_study_flow_h12_none_budget75k_s0/checkpoints/best_step_52000",
+    "metric": 0.00249629423152429,
+    "selection_metric": "val/action_mse",
+    "step": 52000
+  },
+  "checkpoint_complete_marker": {
+    "complete": true,
+    "kind": "best",
+    "step": 52000
+  },
+  "checkpoint_weight_sha256": "299a4d3c3a041e181dc5e3a77641fb2f1d4d4243695cc4c987c1e0758620bfa3",
+  "checkpoint_weight_bytes": 1815877916,
+  "config_sha256": "81841c0388390a06431c4cda8cc3e026f7c8d73e5089957d01ee78735de8c08a",
+  "dataset_manifest_sha256": "9fbc0220d2276663e9ea0ff960b41f8f41c9ddf0648d905dedd67097ad47e41d",
+  "summary_jsonl_sha256_at_audit": "f683a4e322d7a91769e4f8fafb47092ae287db9c1283b3444a75cdbfd2418797",
+  "interpretation": "Open-loop validation-best progress only; not a RoboTwin success rate."
+}

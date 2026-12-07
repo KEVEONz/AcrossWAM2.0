@@ -1,0 +1,105 @@
+{
+  "schema": "acrosswam2-downstream-static-preflight/1",
+  "time": "2026-10-22T20:45:25.450196+08:00",
+  "status": "PASS_SIX_STATIC_PREFLIGHTS_DEPENDENCIES_PENDING",
+  "controller_count": 6,
+  "controllers": {
+    "seed2_training": {
+      "script": "/data/vam2_backbone_swap_20261018/experiments/run_scripts/run_flow36_seed2_pair_after_seed1_20261022.py",
+      "script_sha256": "79016956968dd08b7c2120cd5d70e95652233f4f416c33a6d7c67ab785e675e1",
+      "log": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/downstream_static_preflight_seed2_training_20261022.log",
+      "log_sha256": "63925e6ce8fd278175d8f321b9e846ccc64ebd24df1536311ada7754f8afb2be",
+      "result": {
+        "status": "STATIC_PASS",
+        "raw": "Seed-2 pair config/source/manifest verification PASS"
+      }
+    },
+    "seed2_evaluation": {
+      "script": "/data/vam2_backbone_swap_20261018/experiments/run_scripts/run_qwen_flow36_seed2_paired_full50n50_after_training_20261022.py",
+      "script_sha256": "7b86b336e655583e11b79a232bc15ee8be2aa518585b324b360b2cd6c48bc031",
+      "log": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/downstream_static_preflight_seed2_evaluation_20261022.log",
+      "log_sha256": "ee59a16084ef4b7c000872212cab6900e35464af8d09151b740e1239c04e815d",
+      "result": {
+        "control_probe": "WAIT_SEED1_FORMAL_EVAL",
+        "ready": false,
+        "seed0_direct_seeds_frozen": false,
+        "seed0_formal": "RUN_FORMAL",
+        "seed1_formal": "WAIT_DEPENDENCIES",
+        "seed2_training": "WAIT_HIGHER_PRIORITY",
+        "status": "STATIC_PASS"
+      }
+    },
+    "vam2_evaluation": {
+      "script": "/data/vam2_backbone_swap_20261018/experiments/run_scripts/run_vam2_flow36_paired_full50n50_after_training_20261022.py",
+      "script_sha256": "1414c231bf145a0c0fbb98356796c2733951087326bdacc854acd62bb3c0c001",
+      "log": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/downstream_static_preflight_vam2_evaluation_20261022.log",
+      "log_sha256": "ec30658a16fdc453d74612feed974c56e8b0bfe2bd9b139a10628da04b1f68f1",
+      "result": {
+        "bridge_sha256": "088145ba2ff5d8ecc9b4e5adf9bea1eccc5581900e8a70f69c79b00e6e288274",
+        "dependencies": {
+          "overlay_repair": "COMPLETE",
+          "qwen_formal": "RUN_FORMAL",
+          "ready": false,
+          "training": "RUNNING_EARLY"
+        },
+        "episodes": 2500,
+        "expected_bridge_sha256": "088145ba2ff5d8ecc9b4e5adf9bea1eccc5581900e8a70f69c79b00e6e288274",
+        "gpu_plan": [
+          0,
+          4,
+          6,
+          7
+        ],
+        "status": "PREFLIGHT_PASS_WAITING",
+        "tasks": 50
+      }
+    },
+    "formal_statistics": {
+      "script": "/data/vam2_backbone_swap_20261018/experiments/run_scripts/run_flow36_formal_stats_after_evals_20261022.py",
+      "script_sha256": "c36af50d48d42f7d87063686c3f635065671ab6d580b37469edd352519e0e78e",
+      "log": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/downstream_static_preflight_formal_statistics_20261022.log",
+      "log_sha256": "71c1cd17d5b62094ea0c843547f8006a810cacf92c4cf9df97c08816af8b2041",
+      "result": {
+        "dependencies": {
+          "qwen_s0": "RUN_FORMAL",
+          "qwen_s1": "WAIT_DEPENDENCIES",
+          "vam": "WAIT_DEPENDENCIES"
+        },
+        "source_sha256": {
+          "/data/models/AcrossWAM2.0/manifests/robotwin_randomized_full50_seed0_protocol_v1.json": "3da12c963367fa9db864a6e88e0971a549dd4d4ae555e83226ff094bf93286f8",
+          "/data/models/AcrossWAM2.0/tools/acrosswam2/aggregate_robotwin_flow36_formal.py": "539a36303b6de3306079f442007723d4c895a51c605db19bef61e60998474b17",
+          "/data/models/AcrossWAM2.0/tools/acrosswam2/aggregate_robotwin_paired_eval.py": "3271df00642deff661ea62f6ca82120dbfa591f7f6e21dc857830e8ea9d68107",
+          "/data/vam2_backbone_swap_20261018/experiments/manifests/qwen_flow36_full50n50_20261022_v2.json": "e95ec0228f067cb732ab6ec0a2c6999eed9f449c989b4f3b2328435292e5d8b9",
+          "/data/vam2_backbone_swap_20261018/experiments/run_scripts/run_flow36_formal_stats_after_evals_20261022.py": "c36af50d48d42f7d87063686c3f635065671ab6d580b37469edd352519e0e78e"
+        },
+        "status": "STATIC_PASS"
+      }
+    },
+    "control_frequency": {
+      "script": "/data/models/AcrossWAM2.0/experiments/run_scripts/run_robotwin_control_frequency_probe_20261022.py",
+      "script_sha256": "0fcc81c74ffb4cc54776f05c1aaba3356567a300440769aac1477e8143177134",
+      "log": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/downstream_static_preflight_control_frequency_20261022.log",
+      "log_sha256": "4ca1843505b70106da3bfd34551bbaec43f4ba7ff7d50b7faffc1ee938614399",
+      "result": {
+        "status": "PREFLIGHT_PASS_WAITING",
+        "dependency": "/data/vam2_backbone_swap_20261018/logs/qwen_flow36_seed1_paired_full50n50_20261022/state.json",
+        "source_count": 11,
+        "checkpoint": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/study_20261012/formal_study_flow_h36_direct_20261012_s0+robotwin_study_flow_h36_direct_budget75k_s0/deploy_best/final_model/pytorch_model.pt",
+        "physical_gpu": 1
+      }
+    },
+    "vam2_trace": {
+      "script": "/data/vam2_backbone_swap_20261018/experiments/run_scripts/run_vam2_flow36_closedloop_trace_after_l1_20261022.py",
+      "script_sha256": "6cd518ac3f2f86ee00442b46ffca3158c70a936bf31896edbdfce9a72882c8a1",
+      "log": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/downstream_static_preflight_vam2_trace_20261022.log",
+      "log_sha256": "4b6e940cf8963db228fbc268e2e78f56ddf9a8e2b05a54f1fd2de24d84cfa8dd",
+      "result": {
+        "status": "PREFLIGHT_PASS_WAITING",
+        "source_count": 9,
+        "flow_formal_status": "WAIT_DEPENDENCIES",
+        "l1_trace_status": "WAIT_VAM2_FLOW36_FORMAL"
+      }
+    }
+  },
+  "boundary": "These six checks validate static config/source/asset prerequisites without taking GPUs or launching a second controller. Dynamic gates remain pending on training completion, full 50x50 accepted-seed audits, resource availability, and the existing GPU6 infrastructure-failure repair."
+}

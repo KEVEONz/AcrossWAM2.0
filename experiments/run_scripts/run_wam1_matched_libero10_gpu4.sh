@@ -3,49 +3,67 @@
 # The WAM1 server must use the original AcrossWAM loader (config.yaml semantics).
 set -euo pipefail
 
-WAM2_ROOT="/9950backfile/zhangyafei/AcrossWAM2.0"
-WAM1_ROOT="/9950backfile/zhangyafei/AcrossWAM"
-LIBERO_HOME="/9950backfile/zhangyafei/LIBERO"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+WAM2_ROOT="${WAM2_ROOT:-$(cd -- "$SCRIPT_DIR/../.." && pwd -P)}"
+WAM1_ROOT="${WAM1_ROOT:-/9950backfile/zhangyafei/AcrossWAM}"
+LIBERO_HOME="${LIBERO_HOME:-/9950backfile/zhangyafei/LIBERO}"
 LIBERO_CONFIG_PATH="$LIBERO_HOME/libero"
-CKPT="$WAM1_ROOT/results/Checkpoints/deploy/libero_qwen35_0p8b_sft_slim/final_model/pytorch_model.pt"
-WAM1_SUITE_SCRIPT="$WAM1_ROOT/examples/LIBERO/eval_files/auto_eval_scripts/run_libero_suite_benchmark.sh"
-WAM1_EXPORT="$WAM1_ROOT/results/Checkpoints/deploy/libero_qwen35_0p8b_sft_slim/export_manifest.json"
+CKPT="${CKPT:-$WAM1_ROOT/results/Checkpoints/deploy/libero_qwen35_0p8b_sft_slim/final_model/pytorch_model.pt}"
+WAM1_SUITE_SCRIPT="${WAM1_SUITE_SCRIPT:-$WAM1_ROOT/examples/LIBERO/eval_files/auto_eval_scripts/run_libero_suite_benchmark.sh}"
+WAM1_EXPORT="${WAM1_EXPORT:-$WAM1_ROOT/results/Checkpoints/deploy/libero_qwen35_0p8b_sft_slim/export_manifest.json}"
+WAM1_SMOKE_SCRIPT="$WAM1_ROOT/tools/smoke_deploy_checkpoint.py"
 WAM1_SMOKE="$WAM2_ROOT/docs/reports/frozen_indices/wam1_slim_candidate_cpu_smoke_wam1_loader_20261004.json"
-WAM2_E1_RUN="$WAM2_ROOT/results/eval_runs/libero/acrosswam2_mature_gpu4_e1_s0/mature_gpu567_s0_libero10_t10e10_chunk8_gpu4"
+WAM2_E1_RUN="${WAM2_E1_RUN:-$WAM2_ROOT/results/eval_runs/libero/acrosswam2_mature_gpu4_e1_s0/mature_gpu567_s0_libero10_t10e10_chunk8_gpu4}"
 
 PYTHON="${PYTHON:-/9950backfile/zhangyafei/envs/qwen35vla311/bin/python}"
 LIBERO_PYTHON="${LIBERO_PYTHON:-/9950backfile/zhangyafei/envs/libero/bin/python}"
 MIN_FREE_MIB="${MIN_FREE_MIB:-12288}"
-GPU_ID=4
+GPU_ID="${GPU_ID:-4}"
 TASK_SUITE="libero_10"
 SEED=0
 MAX_TASKS=10
 NUM_TRIALS_PER_TASK=10
 EXEC_CHUNK=8
-RUN_GROUP="acrosswam2_wam1_existing_slim_gpu4"
+RUN_GROUP="acrosswam2_wam1_existing_slim_gpu${GPU_ID}"
 RUN_TAG="${RUN_TAG:-wam1_libero10_seed0_t10e10_chunk8_$(date +%Y%m%d_%H%M%S)}"
-OUTPUT_ROOT="$WAM2_ROOT/results/eval_runs/libero"
+OUTPUT_ROOT="${OUTPUT_ROOT:-$WAM2_ROOT/results/eval_runs/libero}"
 RUN_DIR="$OUTPUT_ROOT/$RUN_GROUP/$RUN_TAG"
+CURRENT_SMOKE="$RUN_DIR/current_host_wam1_loader_smoke.json"
 SUMMARY="$RUN_DIR/suites/$TASK_SUITE/summary.json"
 PAIR_REPORT="$WAM2_ROOT/docs/reports/frozen_indices/wam1_vs_e1_s0_${RUN_TAG}.json"
-STATUS_FILE="$WAM2_ROOT/logs/wam1_matched_gpu4/${RUN_TAG}.status"
+STATUS_ROOT="$WAM2_ROOT/logs/wam1_matched_gpu${GPU_ID}"
+STATUS_FILE="$STATUS_ROOT/${RUN_TAG}.status"
 PROTOCOL="$RUN_DIR/protocol.txt"
 INIT_STATE_MANIFEST="$RUN_DIR/init_state_schedule.json"
-LOCK="$WAM2_ROOT/logs/wam1_matched_gpu4/run.lock"
+LOCK="$STATUS_ROOT/run.lock"
 
-mkdir -p "$(dirname "$STATUS_FILE")" "$WAM2_ROOT/logs/wam1_matched_gpu4"
+mkdir -p "$STATUS_ROOT"
 exec 9>"$LOCK"
 flock -n 9 || { echo "another WAM1 matched evaluation owns $LOCK" >&2; exit 73; }
 trap 'rc=$?; if [[ "${DRY_RUN:-0}" != "1" ]]; then printf "%s\n" "$rc" > "$STATUS_FILE"; fi' EXIT
 
 for path in "$CKPT" "$WAM1_SUITE_SCRIPT" "$WAM1_EXPORT" "$WAM1_SMOKE" \
+            "$WAM1_SMOKE_SCRIPT" "$WAM1_ROOT/deployment/model_server/server_policy.py" \
             "$WAM2_E1_RUN/suites/$TASK_SUITE/episodes.jsonl" \
-            "$WAM2_E1_RUN/suites/$TASK_SUITE/summary.json"; do
+            "$WAM2_E1_RUN/suites/$TASK_SUITE/summary.json" \
+            "$LIBERO_HOME/libero/config.yaml" \
+            "$LIBERO_HOME/libero/libero/benchmark/__init__.py" \
+            "$LIBERO_HOME/libero/libero/benchmark/libero_suite_task_map.py" \
+            "$WAM1_ROOT/examples/LIBERO/eval_files/libero_eval_core.py" \
+            "$WAM1_ROOT/examples/LIBERO/eval_files/libero_benchmark_adapters.py" \
+            "$WAM1_ROOT/examples/LIBERO/eval_files/model2libero_interface.py" \
+            "$WAM2_ROOT/examples/LIBERO/eval_files/libero_eval_core.py" \
+            "$WAM2_ROOT/examples/LIBERO/eval_files/libero_benchmark_adapters.py"; do
   [[ -f "$path" ]] || { echo "required artifact missing: $path" >&2; exit 66; }
 done
 [[ -x "$PYTHON" && -x "$LIBERO_PYTHON" ]] || { echo "configured Python interpreter missing" >&2; exit 69; }
 
 EXPECTED_CKPT_SHA="02978af5846a4205939b9e37655b42968e90e58c13ae4d98e3bcac5549073578"
+EXPECTED_CKPT_BYTES=4184989936
+ACTUAL_CKPT_BYTES="$(stat -c '%s' "$CKPT")"
+[[ "$ACTUAL_CKPT_BYTES" == "$EXPECTED_CKPT_BYTES" ]] || {
+  echo "WAM1 checkpoint size mismatch: $ACTUAL_CKPT_BYTES" >&2; exit 74;
+}
 ACTUAL_CKPT_SHA="$(sha256sum "$CKPT" | awk '{print $1}')"
 [[ "$ACTUAL_CKPT_SHA" == "$EXPECTED_CKPT_SHA" ]] || {
   echo "WAM1 checkpoint SHA mismatch: $ACTUAL_CKPT_SHA" >&2; exit 74;
@@ -98,6 +116,34 @@ FREE_MIB="$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i 
 [[ ! -e "$SUMMARY" ]] || { echo "refusing to overwrite existing summary: $SUMMARY" >&2; exit 74; }
 
 mkdir -p "$RUN_DIR"
+export LIBERO_HOME LIBERO_CONFIG_PATH
+export HF_HOME="${HF_HOME:-$WAM1_ROOT/dataset/.hf_cache}"
+export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$HF_HOME/datasets}"
+env -u LD_LIBRARY_PATH "$PYTHON" "$WAM1_SMOKE_SCRIPT" \
+  --ckpt "$CKPT" --device cpu --output-json "$CURRENT_SMOKE" \
+  > "$RUN_DIR/current_host_wam1_loader_smoke.log" 2>&1
+"$PYTHON" - "$CURRENT_SMOKE" "$CKPT" <<'PY'
+import json, pathlib, sys
+report = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+expected = pathlib.Path(sys.argv[2]).resolve()
+components = (
+    "policy_backend.vlm", "policy_backend.lam.decoder", "policy_backend.flow",
+    "policy_backend.vlm_to_lam", "policy_backend.act_query",
+    "policy_backend.flow_action_query",
+)
+if (report.get("status") != "PASS"
+        or pathlib.Path(report.get("checkpoint", "")).resolve() != expected
+        or report.get("policy_class") != "LaWAMFramework"
+        or int(report.get("unique_parameters", -1)) != 1_472_646_976
+        or any(report.get("required_components", {}).get(name) is not True
+               for name in components)):
+    raise SystemExit("current-host original WAM1-loader CPU smoke failed identity/component gates")
+PY
+CURRENT_SMOKE_SHA="$(sha256sum "$CURRENT_SMOKE" | awk '{print $1}')"
+FREE_MIB="$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i "$GPU_ID" | tr -d ' ')"
+[[ "$FREE_MIB" =~ ^[0-9]+$ ]] && (( FREE_MIB >= MIN_FREE_MIB )) || {
+  echo "physical GPU${GPU_ID} lost free-memory gate after CPU smoke: ${FREE_MIB:-unknown} MiB" >&2; exit 75;
+}
 "$LIBERO_PYTHON" "$WAM2_ROOT/tools/acrosswam2/create_libero_init_state_manifest.py" \
   --libero-root "$LIBERO_HOME" \
   --suite "$TASK_SUITE" \
@@ -109,6 +155,7 @@ INIT_STATE_MANIFEST_SHA="$(sha256sum "$INIT_STATE_MANIFEST" | awk '{print $1}')"
   echo "schema_version=acrosswam2-wam1-libero10-eval/1.0"
   echo "model=existing_WAM1_Qwen3.5_slim"
   echo "checkpoint_sha256=$ACTUAL_CKPT_SHA"
+  echo "checkpoint_bytes=$ACTUAL_CKPT_BYTES"
   echo "suite=$TASK_SUITE"
   echo "task_count=$MAX_TASKS"
   echo "episodes_per_task=$NUM_TRIALS_PER_TASK"
@@ -117,6 +164,9 @@ INIT_STATE_MANIFEST_SHA="$(sha256sum "$INIT_STATE_MANIFEST" | awk '{print $1}')"
   echo "physical_gpu=$GPU_ID"
   echo "gpu_free_mib_at_start=$FREE_MIB"
   echo "loader=AcrossWAM_original_config_yaml"
+  echo "current_host_original_loader_cpu_smoke_sha256=$CURRENT_SMOKE_SHA"
+  echo "wam1_smoke_script_sha256=$(sha256sum "$WAM1_SMOKE_SCRIPT" | awk '{print $1}')"
+  echo "wam1_server_loader_sha256=$(sha256sum "$WAM1_ROOT/deployment/model_server/server_policy.py" | awk '{print $1}')"
   echo "wam1_train_split_all=true; trajectories=1693; wam2_e1_train=1653"
   echo "training_exposure_matched=false; this is an existing-checkpoint product comparison"
   echo "wam2_e1_reference_episode_sha256=$(sha256sum "$WAM2_E1_RUN/suites/$TASK_SUITE/episodes.jsonl" | awk '{print $1}')"
@@ -131,12 +181,10 @@ INIT_STATE_MANIFEST_SHA="$(sha256sum "$INIT_STATE_MANIFEST" | awk '{print $1}')"
   echo "historical_wam2_init_state_asset_bytes_not_cryptographically_recorded=true"
   echo "libero_benchmark_adapters_sha256=$(sha256sum "$WAM1_ADAPTER" | awk '{print $1}')"
   echo "wam1_model_client_sha256=$(sha256sum "$WAM1_ROOT/examples/LIBERO/eval_files/model2libero_interface.py" | awk '{print $1}')"
+  echo "wam1_suite_script_sha256=$(sha256sum "$WAM1_SUITE_SCRIPT" | awk '{print $1}')"
 } > "$PROTOCOL"
 
-export LIBERO_HOME LIBERO_CONFIG_PATH
 export LIBERO_PYTHON STAR_VLA_PYTHON="$PYTHON"
-export HF_HOME="${HF_HOME:-$WAM1_ROOT/dataset/.hf_cache}"
-export HF_DATASETS_CACHE="${HF_DATASETS_CACHE:-$HF_HOME/datasets}"
 export MPLCONFIGDIR="${MPLCONFIGDIR:-/tmp/matplotlib-acrosswam2-wam1}"
 export TOKENIZERS_PARALLELISM=false WANDB_MODE=disabled NUM_WORKERS=1
 export GPU_ID EVAL_GPU_ID="$GPU_ID" TASK_SUITE MAX_TASKS NUM_TRIALS_PER_TASK

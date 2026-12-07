@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "task": "press_stapler",
+  "scope": "first 10 accepted seeds, exploratory holdout",
+  "replan4_successes": 1,
+  "replan12_successes": 4,
+  "replan4_summary_sha256": "5bf7e868d4d4743bc58d874112393cd3300ce5772876e599e21cd6848dd485a2",
+  "replan12_summary_sha256": "f5e8b12289ff97da32914797f6541daea8d6ad73f5ef91793f4ef4e60d5b062f",
+  "paired_outcomes": [
+    {
+      "seed": 100000,
+      "replan4": false,
+      "replan12": true
+    },
+    {
+      "seed": 100001,
+      "replan4": false,
+      "replan12": true
+    },
+    {
+      "seed": 100002,
+      "replan4": false,
+      "replan12": false
+    },
+    {
+      "seed": 100003,
+      "replan4": false,
+      "replan12": false
+    },
+    {
+      "seed": 100004,
+      "replan4": false,
+      "replan12": false
+    },
+    {
+      "seed": 100006,
+      "replan4": false,
+      "replan12": false
+    },
+    {
+      "seed": 100007,
+      "replan4": true,
+      "replan12": true
+    },
+    {
+      "seed": 100009,
+      "replan4": false,
+      "replan12": false
+    },
+    {
+      "seed": 100010,
+      "replan4": false,
+      "replan12": false
+    },
+    {
+      "seed": 100011,
+      "replan4": false,
+      "replan12": true
+    }
+  ]
+}

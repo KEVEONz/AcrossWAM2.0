@@ -1,0 +1,12 @@
+{
+  "schema_version": "acrosswam2-paper-claim-audit/1.0",
+  "scope": "numerical source-to-manuscript consistency only; not semantic or peer review",
+  "aggregation_sha256": "07e27414eb434fb0ef4343bc2e68320009fbbcdfa8e1f5fee64424464321014a",
+  "status": "PASS",
+  "checks": [
+    "per-task export is bound to the exact frozen aggregation bytes",
+    "four methods' seed means, sample SDs, and per-seed counts match the source",
+    "E2D/E2R paired hierarchical intervals versus E1 and Direct match the source aggregation"
+  ],
+  "errors": []
+}

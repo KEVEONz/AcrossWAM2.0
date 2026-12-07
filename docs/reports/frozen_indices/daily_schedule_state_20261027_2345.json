@@ -1,0 +1,98 @@
+{
+  "schema": "acrosswam2-daily-schedule-state/1",
+  "captured_at_cst": "2026-10-27T23:45:10.727820+08:00",
+  "sources": {
+    "formal_progress": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_deterministic_formal_v5_20261027/formal_progress.json",
+      "sha256": "85593b05e59663eb0f48a737b20971868c5d8af94bf9368c9741752ca1aa9254",
+      "state": {
+        "status": "RUNNING",
+        "updated_at_utc": "2026-10-27T15:43:50.033326+00:00",
+        "arms": {
+          "baseline12": {
+            "tasks_complete": 2,
+            "episodes_complete": 135,
+            "successes_complete": 76
+          },
+          "ensemble12": {
+            "tasks_complete": 2,
+            "episodes_complete": 116,
+            "successes_complete": 95
+          },
+          "replan24": {
+            "tasks_complete": 2,
+            "episodes_complete": 113,
+            "successes_complete": 98
+          }
+        },
+        "audits": {
+          "audit_qwen_deterministic_formal50x50_20261027.py": "PENDING",
+          "audit_qwen_deterministic_candidate_replan24_20261027.py": "PENDING"
+        },
+        "failed_tasks": {
+          "baseline12": [],
+          "ensemble12": [],
+          "replan24": []
+        },
+        "scope": "50 tasks × 50 independently accepted episodes per arm"
+      }
+    },
+    "seed2_training": {
+      "path": "/data/vam2_backbone_swap_20261018/logs/flow36_seed2_pair_20261022/state.json",
+      "sha256": "b67ffee5eb0b258e7fab5177e182d213f899043f407b6752f32918a2564cf108",
+      "state": {
+        "arm_episodes": {
+          "baseline12": 135,
+          "ensemble12": 116,
+          "replan24": 113
+        },
+        "status": "WAIT_FORMAL_V5",
+        "time": "2026-10-27T23:44:38.566359+08:00"
+      }
+    },
+    "seed2_evaluation": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_seed2_detflow_formal_20261027/queue/state.json",
+      "sha256": "5d52ac7ee7e323bec548625bc4eeb9fbfb96458796bff29d91e9f746623b29e8",
+      "state": {
+        "status": "WAIT_TRAINING_AND_REFERENCE",
+        "updated_at_utc": "2026-10-27T15:44:30.334351+00:00",
+        "training": "WAIT_FORMAL_V5",
+        "reference": "RUNNING"
+      }
+    },
+    "vam2_early_trace": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_flow36_seed1_early_trace_20261027/queue/state.json",
+      "sha256": "8ce6982b0fe5f168eb5223ec6514bb2316d135e99bbf42628344b1d812c8d0d2",
+      "state": {
+        "controller_pid": 1194550,
+        "first": {
+          "0": {
+            "free_mib": 29966,
+            "used_mib": 10476,
+            "util_pct": 51
+          },
+          "4": {
+            "free_mib": 29774,
+            "used_mib": 10668,
+            "util_pct": 55
+          },
+          "6": {
+            "free_mib": 39707,
+            "used_mib": 735,
+            "util_pct": 0
+          },
+          "7": {
+            "free_mib": 30280,
+            "used_mib": 10163,
+            "util_pct": 51
+          }
+        },
+        "second": null,
+        "status": "WAIT_IDLE_GPU",
+        "updated_at_utc": "2026-10-27T15:44:17.517873+00:00"
+      }
+    }
+  },
+  "resource_note": "At 23:44 GPU0-5/7 served Qwen formal evaluation; GPU6 showed AcrossDEX processes and did not pass the <=512 MiB diagnostic idle gate. No seed-2 training GPU process has started.",
+  "inference_boundary": "Formal-v5 arm prefixes are incomplete and not overall success rates; VAM2 trace is exploratory only."
+}

@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Completed VAM2-backbone LIBERO-10 evaluations, successes/100 episodes at each training step. Both routes use seed 0 and resume earlier shared training: the $10^{-4}$ base-rate route from 17.5k steps and the $10^{-5}$ route from 20k. All eight evaluations pass postflight with zero episode errors. These are checkpoint trajectories, not independent training replicates or an isolated learning-rate ablation.}
+\label{tab:vam2_libero_budget}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Adaptation route & 30k & 50k & 75k & 100k \\
+\midrule
+Higher-rate restart & 0 & 0 & 9 & 5 \\
+Lower-rate continuation & 0 & 1 & 8 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}

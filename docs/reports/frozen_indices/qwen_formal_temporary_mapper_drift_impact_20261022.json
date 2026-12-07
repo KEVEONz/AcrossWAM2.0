@@ -1,0 +1,63 @@
+{
+  "schema": "qwen-formal-temporary-mapper-source-drift-impact/1",
+  "time": "2026-10-22T20:43:40.949094+08:00",
+  "status": "AUDIT_QWEN_ACTION_PATH_UNAFFECTED_FROZEN_HASH_RESTORED",
+  "temporary_mapper_hash": "cd94f5a6f3c0a881a52708c7e11c430abd611186c1d652184ca508faaf0a1db9",
+  "restored_mapper_hash": "e5e8a780529683883d4e3c52f8c75681307efce9e6f4d95856bdaa425984773e",
+  "study_manifest_mapper_hash": "e5e8a780529683883d4e3c52f8c75681307efce9e6f4d95856bdaa425984773e",
+  "observed_temporary_mapper_at": "2026-10-22T20:15:20+08:00",
+  "observed_restored_mapper_by": "2026-10-22T20:36:53+08:00",
+  "qwen_framework_name": "AcrossWAM2",
+  "acrosswam2_action_path": [
+    "/data/models/AcrossWAM2.0/starVLA/model/framework/acrosswam2_framework.py",
+    "/data/models/AcrossWAM2.0/starVLA/model/framework/acrosswam2/runner.py",
+    "/data/models/AcrossWAM2.0/starVLA/model/framework/acrosswam2/backend.py"
+  ],
+  "acrosswam2_action_path_sha256": {
+    "/data/models/AcrossWAM2.0/starVLA/model/framework/acrosswam2_framework.py": "55272b6f22149ca4a37249b6b6d017b3e3e23c7ef85664d648ad848dfa1d8845",
+    "/data/models/AcrossWAM2.0/starVLA/model/framework/acrosswam2/runner.py": "75dec8854c3f102849d6e97a156a6dc8990adcf641948535fde2d39546131494",
+    "/data/models/AcrossWAM2.0/starVLA/model/framework/acrosswam2/backend.py": "214fc2b36f0d7bd239ecfcbf6c76edad6338b69ca2aca9e23c64e85cb5a98e16"
+  },
+  "acrosswam2_runner_output_conversion": "actions.detach().float().cpu().numpy()",
+  "acrosswam2_action_path_references_lawam_output_mapper": false,
+  "formal_v2_runtime_source_hashes_match_frozen": true,
+  "formal_v2_runtime_source_hashes": {
+    "examples/Robotwin/eval_files/batched_eval_runner.py": "541ab118a708f352bd547682c39ca8b50533e82209242d2567e8bc9356f0265c",
+    "examples/Robotwin/eval_files/deploy_policy.yml": "4b7e109db52177199f415b30e03d72252880a0503d3cedbe97fc54b52a7451a8",
+    "examples/Robotwin/eval_files/model2robotwin_interface.py": "113b742673209be881f50207e1afb7c1e1a80ff13cf8124d7b70967ddc60546e",
+    "examples/Robotwin/eval_files/robotwin_batch_bridge.py": "088145ba2ff5d8ecc9b4e5adf9bea1eccc5581900e8a70f69c79b00e6e288274",
+    "examples/Robotwin/eval_files/robotwin_eval_common.py": "8605b16fcf8021542e20e7df0585ed48af3eeb4e863bc8a7ed6f69b845560c1f",
+    "examples/Robotwin/eval_files/robotwin_recovery.py": "787eb1088c008e7aaca79bb731aa412bbddc6a5172b7a11ce1aa6960d9309a7f",
+    "experiments/run_scripts/robotwin_bridge_device_isolation.sh": "a1dfbaff8fa579b55d1afecad025835a7c65bc37f7973e7df1a239ea3dd11b83"
+  },
+  "tasks_spanning_observed_window": {
+    "open_microwave": {
+      "section": "in_progress",
+      "claimed_at_iso": "2026-10-22T15:44:54",
+      "worker_index": 1
+    },
+    "place_bread_basket": {
+      "section": "completed",
+      "claimed_at_iso": "2026-10-22T18:50:42",
+      "worker_index": 2
+    },
+    "place_bread_skillet": {
+      "section": "completed",
+      "claimed_at_iso": "2026-10-22T19:31:05",
+      "worker_index": 0
+    },
+    "place_burger_fries": {
+      "section": "in_progress",
+      "claimed_at_iso": "2026-10-22T20:30:01",
+      "worker_index": 2
+    },
+    "place_can_basket": {
+      "section": "in_progress",
+      "claimed_at_iso": "2026-10-22T20:39:49",
+      "worker_index": 0
+    }
+  },
+  "new_task_claimed_during_observed_window": "place_burger_fries",
+  "no_world_transition_preflight": "PASS_AFTER_RESTORE",
+  "boundary": "The framework factory may import LaWAM modules, but the selected AcrossWAM2 action path does not call the changed LaWAM output mapper. Only place_burger_fries was newly claimed during the observed hash-drift interval; its in-progress episodes remain subject to normal task postflight. This is a static path and source-identity audit, not a full 2500-episode result or proof of every runtime state value."
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "robotwin-instruction-seed-reproduction/1",
+  "status": "FIX_VERIFIED",
+  "time": "2026-10-22T02:50:50.917895+08:00",
+  "accepted_episode_seed": 100000,
+  "task": "grab_roller",
+  "distinct_instructions": 1,
+  "rows": [
+    {
+      "external_python_rng_seed": 0,
+      "instruction": "Hold the light brown wooden roller on the table with hands.",
+      "global_rng_restored": true
+    },
+    {
+      "external_python_rng_seed": 1,
+      "instruction": "Hold the light brown wooden roller on the table with hands.",
+      "global_rng_restored": true
+    },
+    {
+      "external_python_rng_seed": 2,
+      "instruction": "Hold the light brown wooden roller on the table with hands.",
+      "global_rng_restored": true
+    },
+    {
+      "external_python_rng_seed": 3,
+      "instruction": "Hold the light brown wooden roller on the table with hands.",
+      "global_rng_restored": true
+    },
+    {
+      "external_python_rng_seed": 4,
+      "instruction": "Hold the light brown wooden roller on the table with hands.",
+      "global_rng_restored": true
+    },
+    {
+      "external_python_rng_seed": 5,
+      "instruction": "Hold the light brown wooden roller on the table with hands.",
+      "global_rng_restored": true
+    },
+    {
+      "external_python_rng_seed": 6,
+      "instruction": "Hold the light brown wooden roller on the table with hands.",
+      "global_rng_restored": true
+    },
+    {
+      "external_python_rng_seed": 7,
+      "instruction": "Hold the light brown wooden roller on the table with hands.",
+      "global_rng_restored": true
+    },
+    {
+      "external_python_rng_seed": 8,
+      "instruction": "Hold the light brown wooden roller on the table with hands.",
+      "global_rng_restored": true
+    },
+    {
+      "external_python_rng_seed": 9,
+      "instruction": "Hold the light brown wooden roller on the table with hands.",
+      "global_rng_restored": true
+    }
+  ],
+  "bridge_sha256_after_fix": "088145ba2ff5d8ecc9b4e5adf9bea1eccc5581900e8a70f69c79b00e6e288274",
+  "before_fix_audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/robotwin_instruction_seed_bug_before_fix_20261022.json",
+  "validation": "Actual RoboTwin instruction generator repeated under ten unrelated global RNG states; global RNG state preserved."
+}

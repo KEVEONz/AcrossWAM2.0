@@ -1,0 +1,3441 @@
+{
+  "schema": "robotwin-coverage-prefix-outcomes/1",
+  "status": "DESCRIPTIVE_PREFIX_NOT_FORMAL",
+  "snapshot_time": "2026-10-22T13:08:06.352308+08:00",
+  "runs": {
+    "qwen_direct": {
+      "run_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022",
+      "run_meta_sha256": "c04ca024916c8a388f53877f06d010daf01e337e2a1ad05f171e83148bfdd5b6",
+      "scheduler_sha256_at_snapshot": "7dd4cc3ba8d530fdfd3a650d8024f1a27307d27da592cb81874f4fd25b50d3b6",
+      "checkpoint_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/study_20261012/formal_study_flow_h36_direct_20261012_s0+robotwin_study_flow_h36_direct_budget75k_s0/deploy_best/final_model/pytorch_model.pt",
+      "gpu_ids": [
+        "0"
+      ],
+      "partition": {
+        "completed": 50,
+        "in_progress": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "completed_episodes": 100,
+      "completed_successes": 62,
+      "completed_tasks": {
+        "adjust_bottle": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 130
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 113
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/adjust_bottle/summary.json",
+          "summary_sha256": "dcb10e3aa67e24cf7642e1ec318a6ada227c256ec4d2f2f2a7d6c19321de88b7",
+          "meta_sha256": "62d3b03ab8a12091cd81952fbab547ae877d977093b5216b0e6727f0908b2abc"
+        },
+        "beat_block_hammer": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 108
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 114
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/beat_block_hammer/summary.json",
+          "summary_sha256": "1efd5b1c278c03f59f0a57f6e0da5255ba05ce08c175fcabdd88835f1a7cb588",
+          "meta_sha256": "3da8d69473dfb1268a81621f5dad906133eb9c3ee0a5a8063ce7ce5dff1d5b27"
+        },
+        "blocks_ranking_rgb": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 439
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 428
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/blocks_ranking_rgb/summary.json",
+          "summary_sha256": "6bc43b42a169bbefcd2c6776992908f480e59e20a15462e868c1f9f8ecb52865",
+          "meta_sha256": "4af3a29b871f3ff72ae413a671d2440745856ab16198511f757ca07cbce540b5"
+        },
+        "blocks_ranking_size": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 430
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/blocks_ranking_size/summary.json",
+          "summary_sha256": "ca66476299835d7956e96ee12ed4b6219cd613141e7a9e52ecde1578aa9f5557",
+          "meta_sha256": "4f12ed162c4b559b25aaceb7e93493a0ef3ff9ae5487eba90f5ffc92569b1d09"
+        },
+        "click_alarmclock": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/click_alarmclock/summary.json",
+          "summary_sha256": "5dbcdf3145be19faf3ff9f3f5428174c7308f9ebda6080db5bba0f86becb8459",
+          "meta_sha256": "43d0e370807eb1ed9486bac9616d90b9822de5da18a05badd5e2bf0c0e3a8315"
+        },
+        "click_bell": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 57
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/click_bell/summary.json",
+          "summary_sha256": "2c224d5f2ec04f45d1a122a7ed581b32c153ddb28ea811f3b11d3e7ae577a62d",
+          "meta_sha256": "1939ce658aa0151db8c5e0d8877316c5c9a6699d1c5227dc74cd08e9fe2092bc"
+        },
+        "dump_bin_bigbin": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100007,
+              "success": false,
+              "steps": 600
+            },
+            {
+              "seed": 100012,
+              "success": true,
+              "steps": 104
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/dump_bin_bigbin/summary.json",
+          "summary_sha256": "cbd0fc5adffe445beffd2401d0e3b4672c539b27de27c908701d128efea552ae",
+          "meta_sha256": "b773a904925329088783152602efa0cabb43c1f71161143c01b9ddafbc6e887c"
+        },
+        "grab_roller": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 78
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 79
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/grab_roller/summary.json",
+          "summary_sha256": "5aacd74c3f3678eb0efb458b28cb730c9d4b4e37b867fa9f3ec511a29a18112a",
+          "meta_sha256": "78c3d481b77ce5734be79f6cb33772cdf187b1bf82ca57a557f3ccdd6f0d1108"
+        },
+        "handover_block": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 301
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 307
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/handover_block/summary.json",
+          "summary_sha256": "a0878762ecf818f8b810d14916589feb576cd1e98d86c6ca08d14e0bb1b9f405",
+          "meta_sha256": "4320d7a2edac0566b12da28517af0ef063a20ea91c840f437be6d2bb35c9c8ce"
+        },
+        "handover_mic": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 600
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 600
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/handover_mic/summary.json",
+          "summary_sha256": "19756eea1b385563446550e2af9a05c4e862de2391587d25fdeacfdaa2fc91f0",
+          "meta_sha256": "ffe56bc4408c71ad5b370f737a0e2362f7fb6a0f28d3031343862c8e6d74b698"
+        },
+        "hanging_mug": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 323
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 328
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/hanging_mug/summary.json",
+          "summary_sha256": "163e8d689256c0d32c5c5b3a0f081f92c78e34a0bd928a00cba34ae028dcabe5",
+          "meta_sha256": "492d0985c1568bd637c28fabc2d98370f365dac379820a97704681b581587701"
+        },
+        "lift_pot": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 116
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 103
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/lift_pot/summary.json",
+          "summary_sha256": "e3986a768266e98a1730e048ab965476152fd8aa776b1fa3593b5ecb16c3c7e0",
+          "meta_sha256": "675815626523e63796bcacb1728f11dd3db81b911d9dda661bfeebd066e30f54"
+        },
+        "move_can_pot": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 148
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 149
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/move_can_pot/summary.json",
+          "summary_sha256": "a139657a1429e44c25e81834cf35ea2d95e86b6b5c0d8c0b1a6f90b4cd3fb99a",
+          "meta_sha256": "b0584dfbe07be5c195c6348b9415ff300ae79462c3c7827874546edc8bb2c444"
+        },
+        "move_pillbottle_pad": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 155
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/move_pillbottle_pad/summary.json",
+          "summary_sha256": "79b259a7a21f55017262a62403c554ebdf00158392e6b2d69c7f58af794641e9",
+          "meta_sha256": "eec727a8d87573c7b9d838033c1e17d061449aaa05b5d5c3d916b8616c35bf24"
+        },
+        "move_playingcard_away": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 73
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 92
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/move_playingcard_away/summary.json",
+          "summary_sha256": "a0d2c7b26b4c15175c630409fd36ec2a0d4a5e8cf88d417dff9bdbd222c3e8c7",
+          "meta_sha256": "d832e2389cfe11e40fbf5cba010596aeb5aa923ea82b98b07bc698c85e01ac25"
+        },
+        "move_stapler_pad": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/move_stapler_pad/summary.json",
+          "summary_sha256": "41cb70835d2c924d4059f85983efd955e36d0be6e3228402aa72e077015f4ca8",
+          "meta_sha256": "76d95e70606cd7de63983fd4d4b9e36de95b5950ac4c19a894e6b56e68a7e920"
+        },
+        "open_laptop": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 205
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 183
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/open_laptop/summary.json",
+          "summary_sha256": "edec2703f6c0dafa10d4ada163725e047aa1298a8d2b347f9d1cc8b3bd740e29",
+          "meta_sha256": "4482bbe64585560dc6ea0b448acf20f6fe34c6e2eff3fb2e948819bc09413955"
+        },
+        "open_microwave": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 455
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/open_microwave/summary.json",
+          "summary_sha256": "083ed086b9e4819f5ba54d02012de991f882df63836f87bd7bc646116a57536b",
+          "meta_sha256": "66fa90023aba1240a014d76ca854104b6e803e68dc0d23e3a0a1630eb673505d"
+        },
+        "pick_diverse_bottles": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100005,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100007,
+              "success": true,
+              "steps": 98
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/pick_diverse_bottles/summary.json",
+          "summary_sha256": "e22f483a10e7e480057c5aa426275d27a59038338423322ae57342a670f75ac8",
+          "meta_sha256": "066ed9294972a16e2291aa16289cbc9daeb388054d7f919cf4bedf06ab3dca9a"
+        },
+        "pick_dual_bottles": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 93
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 91
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/pick_dual_bottles/summary.json",
+          "summary_sha256": "8e8d1612e7665b52bb3e8a51c692c98c6a0a420ac8cf67c57b553f2d203526c3",
+          "meta_sha256": "cc2199e28e9f1312c59e7c9862cc1d6d74b283d3573ce6e7d252a71fcfdf6a16"
+        },
+        "place_a2b_left": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 268
+            },
+            {
+              "seed": 100004,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_a2b_left/summary.json",
+          "summary_sha256": "fa83a3a4750e70fb3cf9ca5d178720b48b7d69ae76d2749f9fa496ee5d968379",
+          "meta_sha256": "5b7aad009ffde0160a63916c6a6d5c78a71eac100db454e1559b37a951c2e144"
+        },
+        "place_a2b_right": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 140
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_a2b_right/summary.json",
+          "summary_sha256": "a409848f0b686856fa405cd4db0a2111eb4ae281bc20b4a0e9b179a0eb0c177c",
+          "meta_sha256": "f1e1171791b3af38f6a64b7bb67befd65bfcfc8acce6fb7a02972af6deca0284"
+        },
+        "place_bread_basket": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 280
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_bread_basket/summary.json",
+          "summary_sha256": "bcab57d4c4b817f92cbb4727669a9b0aff8bb96d4455bed2fd5c26137f693d98",
+          "meta_sha256": "d5a7cd1417cf7bda73cae8c80e52f8759b87872be3d7d8f605520371f9a6a135"
+        },
+        "place_bread_skillet": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 152
+            },
+            {
+              "seed": 100004,
+              "success": true,
+              "steps": 111
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_bread_skillet/summary.json",
+          "summary_sha256": "3546ea5589eb8bcf0002f6a3b0ff39f6d53c734a80731696532a5d1c20c3a63c",
+          "meta_sha256": "6615e4908940c3da98e363bd41872c6514a7143193030473007d73831a32136e"
+        },
+        "place_burger_fries": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 210
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 232
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_burger_fries/summary.json",
+          "summary_sha256": "b20ea2d51f74081807c8b5c0bf1b457487acb4d95ffce6646ddc4e1ff8cfd0bb",
+          "meta_sha256": "e3e8ca3a9a73308052f1b785b0687df1b47d9f7522e98bf0017a7be77fb67420"
+        },
+        "place_can_basket": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 235
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_can_basket/summary.json",
+          "summary_sha256": "f05363452d0cf490a2f1523c0d2cab9b36ddcaed94c768cacd074b113ecbbd2c",
+          "meta_sha256": "ea12caa2d7b8a7f47d63ec4762da91ef3ce4eac3dd2b9c3449fa4d4715aa5ab6"
+        },
+        "place_cans_plasticbox": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 241
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 242
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_cans_plasticbox/summary.json",
+          "summary_sha256": "7d2cf68ccb94e0693ac301627688120150377d28d222d6a7a8db9597c58ec9ab",
+          "meta_sha256": "aa642f69c38d6e03690a1a488c0e4e01aceaec9c51a941b88c50843aa7371a4a"
+        },
+        "place_container_plate": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 298
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 132
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_container_plate/summary.json",
+          "summary_sha256": "88285c642984b62c2a44a1962e1a1e37fdccb16f43d65de83959a59c4f922975",
+          "meta_sha256": "40b650d44af68004187f8dc8598c0e9f3b19ab384b128db285cce3af08532721"
+        },
+        "place_dual_shoes": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 600
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 600
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_dual_shoes/summary.json",
+          "summary_sha256": "260cdf23a0835369a9a98ad1bd1292b77e79e2e3f3e053087ca4c931f4e6f4e1",
+          "meta_sha256": "d25fd870cecd8d80ef83f0d4bbb3cd9aa776319da460cba58137989a318987ce"
+        },
+        "place_empty_cup": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 500
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_empty_cup/summary.json",
+          "summary_sha256": "dcdc40022073a04a2e4655837a8fea9455c29f2a0dff0abb253805bd5939e380",
+          "meta_sha256": "6f75c06b04c40eb54ff482a92e0aa70ba911d0e4da059fec77e2d202a6b58419"
+        },
+        "place_fan": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 164
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_fan/summary.json",
+          "summary_sha256": "e5a1c35b8e7b40ed1e90ef2fc485714d1f4d766a6d1d907cb03d9a652c479e9c",
+          "meta_sha256": "b7aea39f4ea3a603c892ab335b1ad11af6cf06c477200bb23588bfbbec107c18"
+        },
+        "place_mouse_pad": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 138
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_mouse_pad/summary.json",
+          "summary_sha256": "3212fb38e2271d9ade5d17012fd29d004059baf3bc45929c82637229c3f91869",
+          "meta_sha256": "15aa89f7e78291050ba0fdb9f31d527f921a06d03f3cdf117a93557fdf90257a"
+        },
+        "place_object_basket": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_object_basket/summary.json",
+          "summary_sha256": "7e754de6a7fd29ea9914f1091bfda51caf51e4c08bb86e1a481e0ce312d9e858",
+          "meta_sha256": "1cb07758b1b72584523179415f81207c8e2e4949edb1c48054b7c8cffb3f5200"
+        },
+        "place_object_scale": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 136
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_object_scale/summary.json",
+          "summary_sha256": "bcebf647ca3d5d93ac95215bbfee1ec587ad948775b34a46c69379389693e704",
+          "meta_sha256": "db3c80dbc5898984e64461b1a0285d41fa2d6cf8edf44152c81d0c6896fc78e2"
+        },
+        "place_object_stand": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 133
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_object_stand/summary.json",
+          "summary_sha256": "b212bffe85b4423e6385d0c1353903c123df1bc3195559e63f693ca312ae0e36",
+          "meta_sha256": "29e1a8090ea6d8e629b8a8f395e891a20bcf7f392bd9bd32d40d5b9017821d28"
+        },
+        "place_phone_stand": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 113
+            },
+            {
+              "seed": 100009,
+              "success": true,
+              "steps": 116
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_phone_stand/summary.json",
+          "summary_sha256": "f5d8f64747e77b8fbd6f810994007e92a26e4fbb8aba17705866283e413def3c",
+          "meta_sha256": "ae6c74471147a9774b08e34fdc6ede028f2402c704e0d940f4a0afcd709724be"
+        },
+        "place_shoe": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 143
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 167
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_shoe/summary.json",
+          "summary_sha256": "168921d13bb39d0f6f6ee76231d4f546183c6b1099b83043596ac245149ad8ca",
+          "meta_sha256": "a2de32ef1d941babf8247022273d572b1026f3e1c920c3a005244d1d879c57f4"
+        },
+        "press_stapler": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 84
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/press_stapler/summary.json",
+          "summary_sha256": "ba54058a553188568190d9d45863776b085e0345c05cf680241f3b169269fb8c",
+          "meta_sha256": "80df05d38f94c204d9b7510b95cb3549e4691b43b3522aac36cdfcfe6769ab4a"
+        },
+        "put_bottles_dustbin": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1700
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 731
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/put_bottles_dustbin/summary.json",
+          "summary_sha256": "95bbe84b4623f05f18fea0b6944719684cd120059e857aed05381932de2ef426",
+          "meta_sha256": "a4aa937b4b676703a8bb3c89c022e7a9db7f5b5a2f17339f6870da2ffdbdc2ef"
+        },
+        "put_object_cabinet": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100009,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100041,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/put_object_cabinet/summary.json",
+          "summary_sha256": "5a9eb30ab6ea8450698ae833a6931f0ef5591e0ab2804e722b3304ad8a7913a9",
+          "meta_sha256": "c3bfe4be0df3974662e19d3ba578dbb6608ebf706149b2f5890a510c5f9dc86f"
+        },
+        "rotate_qrcode": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 139
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 148
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/rotate_qrcode/summary.json",
+          "summary_sha256": "1cfac1be796bcff3f93949d759d466885ef79cfeee9eae07eb7d6a7a3e9d7527",
+          "meta_sha256": "bc7172c398f0a32d0db29b1e9b1e7ec1c14359d511f62e16a602d9ebfa7e1a1f"
+        },
+        "scan_object": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100007,
+              "success": true,
+              "steps": 139
+            },
+            {
+              "seed": 100009,
+              "success": false,
+              "steps": 500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/scan_object/summary.json",
+          "summary_sha256": "a1cd4ea05792454799c01813d41f830829db2b5a07920afb46561dd46ebb6ede",
+          "meta_sha256": "59ea8df972485a4c2a0612836cefef595e52a59cdb120e10ae42e5658cc1bcae"
+        },
+        "shake_bottle": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 73
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 94
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/shake_bottle/summary.json",
+          "summary_sha256": "86c65ef024a4d3e5d8974398f2086160ccac4f73d5c15ae66945e86451146253",
+          "meta_sha256": "b71cdaa25b4bf9261fe9bfb1427fade91ebcba7e6095eeb3e2794498816978a3"
+        },
+        "shake_bottle_horizontally": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 70
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 94
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/shake_bottle_horizontally/summary.json",
+          "summary_sha256": "f39e3fa7927b83cfecff811db61e8965ed1fde2f1340eca8067899112e95f74e",
+          "meta_sha256": "87d524246604d7c544be6a158ea9c9cc182f531a82665995bbb59ce15c7df8c6"
+        },
+        "stack_blocks_three": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_blocks_three/summary.json",
+          "summary_sha256": "b48e8163ead3548ba723855d111f1ad49152414e6809e049e9a796293c85367d",
+          "meta_sha256": "b91663e5df29f4870a94d5b6e1f3aaf1e94e2c06d41f7f606e1a758b834feb4c"
+        },
+        "stack_blocks_two": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 800
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 285
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_blocks_two/summary.json",
+          "summary_sha256": "b9c1abdecaa3ff5057f9515bfc2d989c5916696ee656251ce782e50d286b150d",
+          "meta_sha256": "efbb6956134397dcb5b1192db47918ba9546596cb23c2d7439f1ca30c7a75e27"
+        },
+        "stack_bowls_three": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 451
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_bowls_three/summary.json",
+          "summary_sha256": "b224cc8413ddfeb324bc27883f8300219233e991f64df36552b2adf0b99d4c92",
+          "meta_sha256": "6e405df51477bd71f0c08583bc1a188dd47642624d12e63384359b859e1f2fdd"
+        },
+        "stack_bowls_two": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 900
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 252
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_bowls_two/summary.json",
+          "summary_sha256": "fc73bdab506f5b421b7a4796f0dbab8f2d7b30c6cb0891dbb4c626a39d4fc0cf",
+          "meta_sha256": "53a21ae93f9d4530adb4137fb8b7bb814c7c23235686de1dbaf4cbdd7705b90b"
+        },
+        "stamp_seal": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100003,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100004,
+              "success": true,
+              "steps": 127
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/stamp_seal/summary.json",
+          "summary_sha256": "df12a08ee9804d03d1756bb6187c9ed1de46a8301cae7956f1b251c8c3b9047b",
+          "meta_sha256": "a8d565110b6118340e7c83329c656e7f08e32c80e3a4b6f27b7ccf40b48aa1ab"
+        },
+        "turn_switch": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 87
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/turn_switch/summary.json",
+          "summary_sha256": "a4236aefc699d02de66655d2af9eb21ee3c606e5f2c6aef553cbec2aca323dac",
+          "meta_sha256": "7d54457768178fe7775a32195c239147a376d6aaaffa429a8ee2dd51c8694c71"
+        }
+      }
+    },
+    "qwen_none": {
+      "run_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022",
+      "run_meta_sha256": "1408c6f78cb8b3f36006b11c46525f1d7bd146d01c2078a7c106ce77c086f41a",
+      "scheduler_sha256_at_snapshot": "4dfa4d3a9c12df1d5b7dd7101c35e1df1ca08699ffab95d06f4899724b96a3c7",
+      "checkpoint_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/study_20261012/formal_study_flow_h36_none_20261012_s0+robotwin_study_flow_h36_none_budget75k_s0/deploy_best/final_model/pytorch_model.pt",
+      "gpu_ids": [
+        "4"
+      ],
+      "partition": {
+        "completed": 50,
+        "in_progress": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "completed_episodes": 100,
+      "completed_successes": 40,
+      "completed_tasks": {
+        "adjust_bottle": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 113
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 130
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/adjust_bottle/summary.json",
+          "summary_sha256": "6b1a76c73d882786fc8a2ab3a78cde3c50db6dcbe259d1272ac2fbd54e0f08ec",
+          "meta_sha256": "a1403aac80043249962f61fb8f13a104040d94f006d14f2db868109b41546307"
+        },
+        "beat_block_hammer": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 91
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/beat_block_hammer/summary.json",
+          "summary_sha256": "a0f565b3de8d40cb577f5ff8cac7d578a79da2a4114a6a27e0c0b61acca07b64",
+          "meta_sha256": "b8bf2be7e4e2c9d4ef6580918b1c61298c4fd6baad038139d671add77a5ed615"
+        },
+        "blocks_ranking_rgb": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/blocks_ranking_rgb/summary.json",
+          "summary_sha256": "69bb1bad11206bdfd8046ce57bbbe5d5de1f75d5938df29a7d304267d5e48725",
+          "meta_sha256": "b52418095100aed91920fd5882feae5abf5cafdc4647eccdbf9c79793a740079"
+        },
+        "blocks_ranking_size": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/blocks_ranking_size/summary.json",
+          "summary_sha256": "f22ff57f77c8b2cf8a320fe46bfcedb4197f690751e1068fd6e00bc569f2be3e",
+          "meta_sha256": "b4fddb3dfe453615455b0ce73557238d0d6da11d172bb14348d13eba45879bea"
+        },
+        "click_alarmclock": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/click_alarmclock/summary.json",
+          "summary_sha256": "67d92f93ce42ac4326ac9d41cebacd65cd3c2666b1d549bc61d6ddd01c6d348c",
+          "meta_sha256": "7bfadcf517a5d85af618656134e440714c04333ef389213bd61ac15a8e915db7"
+        },
+        "click_bell": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 45
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/click_bell/summary.json",
+          "summary_sha256": "f03c10014a529292292dc34b8171d6d4b8d5c81cabe9f586ab9f161df8d3ece8",
+          "meta_sha256": "dbe607e2a35a2b8c5f883e7c1acf50ed890188506cc15606f4480733d16fc284"
+        },
+        "dump_bin_bigbin": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100003,
+              "success": false,
+              "steps": 600
+            },
+            {
+              "seed": 100007,
+              "success": false,
+              "steps": 600
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/dump_bin_bigbin/summary.json",
+          "summary_sha256": "3cff439ed8095857ba31a638c99aa69816891d24e40479f157aabdd692e9e337",
+          "meta_sha256": "892529e355b7b097403a22c524741cbb8fc3d8e2a018a3a6cf96e8968b5419ba"
+        },
+        "grab_roller": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 93
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 139
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/grab_roller/summary.json",
+          "summary_sha256": "ce27d3e2cdc4fc64a04c5096e32781960c3c4621555310580e13379b362277e4",
+          "meta_sha256": "9dfd45bf5cdd1d9d381acee626bc390ebe669e6066d50037367a23a33330fb9a"
+        },
+        "handover_block": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 800
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 800
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/handover_block/summary.json",
+          "summary_sha256": "5bdf9378e575a76ef52318f492bef514134add9dcf5e282872be3269ee5fd1c5",
+          "meta_sha256": "f7f9899d2bfb394d25fa25b0039f26a86422e70c9e957c188621e50134971fa2"
+        },
+        "handover_mic": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 198
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 201
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/handover_mic/summary.json",
+          "summary_sha256": "1814d6dbfb75a43b17a36d54007ab5d2b106f6e7cabaec989f61eeb9db43ab17",
+          "meta_sha256": "541ad80bd38f763e757e560cac09664506b07daf23004d878208678899e22d37"
+        },
+        "hanging_mug": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 900
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 900
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/hanging_mug/summary.json",
+          "summary_sha256": "65a0e1338bd226a797c890bd107cdcd679e7d356c5281df88b97c33e1ed5ce7c",
+          "meta_sha256": "ae007799fc5113e5339fab1dfd14dbbd490b7876bb00043dad44ad6d5bf4d03b"
+        },
+        "lift_pot": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 125
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/lift_pot/summary.json",
+          "summary_sha256": "e21247de5a110330a532c61e76558e3917564dd80c7a1ae3a6bb6e82f1b31159",
+          "meta_sha256": "65e2dda2f15b913753851023401bac223e3b1e7a9a388a79b973bde3b6d5be88"
+        },
+        "move_can_pot": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/move_can_pot/summary.json",
+          "summary_sha256": "5de2f6484e564cfdeb517611b1e66bf2b6a117dfac081c59c5d2323a4802adc3",
+          "meta_sha256": "daaf414c44b60e5721c08238b15fb415b10d257e321d50b8d05c7892539019ce"
+        },
+        "move_pillbottle_pad": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/move_pillbottle_pad/summary.json",
+          "summary_sha256": "0b2d00b1acef34af5dd3bd5847b1d75267d5306d4668c2cf372a766a0ea83397",
+          "meta_sha256": "0da325e0c43326f1f548f8b38bc647a1166d1a171b78df00b64b619ac88766bd"
+        },
+        "move_playingcard_away": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 77
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 127
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/move_playingcard_away/summary.json",
+          "summary_sha256": "1f93586a13cedce63f3997635819c75b9630453305d9098507ad1c7f7138a67d",
+          "meta_sha256": "ba5d16a4851a4b37dc14466dca1f761fd24598738a2afeb50cfbf0f15573de03"
+        },
+        "move_stapler_pad": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 164
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/move_stapler_pad/summary.json",
+          "summary_sha256": "f949657e3e6f8f0de4eb854768fe4cc31457fdb2ae54e4df32c4a985aecf6d5a",
+          "meta_sha256": "617c07e7eee2d130a8b4c8f5fba32cc4866cd56f8801b81526bd1a8234edbc78"
+        },
+        "open_laptop": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 277
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 290
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/open_laptop/summary.json",
+          "summary_sha256": "639b79407c695be773a0b73b9e9e8063406a1cc722195243f65ed765dd5f637b",
+          "meta_sha256": "e47ffe9bf5bfa24bb7b249e7b14bd30f7f49a15e9a7b1858739eaf1e6bbf1b83"
+        },
+        "open_microwave": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 308
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/open_microwave/summary.json",
+          "summary_sha256": "2cc0782ed9337fe38b04be2e96153f7c0c7ec312ae9ea04490b0092d0c391e53",
+          "meta_sha256": "5cb084a585729ee24889236b6f747f4eab8f91fbc19f0d7131f0920b2467cc48"
+        },
+        "pick_diverse_bottles": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100005,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100007,
+              "success": true,
+              "steps": 101
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/pick_diverse_bottles/summary.json",
+          "summary_sha256": "c944764e4a0d7ef9aca05f5f7f57e284893fd128823c4660495417651413a777",
+          "meta_sha256": "c2878c94e6a0dba67cc3d4bc3cfae23ba8f0b95b229946df7ee2d3f5ad729333"
+        },
+        "pick_dual_bottles": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 94
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 109
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/pick_dual_bottles/summary.json",
+          "summary_sha256": "3154d50e3a3a1e97775abf6a2df04e1b1763068de918fb2183749b4c3354a8b3",
+          "meta_sha256": "2f8a86b5c8cb92743b72a1a6bbb15f1a7d59d0a1377e70a7b7872f821e0125be"
+        },
+        "place_a2b_left": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100004,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_a2b_left/summary.json",
+          "summary_sha256": "e6fa5bf807d447a4a2c1e2b1bfd64d16e01a63fdf1065dc7faedc3196eb69dfe",
+          "meta_sha256": "c7db8b68086060e9b80898b7485804866024876212aeabfca21aaf4d1553a393"
+        },
+        "place_a2b_right": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_a2b_right/summary.json",
+          "summary_sha256": "4041f949d3b36bf713f026ea3321944d87438637a5c154b67229f08771819c83",
+          "meta_sha256": "24eb432e28dc0d5e858a9924eb34febeb4fd38df81330fa385bd7b1ab7278bc9"
+        },
+        "place_bread_basket": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 220
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_bread_basket/summary.json",
+          "summary_sha256": "08e7630e1eba7481a249d847cd1170a08cb64d5c5be035dffdf0a6404e383c26",
+          "meta_sha256": "751ff02ed87e8bdd8aed56e6d9748d7d7ecc6af0f4bb0a0c1ba502f1ac94da1f"
+        },
+        "place_bread_skillet": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 500
+            },
+            {
+              "seed": 100006,
+              "success": false,
+              "steps": 500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_bread_skillet/summary.json",
+          "summary_sha256": "220cb438e89257d7cd022b97ba2158d4081aba1c7c11e31810fd1e4254581a48",
+          "meta_sha256": "b48503e0ca70991ff994892618d4460480936fc32f8e08af5a48c2a0b49264a8"
+        },
+        "place_burger_fries": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 207
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_burger_fries/summary.json",
+          "summary_sha256": "7879b1868a1544559de000d6089811fb7bcdd8b9b9dae8bdd82f8b6d1aaa4edc",
+          "meta_sha256": "90a44aed24aa88bd1e1f1863ddc2f497294dbdce718af2044ab09dccec360fd6"
+        },
+        "place_can_basket": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 258
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_can_basket/summary.json",
+          "summary_sha256": "5320a453c94bcf19842c21d994598ff2df870ca04963692aa3c798c4be138569",
+          "meta_sha256": "4377dbf7e2dcaa282eaf520fab12f6374b758a875e5d676ad690101d509cdedb"
+        },
+        "place_cans_plasticbox": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 193
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 208
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_cans_plasticbox/summary.json",
+          "summary_sha256": "a8da19c05fa0d42d2a88b7de28e6c1076ddd77049ba240dcc7fb2726dcd3eb3f",
+          "meta_sha256": "1de189325283c6dde8186951ebf0d359fecccfc2cfd35eafdf3bfbc3dec8bf20"
+        },
+        "place_container_plate": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 187
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_container_plate/summary.json",
+          "summary_sha256": "4aa1b95b53672dcb8dff03652b95d9b9c8bd4217d59b5bec632eba45dbe76fd1",
+          "meta_sha256": "30d7aaff1ad43210d2df8aa773c64fdd73539d5888482931ac81a32c2ea2f4f0"
+        },
+        "place_dual_shoes": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 261
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 600
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_dual_shoes/summary.json",
+          "summary_sha256": "b25c772f537f3289590a60872770dd84b8ff7dee2993163d3e8a53280287d971",
+          "meta_sha256": "917efcbcdf32e56ef05ab44d390be5339cc4281ddce1b81607d03976a5ea8770"
+        },
+        "place_empty_cup": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 133
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 138
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_empty_cup/summary.json",
+          "summary_sha256": "87b1e0c4f5f9722b42c6895b84c9970df7b8882d66a81e2b46919740e4e70560",
+          "meta_sha256": "a41a496476403c74203faa4a7073e13a2f449c639410c659e8f0f1cf10b1ba24"
+        },
+        "place_fan": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_fan/summary.json",
+          "summary_sha256": "179584ae627b56ae5ced90546256adff11f0b3ce6f0c1f8a2e18df2834fa6d13",
+          "meta_sha256": "81a84be07e5a9003d419fc1c0bde4d778488a03ecd0dc2229257aecc6df68132"
+        },
+        "place_mouse_pad": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_mouse_pad/summary.json",
+          "summary_sha256": "2d7b44bb99ed339851dfb47f352a5b30717e99ef089b1994d9d5e39ee276b2b1",
+          "meta_sha256": "01d5484e6ce53d5d08d04036664cd10322fbcc95622c1b5495b84217aacef9ff"
+        },
+        "place_object_basket": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 220
+            },
+            {
+              "seed": 100003,
+              "success": true,
+              "steps": 230
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_object_basket/summary.json",
+          "summary_sha256": "58cd19dffaf796c3a224d5c1866b699df5967afd8f71d65f66e3d9ecfde6183f",
+          "meta_sha256": "79d2095250c4de592a986e82c9ffa9f92f92b159d1eea71ac5f0c4de52f07ee9"
+        },
+        "place_object_scale": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 132
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 138
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_object_scale/summary.json",
+          "summary_sha256": "49e888412f56fd79a03b116fea341c0d99eda9869369734093f558a3e31a01f5",
+          "meta_sha256": "f80877260ed1b657ff16106d1917e724590b8adfe36df87ec458234716ff3e52"
+        },
+        "place_object_stand": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_object_stand/summary.json",
+          "summary_sha256": "bd2eebc5da61708f90af69283c0e7a678ede44eb0e341a0f24ccebce77e548cb",
+          "meta_sha256": "f6594f4572eb9eb256411b41a67010347f46f2af5bb18957a128a221c76a501e"
+        },
+        "place_phone_stand": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100009,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_phone_stand/summary.json",
+          "summary_sha256": "fc92a0eb968fd49c9204b58acd244018d69cb463750ba369912fa8cc444bd880",
+          "meta_sha256": "11eda7f8e14ed25765b4d16bf0650824db7edb142ba28335557535bb2e6f6f3e"
+        },
+        "place_shoe": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 143
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 135
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/place_shoe/summary.json",
+          "summary_sha256": "821a82227a59a4002e2b28fd2392e64f0140b7d9d17b9feb7a503f99aa4c5fbc",
+          "meta_sha256": "724b353ee9bd6d3de020db71ea59dd9f92a4f63314095ec338d560daf8ba3a13"
+        },
+        "press_stapler": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 68
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 342
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/press_stapler/summary.json",
+          "summary_sha256": "ecadc78f6b0f2dc5d75665d288a311bbc850023f4011f34a055855280b369952",
+          "meta_sha256": "e161082bb3337e3543a867d924507b4fd9f3cf975a7078776435fbf5a91a5e27"
+        },
+        "put_bottles_dustbin": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1700
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 1700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/put_bottles_dustbin/summary.json",
+          "summary_sha256": "8be16d1b5664fbc6bda8f2b7c633a6b538788612c5ae7f14f37e60bf716d81cb",
+          "meta_sha256": "caaac1cff2153eb7b1b2f0dbebd1be7fe87effe6d9ba6887f3b47e1aaa5e7944"
+        },
+        "put_object_cabinet": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100009,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100056,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/put_object_cabinet/summary.json",
+          "summary_sha256": "ee1d7b995cfd684912a1ce2e02c4e34b667e0f4d88a3f5f1bc729907163829cb",
+          "meta_sha256": "2ad07d474641d23d48cff53b4b26db0d67bc46a9817ff54909166c02dec33188"
+        },
+        "rotate_qrcode": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/rotate_qrcode/summary.json",
+          "summary_sha256": "043fb28abf49bb10cc7c9789c201199a4b4560816ff83fbd451f3ec725f1aae1",
+          "meta_sha256": "a090bd80f7c1f24f6a2024ed8e8483a1fe3cd33c3830d28d60856061aee1d7c5"
+        },
+        "scan_object": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100004,
+              "success": true,
+              "steps": 180
+            },
+            {
+              "seed": 100007,
+              "success": false,
+              "steps": 500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/scan_object/summary.json",
+          "summary_sha256": "0f02ec3228584a6469b1ce1b852d107d549027cdf27b47d8d1b412fada851445",
+          "meta_sha256": "7a40e21c469571a56a14395a29c90b61572fa783e7917e255c87b5fcbe393bfd"
+        },
+        "shake_bottle": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 162
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/shake_bottle/summary.json",
+          "summary_sha256": "68f2311114bcdf1970afc4268735af659a2727d98a36409c1753d7913ff487c9",
+          "meta_sha256": "c806e50ad5d97107e2dfb57e714ab71858a3113f6f80a1883b6630e0a5b013c9"
+        },
+        "shake_bottle_horizontally": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/shake_bottle_horizontally/summary.json",
+          "summary_sha256": "99df136a8a7cd50a7b7d33dce76b90a9399275e61910d9dc32e9d76ba6df97b7",
+          "meta_sha256": "4c3ebca2e7fcf971cb964c5751a54e93efe4a0b68ae93e4eaaecdfd9f81e40de"
+        },
+        "stack_blocks_three": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_blocks_three/summary.json",
+          "summary_sha256": "d9fea44105d93fa4b96c49ea024788dab2904b570a3260b2e9a21a097c4fd653",
+          "meta_sha256": "f31895c9b99e4ac90547bc16e131c5b2b69cd94ac7a2d3916de4bea17398e866"
+        },
+        "stack_blocks_two": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 800
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 800
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_blocks_two/summary.json",
+          "summary_sha256": "e762a7f55fb7e7a1040fb4fc487964876d6629c44c274c28fc338ca6e6b7c6fe",
+          "meta_sha256": "b8b96790b2870cbe9f3f2889098b3c2405a4d9ad727a62367f0403193551b6e8"
+        },
+        "stack_bowls_three": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_bowls_three/summary.json",
+          "summary_sha256": "f6f9b8645ed9ab1fedd1aa160a03e946e576a3917fc2f953c34740b06bee2e37",
+          "meta_sha256": "6ef5ece36e68c3eadbffd6b12a124691c479e4c056d0d0d1a96a343b4123edae"
+        },
+        "stack_bowls_two": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 900
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 271
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_bowls_two/summary.json",
+          "summary_sha256": "d6c6f746971db86d2fc40f638cec534951037714ad00e6882d9c726bbbea2e5d",
+          "meta_sha256": "8744501dfd9085bc1c335672cde871480e79ea86d2d0548ae343371137c87815"
+        },
+        "stamp_seal": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100003,
+              "success": true,
+              "steps": 141
+            },
+            {
+              "seed": 100004,
+              "success": true,
+              "steps": 189
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/stamp_seal/summary.json",
+          "summary_sha256": "8cfa1c7ca3b8223bea1011c069ea58a19b8dd298ed7d0da185811c0c4e9a601c",
+          "meta_sha256": "63869b4bf4c0e23ea1b598c16c8acb902991da1f6293044381705eb6b327b8a8"
+        },
+        "turn_switch": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/tasks/turn_switch/summary.json",
+          "summary_sha256": "d0d8b8ca139a283e1f3c4ae8b412e28af1afaf9f6e89a6058bfb9d9a779453c2",
+          "meta_sha256": "5c20a6d737c2e46a006f0e6e031045886723e65a1337e840cbb7581a1322c81d"
+        }
+      }
+    },
+    "vam2_l1": {
+      "run_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022",
+      "run_meta_sha256": "aaded6de392454547cb64a02fa555c94e7556abd247d56ac57fadf3a405d29ef",
+      "scheduler_sha256_at_snapshot": "95c25d31ff71346b25d0016decca00bebd66856a099a02b6631c1e7d3383e919",
+      "checkpoint_path": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/vam2_fullrobotwin_20261019/formal_full75k_20261019+robotwin_vam2_multiview_full75k_s0/deploy_best/final_model/pytorch_model.pt",
+      "gpu_ids": [
+        "6"
+      ],
+      "partition": {
+        "completed": 50,
+        "in_progress": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "completed_episodes": 100,
+      "completed_successes": 3,
+      "completed_tasks": {
+        "adjust_bottle": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/adjust_bottle/summary.json",
+          "summary_sha256": "45cd92b0259f2adf87e5bf45a5834ae0a8bddc1e7825817c76d079e6b2c744a0",
+          "meta_sha256": "b7fb49c83e3cea55663434bf1db89e0b764a18c692835f168802a08eb70e1cb2"
+        },
+        "beat_block_hammer": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/beat_block_hammer/summary.json",
+          "summary_sha256": "edb902e70773e574209bdf44ab22618c65c1fb7c3a20c6b5ce9ef3c7512adead",
+          "meta_sha256": "9c91be813dd74f7cd1d4ddb2a43df6a1836edb3d8c16b3eb0dd4687b2ded6e77"
+        },
+        "blocks_ranking_rgb": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/blocks_ranking_rgb/summary.json",
+          "summary_sha256": "ab59ad25da0bc8adc253bef8e6ac13d42ccdead5e3203b037970d7fa78287d33",
+          "meta_sha256": "dd490fa96a5026d9dd218fdc8dbedc7910ec9a0ee605c1e513a994e81ae8d340"
+        },
+        "blocks_ranking_size": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/blocks_ranking_size/summary.json",
+          "summary_sha256": "411eb2ad10376fc6f02f65458337260cb3f8a6a7efe6ae51b34e184abeb1313c",
+          "meta_sha256": "0bda462230c00cd956b5aff27f5ab67623677d3c687ab9f6899ba915b16e7467"
+        },
+        "click_alarmclock": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/click_alarmclock/summary.json",
+          "summary_sha256": "f272bf205164fb313cc1874ba93df0d8733adace8b88a9ab054f59dd4ee60611",
+          "meta_sha256": "c559a5227a4e93f65c786aa3db046feb4919cf3e1543d5611a17831c08067fae"
+        },
+        "click_bell": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/click_bell/summary.json",
+          "summary_sha256": "0ddc2154db4796d4d6ad80368e7d6c868887d3ee321a2bbc441e8be6ba249053",
+          "meta_sha256": "c59e2cf26e1888656c750a99709fd612fd1f9ed6a1e26b473f5e43f6431d221b"
+        },
+        "dump_bin_bigbin": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100007,
+              "success": false,
+              "steps": 600
+            },
+            {
+              "seed": 100012,
+              "success": false,
+              "steps": 600
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/dump_bin_bigbin/summary.json",
+          "summary_sha256": "523591a4437bc06c97c056ff6f7745587baaf1140c932775ffb8f1b36fd22e25",
+          "meta_sha256": "952e43ac57da26ea21312693b83b6da4475772517fdfceb4676407bba46ecb02"
+        },
+        "grab_roller": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/grab_roller/summary.json",
+          "summary_sha256": "4ef42af7478ba92e22e6ee8fabf78b0bb62f3e407e467d35dea0a03ee9b92ba6",
+          "meta_sha256": "c09c1021370e6cc9076a71e34edec73d7d5f0ec99b144fac8a705e8c91c582a4"
+        },
+        "handover_block": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 800
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 800
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/handover_block/summary.json",
+          "summary_sha256": "ead7a27da0ca53e196ea751567a959c83abc542025b67c8daa003f76cf11fba5",
+          "meta_sha256": "0703eeb0bc239c100f267f5b2a75ee94b9a228e06f12f386b74a522f5ed64c6a"
+        },
+        "handover_mic": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 600
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 600
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/handover_mic/summary.json",
+          "summary_sha256": "3cc3b5ad8d987ea86c2686748645b541c67fd28f739f18863bd6029ad479b268",
+          "meta_sha256": "2cc6177d0900556771ec9abb353e8c77c7a8d17207269c5b075c44bf4a59443f"
+        },
+        "hanging_mug": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 900
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 900
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/hanging_mug/summary.json",
+          "summary_sha256": "55fe690af76bea685cbde403cd03ee9d3c7cd4ba18652b903901a2696f3f6ac8",
+          "meta_sha256": "cb77e1ba01ad7446262688d138b1ae241f8c565e545202c6643df37503e90d7d"
+        },
+        "lift_pot": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/lift_pot/summary.json",
+          "summary_sha256": "970e9abfe5f5b36ea1c00ac8346e8dd91d5e10351729604abe97dc0299fedab3",
+          "meta_sha256": "ca6d5589f5fe567ee634b964ede4268a24bc16f4db1b5e348d656b45b4d797ed"
+        },
+        "move_can_pot": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/move_can_pot/summary.json",
+          "summary_sha256": "79f097976b87652a32113b260424c9026696045e342f874ec4421875fb899298",
+          "meta_sha256": "aac51c53fcfda12e1d927cff9ca024f33728e3e1cc346e339a27f600e667d3f7"
+        },
+        "move_pillbottle_pad": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/move_pillbottle_pad/summary.json",
+          "summary_sha256": "76b75c50121c7e73d3956488dc2396a9aefb5d116042baf956c412fabc788b6a",
+          "meta_sha256": "064a1b48eb400d1f01b7f288a42ec96539ec55dd1af9f5c9552d6973529446c6"
+        },
+        "move_playingcard_away": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/move_playingcard_away/summary.json",
+          "summary_sha256": "465cf68e388deff9638c46c76360ca3100305c79d315127a22db163571ffced7",
+          "meta_sha256": "5fa5da723e2bbdead2ce197675c37b635582f546eeb96ff3cc1c9bd9459e8d7c"
+        },
+        "move_stapler_pad": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/move_stapler_pad/summary.json",
+          "summary_sha256": "7329e16152ea88760beef178d15d17674c3c684192048fca2e65f05a9dc6d3d9",
+          "meta_sha256": "673409d66404995006e4d6e4131af9c23538eabaaa31c8afd61030f3cad03a27"
+        },
+        "open_laptop": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/open_laptop/summary.json",
+          "summary_sha256": "636d9fa4ef21bc99ba84698abe855bc7de5208aeb259187563308883ea3300b9",
+          "meta_sha256": "33f82d9a2b3edbb3f35901823546e67e30060b19ba08b1926800ba1b4b940804"
+        },
+        "open_microwave": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1500
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/open_microwave/summary.json",
+          "summary_sha256": "8b9f16085c8067e7b1d5a17e8da622ac8225779eca85de02e7afbfd6d56f84fe",
+          "meta_sha256": "0179d7771ef2b47fb45fb85245108c102e79f2763d9d6a4edcb7251fdc7a6fde"
+        },
+        "pick_diverse_bottles": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100005,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100007,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/pick_diverse_bottles/summary.json",
+          "summary_sha256": "07c3c8d87f34297059787e30bf20b0824fbb70fa3b2afa64622b7fc273d4393e",
+          "meta_sha256": "7ef54751993fb7ea6e1608e8e6702b9c78a610723d5f5001c57eb528c1a9b550"
+        },
+        "pick_dual_bottles": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/pick_dual_bottles/summary.json",
+          "summary_sha256": "cd914f566e2e8dec2196c8735dfa626c1f9fd3496f8b909d4e0d256f28c78720",
+          "meta_sha256": "4bcc2422b433c7331dd0ca59fe7a863e2ec200190d005dcfee5bc1347d987a7a"
+        },
+        "place_a2b_left": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100004,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_a2b_left/summary.json",
+          "summary_sha256": "0a84a06ca0fee84b311100f91505a75af4e42c237bc7361624dd97d046253e9f",
+          "meta_sha256": "55d3a241c6228bbf27c01641a82e572bab9ebab072366f7cf333404c90ce2926"
+        },
+        "place_a2b_right": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_a2b_right/summary.json",
+          "summary_sha256": "d3b619b38a038f72c162762a4e677db2bfe1b3a0c072ba56e9a76ac47b75e410",
+          "meta_sha256": "565fcc1aaf3141564ad8123254e4b0232fc5ea31be26a984472d6c413be2d28a"
+        },
+        "place_bread_basket": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100003,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_bread_basket/summary.json",
+          "summary_sha256": "e289c5972eab634acffb49c0d086ae696118fd43dc2b9e7d916f86b9bc32e4fe",
+          "meta_sha256": "0e5aa12efae970bf8f74bac294273038e22be6523df717be7383c98c2feeeb76"
+        },
+        "place_bread_skillet": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 500
+            },
+            {
+              "seed": 100003,
+              "success": false,
+              "steps": 500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_bread_skillet/summary.json",
+          "summary_sha256": "07acdd23432fc69c8e911292c262d4392e6a783a135103937175b661876942f0",
+          "meta_sha256": "d5b3aaa2973127b6b4eff8ef1354a821ce671522146cf515fb72eedb57453921"
+        },
+        "place_burger_fries": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 500
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_burger_fries/summary.json",
+          "summary_sha256": "216a226d9aabffb6d8a59f50299b20ff986f0dfdd4237b893c4738dbd3454319",
+          "meta_sha256": "9a8600024721209e72a849035d6bb824f86ca083e3bd00d77d38583f74624a25"
+        },
+        "place_can_basket": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_can_basket/summary.json",
+          "summary_sha256": "f9d00d01c2a176e3515862f8b797f75595324e345da6beae0236221f84802498",
+          "meta_sha256": "e17c14150c6fab546a0253ce8558f526653ac7293d3bdac2fc958925fa2086a6"
+        },
+        "place_cans_plasticbox": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 800
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 800
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_cans_plasticbox/summary.json",
+          "summary_sha256": "97d0ccee7a1bad460bc5b6646a1b0ed2ce7e842746c1ddf320cd523982388cef",
+          "meta_sha256": "1b63fa4377544ecd6a962463a5085acd4b2cfa64e8df0fad7f98e8981cdeb2df"
+        },
+        "place_container_plate": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_container_plate/summary.json",
+          "summary_sha256": "1071a217b52f8ac0697ae3922cb9dbdd800afd85dceb98c0773c29a4f1ffec98",
+          "meta_sha256": "97d1f5eeae97f46b8e6c4b34860bc33e5113703c507d0dd439f02575594cf0f2"
+        },
+        "place_dual_shoes": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 600
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 600
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_dual_shoes/summary.json",
+          "summary_sha256": "5e8a2d04b824e2875593af677c714f88687165e598d2b54476e66e9b9ff144c4",
+          "meta_sha256": "5cf60660034bc1204fee9cce1d9d7ae0d6662f16ed3ed674c8ef2c08c76302a6"
+        },
+        "place_empty_cup": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 500
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_empty_cup/summary.json",
+          "summary_sha256": "b37c0eebb1aab0dc34fd85943333a703637f057688a63dad6a34048128f8fe27",
+          "meta_sha256": "7571e60ad29269c5c087244e5ef4733ef3402db992ef29226fe923f5c2e8ed90"
+        },
+        "place_fan": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_fan/summary.json",
+          "summary_sha256": "c1881e002e400e929be40c8c1c96c6e9f4f4ab0b5f30a276f65124f54559e66a",
+          "meta_sha256": "d16503f8c29954471fed0b29e1431fbd1cb01586bac973d1c8a2d613729b27a3"
+        },
+        "place_mouse_pad": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_mouse_pad/summary.json",
+          "summary_sha256": "f734e9dd0dc1798d0da552c83607afd5a7ee60d398d26066315bfd2a57ab8092",
+          "meta_sha256": "b25d2ebdac061efdd4cd9703e31f092c94541d0f321584608b338a274899132b"
+        },
+        "place_object_basket": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_object_basket/summary.json",
+          "summary_sha256": "6f51ddfa24bdb4bb8cb977c83d8e31cc20f6a9d9ddb31b6998909178c7c56c54",
+          "meta_sha256": "c30fc80a1c449b49209a734b56a699b046b305187f5484a1942422c04ee0a6d2"
+        },
+        "place_object_scale": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_object_scale/summary.json",
+          "summary_sha256": "7e0e47707d306e0351a3334ea9e7b74b9b9e804b0a39e651d270f9ca9466eb7a",
+          "meta_sha256": "bbf68d9c57541c989e00ab3266a986a2f17d0f14b04cd656f2c2fc9520c4b571"
+        },
+        "place_object_stand": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_object_stand/summary.json",
+          "summary_sha256": "5231766cb36f93033b2cd7541e5419097d390e15f56f9b3fa663228900ad74df",
+          "meta_sha256": "823b174321782ef2a08ff4f9b19db60b86b5aa8514c1163610694ddd7e460732"
+        },
+        "place_phone_stand": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100009,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_phone_stand/summary.json",
+          "summary_sha256": "008bdc4715f8066462fb53a75e0dbac844bf729ee7b0f97393cc1edfba8ffb2f",
+          "meta_sha256": "be201608b047d24ff5343d56364558be1607a1cb745c98c3fa229a1a62d2dde7"
+        },
+        "place_shoe": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 500
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/place_shoe/summary.json",
+          "summary_sha256": "00fb8fc2aeb21df3dad1c19479feefe0257052d06b2113c4e95d9cde8adf716a",
+          "meta_sha256": "b36903e55a61561ff83a427f3b828f6f8568d27119c3768a56bde78e7185ffc7"
+        },
+        "press_stapler": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/press_stapler/summary.json",
+          "summary_sha256": "30472af76de556b37ddf3f267145de31a1bcd0b330e182fe10e3e80f2bf43174",
+          "meta_sha256": "27876fcd299978b81fa0df7558d7a9e5a22bcf43bc613ab6d1dd2eda40e14630"
+        },
+        "put_bottles_dustbin": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1700
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 1700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/put_bottles_dustbin/summary.json",
+          "summary_sha256": "e799512eb6eb8e052f5b4a73e76434f23843140c6f168f46be96c24e811d2557",
+          "meta_sha256": "f8d242d1676ad5f73c4e5fefc63874fb186c550af969d76a273bd95edcfc988e"
+        },
+        "put_object_cabinet": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100009,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100026,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/put_object_cabinet/summary.json",
+          "summary_sha256": "1e6ac25d7a947baafb21d13b1b2e845ae48d094f7a403459948c93c67671c6d3",
+          "meta_sha256": "a972e5c64ce2b89d2f0a47b63755990593b7e7a9b91afa45618e3ceed095f1c7"
+        },
+        "rotate_qrcode": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/rotate_qrcode/summary.json",
+          "summary_sha256": "70c2bfaa070e2e8c62c8bc5f5b31443021d9069db84ce223262fe84d4d708472",
+          "meta_sha256": "141b6f953423771cf9587cb3a1716e7b25cc2fe92c8c28338323c79ad937028a"
+        },
+        "scan_object": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 500
+            },
+            {
+              "seed": 100004,
+              "success": false,
+              "steps": 500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/scan_object/summary.json",
+          "summary_sha256": "8ed8d73d69152bffbf583e1f7709b569d46e421dae5df909b3f83fa75109e914",
+          "meta_sha256": "bd438ace840707712de7f4988943c3236454e773ad2b4b660547a4f139466098"
+        },
+        "shake_bottle": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 73
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 61
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/shake_bottle/summary.json",
+          "summary_sha256": "bee67ace05dc804bc153135cbc04196147734721703e0525b702dcffe79d41d1",
+          "meta_sha256": "57830d75038180e1e8248b7ea2b262ec6640bb078da043c9379b3d983c5848ca"
+        },
+        "shake_bottle_horizontally": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 68
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/shake_bottle_horizontally/summary.json",
+          "summary_sha256": "11e32ced411106ec09dbb431562282f5041355a1793a74fcf2e0ae2662395b69",
+          "meta_sha256": "067e9940cc898803842686cf0f34b19382eb5519ef66a536cc261784657fe3ab"
+        },
+        "stack_blocks_three": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_blocks_three/summary.json",
+          "summary_sha256": "4585fe8953c25d50c95c7e12b00a5a35f646e7dbedb601f22e61148ff2195124",
+          "meta_sha256": "f37e2ea73157b691029d4091dda15713293d0b47db3220ba261ff77e57d43e70"
+        },
+        "stack_blocks_two": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 800
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 800
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_blocks_two/summary.json",
+          "summary_sha256": "3aca27861157699c12cb5435cefa92985ce48b67226f5f881efb5b13b48be713",
+          "meta_sha256": "74ec518d30944400fb174cbd74b59750ffc5ae3ed03b78c8e1bf36c00a740ffc"
+        },
+        "stack_bowls_three": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_bowls_three/summary.json",
+          "summary_sha256": "64899a9d50bffbfd7466a7153f21de1712ce76c64379f5088fa0cb31b874f768",
+          "meta_sha256": "0bff78ddba75dda6919ddb8ff26d5a4a1fbb0ddacf840049a4d229a2b0b506bf"
+        },
+        "stack_bowls_two": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 900
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 900
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/stack_bowls_two/summary.json",
+          "summary_sha256": "d35476adf3e43df24c1dd91cbaa91b79df4d7da9f4dc4734b5212f90f86f66de",
+          "meta_sha256": "fa07da942a1a14e12608d167c798f2c907df330f4a26fa14a51a20a434fadf2c"
+        },
+        "stamp_seal": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100003,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100004,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/stamp_seal/summary.json",
+          "summary_sha256": "cc36d113d9ef68b9e89a2f7c2116e945099c2e7a4ba666f1b524970b890b7e0b",
+          "meta_sha256": "5ce1649239a9796a04e7e18756e0988b735748fcbbf734c93ed013433da6da3d"
+        },
+        "turn_switch": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022/tasks/turn_switch/summary.json",
+          "summary_sha256": "c0107a47bb8c262de48a83b835670294c326ba5e6b677070bb71339e4562a953",
+          "meta_sha256": "a1e341bf389b76dc8b1d81436d8667f6b74c234d7875b74bc5aa0c0b75f2f14c"
+        }
+      }
+    },
+    "vam2_selected10": {
+      "run_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021",
+      "run_meta_sha256": "366e0cae1376588efa49293718f34de2b04588b711826759bae2120469451d74",
+      "scheduler_sha256_at_snapshot": "c58a2decea1bc0bc687f154e6ab0f8d1a3e3e536db06259e4dbdf24a168b3173",
+      "checkpoint_path": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/vam2_fullrobotwin_20261019/formal_full75k_20261019+robotwin_vam2_multiview_full75k_s0/deploy_best/final_model/pytorch_model.pt",
+      "gpu_ids": [
+        "7"
+      ],
+      "partition": {
+        "completed": 10,
+        "in_progress": 0,
+        "pending": 0,
+        "failed": 0
+      },
+      "completed_episodes": 20,
+      "completed_successes": 3,
+      "completed_tasks": {
+        "blocks_ranking_rgb": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1200
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1200
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/tasks/blocks_ranking_rgb/summary.json",
+          "summary_sha256": "b54db080596b13789b7dd43d7d2a4a0afdf3678bbe125c31cd0d20f9e18c6645",
+          "meta_sha256": "aae0988a93bb9302d51379b2371426536e56013a7b8e86c49dc9fe2e17f63fd1"
+        },
+        "grab_roller": {
+          "successes": 2,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": true,
+              "steps": 125
+            },
+            {
+              "seed": 100001,
+              "success": true,
+              "steps": 91
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/tasks/grab_roller/summary.json",
+          "summary_sha256": "ad2e9cb7776a1e9ccbb81581e3bb09e08d8f7a8ef9170a70353eac2113867a63",
+          "meta_sha256": "14c387ca70ebb005870328db2a1929e4423d60318f24b301188d56d70089c131"
+        },
+        "move_can_pot": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/tasks/move_can_pot/summary.json",
+          "summary_sha256": "51357d8317e6ac7b5d035a58a1ce4c072d91509fc338104da66b63c147a387e7",
+          "meta_sha256": "6bf4803c2bf2574b48bec46ff25d7f00945f647f20bbfbb771979bb608e15ec4"
+        },
+        "open_microwave": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 1500
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 1500
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/tasks/open_microwave/summary.json",
+          "summary_sha256": "d16029cd07c3a652c67522e90adc2cdffe06635fe5cb024f49f30b8e48aed798",
+          "meta_sha256": "c6e0a4ba498ab0657c80f01167eaa5ff63a262fd424397834cfd4b3cde093bca"
+        },
+        "place_bread_basket": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/tasks/place_bread_basket/summary.json",
+          "summary_sha256": "bba3781bc2100080c2961e7ad9ac85ae2e2413110bf31e6429d81fb14446355c",
+          "meta_sha256": "c3bf93dad58b1703c566dcde1f450d83ba4dc7386b48073555e89c1efb078503"
+        },
+        "place_container_plate": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/tasks/place_container_plate/summary.json",
+          "summary_sha256": "539e15ef627a9f67f13261be75b310a5198c6e7f9edc997203e3d369ab36aae6",
+          "meta_sha256": "54a1156fa6d35800bd652382f1959c22208a96a8c0fd7b4a67c00d522797ee6e"
+        },
+        "place_object_basket": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100002,
+              "success": false,
+              "steps": 700
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/tasks/place_object_basket/summary.json",
+          "summary_sha256": "1e1d3e3a49c1dbb091ed01da2a3df52649c73746335c3bd3767a58ed03d44514",
+          "meta_sha256": "d19193cbc832069543b21cf409a33c925a5bc56b000ecb29c73e6f0c43e687d2"
+        },
+        "press_stapler": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 400
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 400
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/tasks/press_stapler/summary.json",
+          "summary_sha256": "ef8dc2cb24f7f2b27543f1ccf07be717aa2454994578e332c5513e61efd5bfc5",
+          "meta_sha256": "025bb1f0a99d7975f171c9490e3580f13bbe4b211d942ca5cd34d6e0c277abfb"
+        },
+        "shake_bottle_horizontally": {
+          "successes": 1,
+          "episodes": [
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 700
+            },
+            {
+              "seed": 100002,
+              "success": true,
+              "steps": 47
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/tasks/shake_bottle_horizontally/summary.json",
+          "summary_sha256": "ea2ac648e7964fcc0b23dabc34c63b6052bf03061b3abe144ab360fc4629e7d5",
+          "meta_sha256": "8aa8b7477609e2fe71fad475b4c33107238ec0b05e2d54c5d074a7173eab92e3"
+        },
+        "stack_bowls_two": {
+          "successes": 0,
+          "episodes": [
+            {
+              "seed": 100000,
+              "success": false,
+              "steps": 900
+            },
+            {
+              "seed": 100001,
+              "success": false,
+              "steps": 900
+            }
+          ],
+          "summary_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/tasks/stack_bowls_two/summary.json",
+          "summary_sha256": "3e8a86eea69678119f2480c165dea0ec87dd0734bb0684543bdf5cd65487274a",
+          "meta_sha256": "522bad3bed1c95416f8f4ffa81b905f0ee8fa539f84fb664ea0dd426abac2279"
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "qwen_direct_vs_none": {
+      "common_tasks": [
+        "adjust_bottle",
+        "beat_block_hammer",
+        "blocks_ranking_rgb",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "dump_bin_bigbin",
+        "grab_roller",
+        "handover_block",
+        "handover_mic",
+        "hanging_mug",
+        "lift_pot",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_playingcard_away",
+        "move_stapler_pad",
+        "open_laptop",
+        "open_microwave",
+        "pick_diverse_bottles",
+        "pick_dual_bottles",
+        "place_a2b_left",
+        "place_a2b_right",
+        "place_bread_basket",
+        "place_bread_skillet",
+        "place_burger_fries",
+        "place_can_basket",
+        "place_cans_plasticbox",
+        "place_container_plate",
+        "place_dual_shoes",
+        "place_empty_cup",
+        "place_fan",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_scale",
+        "place_object_stand",
+        "place_phone_stand",
+        "place_shoe",
+        "press_stapler",
+        "put_bottles_dustbin",
+        "put_object_cabinet",
+        "rotate_qrcode",
+        "scan_object",
+        "shake_bottle",
+        "shake_bottle_horizontally",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_three",
+        "stack_bowls_two",
+        "stamp_seal",
+        "turn_switch"
+      ],
+      "first_successes_on_common": 62,
+      "second_successes_on_common": 40,
+      "episodes_per_arm_on_common": 100,
+      "exact_seed_tasks": [
+        "adjust_bottle",
+        "beat_block_hammer",
+        "blocks_ranking_rgb",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "grab_roller",
+        "handover_block",
+        "handover_mic",
+        "hanging_mug",
+        "lift_pot",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_playingcard_away",
+        "move_stapler_pad",
+        "open_laptop",
+        "open_microwave",
+        "pick_diverse_bottles",
+        "pick_dual_bottles",
+        "place_a2b_left",
+        "place_a2b_right",
+        "place_bread_basket",
+        "place_can_basket",
+        "place_cans_plasticbox",
+        "place_container_plate",
+        "place_dual_shoes",
+        "place_empty_cup",
+        "place_fan",
+        "place_mouse_pad",
+        "place_object_scale",
+        "place_object_stand",
+        "place_phone_stand",
+        "place_shoe",
+        "press_stapler",
+        "put_bottles_dustbin",
+        "rotate_qrcode",
+        "shake_bottle",
+        "shake_bottle_horizontally",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_three",
+        "stack_bowls_two",
+        "stamp_seal",
+        "turn_switch"
+      ],
+      "mismatched_seed_tasks": [
+        "dump_bin_bigbin",
+        "place_bread_skillet",
+        "place_burger_fries",
+        "place_object_basket",
+        "put_object_cabinet",
+        "scan_object"
+      ],
+      "exact_seed_outcome_disagreements": [
+        {
+          "task": "beat_block_hammer",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "blocks_ranking_rgb",
+          "seed": 100000,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "blocks_ranking_rgb",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "blocks_ranking_size",
+          "seed": 100000,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "handover_block",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "handover_block",
+          "seed": 100002,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "handover_mic",
+          "seed": 100000,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "handover_mic",
+          "seed": 100002,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "hanging_mug",
+          "seed": 100000,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "hanging_mug",
+          "seed": 100002,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "lift_pot",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "move_can_pot",
+          "seed": 100000,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "move_can_pot",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "move_pillbottle_pad",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "move_stapler_pad",
+          "seed": 100000,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "place_a2b_left",
+          "seed": 100000,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "place_a2b_right",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "place_bread_basket",
+          "seed": 100000,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "place_bread_basket",
+          "seed": 100001,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "place_can_basket",
+          "seed": 100000,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "place_can_basket",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "place_container_plate",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "place_dual_shoes",
+          "seed": 100000,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "place_empty_cup",
+          "seed": 100000,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "place_empty_cup",
+          "seed": 100001,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "place_fan",
+          "seed": 100000,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "place_mouse_pad",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "place_object_scale",
+          "seed": 100001,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "place_object_stand",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "place_phone_stand",
+          "seed": 100000,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "place_phone_stand",
+          "seed": 100009,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "press_stapler",
+          "seed": 100001,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "put_bottles_dustbin",
+          "seed": 100002,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "rotate_qrcode",
+          "seed": 100000,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "rotate_qrcode",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "shake_bottle",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "shake_bottle_horizontally",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "shake_bottle_horizontally",
+          "seed": 100002,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "stack_blocks_two",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "stack_bowls_three",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "stamp_seal",
+          "seed": 100003,
+          "first_success": false,
+          "second_success": true
+        },
+        {
+          "task": "turn_switch",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        }
+      ]
+    },
+    "vam2_selected10_vs_coverage": {
+      "common_tasks": [
+        "blocks_ranking_rgb",
+        "grab_roller",
+        "move_can_pot",
+        "open_microwave",
+        "place_bread_basket",
+        "place_container_plate",
+        "place_object_basket",
+        "press_stapler",
+        "shake_bottle_horizontally",
+        "stack_bowls_two"
+      ],
+      "first_successes_on_common": 3,
+      "second_successes_on_common": 1,
+      "episodes_per_arm_on_common": 20,
+      "exact_seed_tasks": [
+        "blocks_ranking_rgb",
+        "grab_roller",
+        "move_can_pot",
+        "open_microwave",
+        "place_container_plate",
+        "place_object_basket",
+        "press_stapler",
+        "shake_bottle_horizontally",
+        "stack_bowls_two"
+      ],
+      "mismatched_seed_tasks": [
+        "place_bread_basket"
+      ],
+      "exact_seed_outcome_disagreements": [
+        {
+          "task": "grab_roller",
+          "seed": 100000,
+          "first_success": true,
+          "second_success": false
+        },
+        {
+          "task": "grab_roller",
+          "seed": 100001,
+          "first_success": true,
+          "second_success": false
+        }
+      ]
+    },
+    "all_three_coverage_common_tasks": {
+      "tasks": [
+        "adjust_bottle",
+        "beat_block_hammer",
+        "blocks_ranking_rgb",
+        "blocks_ranking_size",
+        "click_alarmclock",
+        "click_bell",
+        "dump_bin_bigbin",
+        "grab_roller",
+        "handover_block",
+        "handover_mic",
+        "hanging_mug",
+        "lift_pot",
+        "move_can_pot",
+        "move_pillbottle_pad",
+        "move_playingcard_away",
+        "move_stapler_pad",
+        "open_laptop",
+        "open_microwave",
+        "pick_diverse_bottles",
+        "pick_dual_bottles",
+        "place_a2b_left",
+        "place_a2b_right",
+        "place_bread_basket",
+        "place_bread_skillet",
+        "place_burger_fries",
+        "place_can_basket",
+        "place_cans_plasticbox",
+        "place_container_plate",
+        "place_dual_shoes",
+        "place_empty_cup",
+        "place_fan",
+        "place_mouse_pad",
+        "place_object_basket",
+        "place_object_scale",
+        "place_object_stand",
+        "place_phone_stand",
+        "place_shoe",
+        "press_stapler",
+        "put_bottles_dustbin",
+        "put_object_cabinet",
+        "rotate_qrcode",
+        "scan_object",
+        "shake_bottle",
+        "shake_bottle_horizontally",
+        "stack_blocks_three",
+        "stack_blocks_two",
+        "stack_bowls_three",
+        "stack_bowls_two",
+        "stamp_seal",
+        "turn_switch"
+      ],
+      "episodes_per_arm": 100,
+      "successes": {
+        "qwen_direct": 62,
+        "qwen_none": 40,
+        "vam2_l1": 3
+      }
+    }
+  },
+  "limitations": [
+    "Coverage prefixes are task-order selected and have only two episodes per task.",
+    "Independent accepted seeds do not pair across runs unless exact seed sets match.",
+    "Selected10 and coverage runs did not freeze evaluation-source hashes at launch; an outcome difference cannot be attributed to GPU or model alone.",
+    "No result here substitutes for the registered paired 50x50 postflight."
+  ]
+}

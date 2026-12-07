@@ -1,0 +1,57 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-gpu7-vam2-coverage-gated",
+  "time": "2026-10-22T01:34:20.178030+08:00",
+  "flow12": {
+    "step": 49636,
+    "total": 75000,
+    "log_age_s": 0.0
+  },
+  "vam2_flow36_pilot": {
+    "step": 263,
+    "total": 2000,
+    "log_age_s": 0.2
+  },
+  "eval_coverage": {
+    "vam2": {
+      "completed": 8,
+      "in_progress": 1,
+      "failed": 0,
+      "updated_at": "2026-10-22T01:33:33"
+    },
+    "qwen_direct": {
+      "completed": 20,
+      "in_progress": 1,
+      "failed": 0,
+      "updated_at": "2026-10-22T01:34:01"
+    },
+    "qwen_none": {
+      "completed": 13,
+      "in_progress": 1,
+      "failed": 0,
+      "updated_at": "2026-10-22T01:34:13"
+    }
+  },
+  "vam2_sidecars": {
+    "0": {
+      "arm": "direct",
+      "gpu": 0,
+      "phase": "WAIT_QWEN_COVERAGE",
+      "time": "2026-10-22T01:05:05+08:00"
+    },
+    "4": {
+      "arm": "none",
+      "gpu": 4,
+      "phase": "WAIT_QWEN_COVERAGE",
+      "time": "2026-10-22T01:05:05+08:00"
+    },
+    "7": {
+      "gpu": 7,
+      "phase": "WAIT_PILOT_POSTFLIGHT",
+      "time": "2026-10-22T01:34:00+08:00"
+    }
+  },
+  "gpu7_controller_pid": 2705622,
+  "pilot_postflight_status": "WAIT_PILOT",
+  "qwen_formal": "WAIT_COVERAGE",
+  "note": "GPU7 sidecar has not launched a worker; it waits for pilot postflight and Flow12 resource gates."
+}

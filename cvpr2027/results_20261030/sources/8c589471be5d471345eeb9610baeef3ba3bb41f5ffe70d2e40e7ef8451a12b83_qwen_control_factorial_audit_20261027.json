@@ -1,0 +1,256 @@
+{
+  "status": "PASS",
+  "pending": [],
+  "tasks": [
+    {
+      "task": "beat_block_hammer",
+      "seeds": [
+        100001,
+        100002,
+        100003,
+        100004,
+        100005,
+        100006,
+        100010,
+        100011,
+        100012,
+        100013
+      ],
+      "variants": {
+        "baseline12": {
+          "successes": 4,
+          "outcomes": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "summary_sha256": "0447afd2b0bda97dcb01edc4f39973b3670971a26e49cd4fdb433b7af6420019"
+        },
+        "ensemble12": {
+          "successes": 8,
+          "outcomes": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true
+          ],
+          "summary_sha256": "1441774d8f05cbdf245677b808c399fd8b2829c857319be02c293f9f4d4473ca"
+        },
+        "baseline24": {
+          "successes": 8,
+          "outcomes": [
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "summary_sha256": "7d9fcc2b93a02767f69be6666bfc0d5e69162bb919b085bb6781b382d31f54c6"
+        },
+        "ensemble24": {
+          "successes": 9,
+          "outcomes": [
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "summary_sha256": "e7e2adb4b87e8c28e4bae48666f65b051a6c0b6165be2a657fcd049b0dc99673"
+        }
+      }
+    },
+    {
+      "task": "press_stapler",
+      "seeds": [
+        100000,
+        100001,
+        100002,
+        100003,
+        100004,
+        100006,
+        100007,
+        100009,
+        100010,
+        100011
+      ],
+      "variants": {
+        "baseline12": {
+          "successes": 3,
+          "outcomes": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "summary_sha256": "9bf7ef3821dac59f03f39b3b9f9d7e53d93a54205f857608fe33f8aad25edaaf"
+        },
+        "ensemble12": {
+          "successes": 5,
+          "outcomes": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "summary_sha256": "8c264d0650ffbffb076bd3b5dff193be6817dd4704a4c0aa97be18499f9535bb"
+        },
+        "baseline24": {
+          "successes": 7,
+          "outcomes": [
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "summary_sha256": "cfc6fa853a1557563ff536e59c5d729caba5f8eeb795a8bf2e6e0dada5bcadc2"
+        },
+        "ensemble24": {
+          "successes": 7,
+          "outcomes": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true
+          ],
+          "summary_sha256": "69f929fe99d3781b541f54d556c79583454c68cb662708e7033427f2382a0031"
+        }
+      }
+    },
+    {
+      "task": "move_stapler_pad",
+      "seeds": [
+        100000,
+        100001,
+        100002,
+        100003,
+        100004,
+        100005,
+        100006,
+        100007,
+        100008,
+        100011
+      ],
+      "variants": {
+        "baseline12": {
+          "successes": 4,
+          "outcomes": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true
+          ],
+          "summary_sha256": "ffa3e0f2c29fae0758d880f4d77ab81a508a9b65f934145ff25ef0cae63d21c8"
+        },
+        "ensemble12": {
+          "successes": 4,
+          "outcomes": [
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "summary_sha256": "6a2f84cbdf90ac47b431f521f6deb4670f68a27b0b88b0652488aabe71e39503"
+        },
+        "baseline24": {
+          "successes": 3,
+          "outcomes": [
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "summary_sha256": "d6843e3cf84cdf1dec3d15d2e094f7c29f9dc9835f4a278d6157b62fdc912376"
+        },
+        "ensemble24": {
+          "successes": 0,
+          "outcomes": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "summary_sha256": "dafd7e3bbb8b1202d37e6229c496fc6ed872fc852b353553fc4ee5659fedcf04"
+        }
+      }
+    }
+  ],
+  "partial_totals": {
+    "baseline12": 11,
+    "ensemble12": 17,
+    "baseline24": 18,
+    "ensemble24": 16
+  },
+  "scope": "Three selected/held-out tasks × ten accepted seeds; exploratory, not formal 50x50."
+}

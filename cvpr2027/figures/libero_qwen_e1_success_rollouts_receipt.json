@@ -1,0 +1,66 @@
+{
+  "scope": "new Qwen E1 5000-step qualitative rerun, separate from mature 25k three-seed cohort",
+  "checkpoint_sha256": "cabc62f9ba5d468f34aa6cf91fea54b560cd9d4fff825a66fa4937d5ee7a6805",
+  "episodes": [
+    {
+      "task_id": 0,
+      "episode_idx": 0,
+      "success": true,
+      "video": "/data/models/AcrossWAM2.0/cvpr2027/success_visuals_20261030/eval_runs/qwen_e1_5000_new_success_video/t3e1_seed0_chunk8_gpu6_20261030/suites/libero_10/rollout_task00_LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_episode000_success.mp4",
+      "video_sha256": "efd04e11702ed260ed1438dbadb5f3ad81268165ce50092399868fbe5faa2ae9",
+      "frame_count": 275,
+      "selected_frame_indices": [
+        0,
+        91,
+        183,
+        274
+      ],
+      "frame_png_sha256": [
+        "4c76108ab4043ee920fbabaa2790d827e057ecc7590cb17fbec60169cfe3d9a1",
+        "07ed6fc247b23af6ea0b912aa54dbc397a611d550f4e617ce1344530eafac232",
+        "166547ab34dac4e6595d0ddb4d8690ef91bac264cc72fa36b480babc4cca77f1",
+        "9f641ce7b22977826b6af5edde765e998d914234f612db623507579c5daec065"
+      ]
+    },
+    {
+      "task_id": 1,
+      "episode_idx": 0,
+      "success": true,
+      "video": "/data/models/AcrossWAM2.0/cvpr2027/success_visuals_20261030/eval_runs/qwen_e1_5000_new_success_video/t3e1_seed0_chunk8_gpu6_20261030/suites/libero_10/rollout_task01_LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_episode000_success.mp4",
+      "video_sha256": "15099011d688f43ca79c5a80d433138ab07ca815cefbb02cfaf8ab39b91cf7a7",
+      "frame_count": 239,
+      "selected_frame_indices": [
+        0,
+        79,
+        159,
+        238
+      ],
+      "frame_png_sha256": [
+        "bf848225f6cb17dda4f77c5e8bda49db2a316289c78bfd44dcfeefe828ba0d36",
+        "5959be2951282cca6784700331bc49c70c1f18bd7012b71a3ea8a4e886992802",
+        "cbeba8d1854e10d9515ee3f80075306194d2c8f726d8e4826bac2e3d49ece71b",
+        "2bfe9e65da880fd0fe9429de5ab9b68f2daf4385619922a18bc8a820a4fdf7f0"
+      ]
+    },
+    {
+      "task_id": 2,
+      "episode_idx": 0,
+      "success": true,
+      "video": "/data/models/AcrossWAM2.0/cvpr2027/success_visuals_20261030/eval_runs/qwen_e1_5000_new_success_video/t3e1_seed0_chunk8_gpu6_20261030/suites/libero_10/rollout_task02_KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_episode000_success.mp4",
+      "video_sha256": "7aee063df80c1cf4ac0c747f00bccd345ff75e7fb0b0fde4f548fdd09fccbb88",
+      "frame_count": 239,
+      "selected_frame_indices": [
+        0,
+        79,
+        159,
+        238
+      ],
+      "frame_png_sha256": [
+        "15a1280477d57d669684aad52f40cb17d9ec773fb45379ce564486502fdf3fae",
+        "f60bbca40a31a28fd209a04826d2cd0ebe06c99dde71bdc5efcdf8596555e067",
+        "32b008982b13a8c8b6a8f5ebad632b47e1d260937336f1fb24d332169b4c904c",
+        "1fca5c701cd726ef7daf8b97768e04e5d741d189a5ad2469ba40d412d2d2cb4e"
+      ]
+    }
+  ]
+}

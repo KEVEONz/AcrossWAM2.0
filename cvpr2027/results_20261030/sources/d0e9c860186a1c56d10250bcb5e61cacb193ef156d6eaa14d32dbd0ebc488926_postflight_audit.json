@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "suite": "libero_10",
+  "episodes": 100,
+  "tasks": 10,
+  "trials_per_task": 10,
+  "successes": 5,
+  "success_rate": 0.05,
+  "episode_errors": 0,
+  "checkpoint_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/exports/long_budget_step100000_20261026/final_model/pytorch_model.pt",
+  "checkpoint_sha256": "d47742bc38b71fb65e0cffa19d37776efc33ccc62c40d5ffe43680cdf5c59aae",
+  "summary_sha256": "5636c7da58dec481aa78c386aa6da38bbdf2773eb0fc6ccb1516a9163cdc5999",
+  "episodes_sha256": "cab4ff342f899942206b522d27815ead1866c176d465250c53dc3b672f84287e",
+  "failures": []
+}

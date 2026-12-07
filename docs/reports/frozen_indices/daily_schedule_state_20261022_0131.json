@@ -1,0 +1,44 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-pilot-postflight-queued",
+  "time": "2026-10-22T01:31:41.349379+08:00",
+  "flow12": {
+    "step": 49517,
+    "total": 75000,
+    "log_age_s": 0.2
+  },
+  "vam2_flow36_pilot": {
+    "step": 159,
+    "total": 2000,
+    "log_age_s": 0.4
+  },
+  "vam2_flow36_pilot_status": "RUNNING",
+  "vam2_flow36_postflight": {
+    "observed": "RUNNING",
+    "status": "WAIT_PILOT",
+    "time": "2026-10-22T01:31:00.447085+08:00"
+  },
+  "vam2_flow36_postflight_pid": 2701085,
+  "eval_coverage": {
+    "vam2": {
+      "completed": 8,
+      "in_progress": 1,
+      "failed": 0,
+      "updated_at": "2026-10-22T01:31:33"
+    },
+    "qwen_direct": {
+      "completed": 18,
+      "in_progress": 1,
+      "failed": 0,
+      "updated_at": "2026-10-22T01:31:30"
+    },
+    "qwen_none": {
+      "completed": 12,
+      "in_progress": 1,
+      "failed": 0,
+      "updated_at": "2026-10-22T01:31:28"
+    }
+  },
+  "qwen_formal": "WAIT_COVERAGE",
+  "efficiency_status": "COMPLETE",
+  "note": "Postflight queue waits for a complete 2k pilot; no Flow36 validation-best export or runtime result exists yet."
+}

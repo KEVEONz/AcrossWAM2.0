@@ -15,6 +15,9 @@ export NUM_WORKERS=$(awk -F, '{print NF}' <<<"$CUDA_VISIBLE_DEVICES")
 export ROBOTWIN_NUM_SLOTS=${ROBOTWIN_NUM_SLOTS:-1} ROBOTWIN_TEST_NUM=${ROBOTWIN_TEST_NUM:-50} SEED=0
 export ROBOTWIN_REPLAN_STEPS=12 ROBOTWIN_ACTION_ENSEMBLE=0 ROBOTWIN_ACTION_ENSEMBLE_ALPHA=0
 export ROBOTWIN_SKIP_GET_OBS_WITHIN_REPLAN=1 ROBOTWIN_SAVE_VIDEO=0 USE_BF16=1
+# Vulkan/SAPIEN may still open physical GPU0 despite CUDA_VISIBLE_DEVICES. Keep
+# every native renderer in a private mount namespace unless explicitly opted out.
+export ROBOTWIN_ISOLATE_RENDER_DEVICE=${ROBOTWIN_ISOLATE_RENDER_DEVICE:-1}
 export ROBOTWIN_PATH=/data/models/robotwin/RoboTwin_protocol
 export ROBOTWIN_PYTHON=/data/models/robotwin/envs/robotwin/bin/python
 export STAR_VLA_PYTHON=/root/miniforge3/envs/acrosswam2/bin/python

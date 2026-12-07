@@ -1,0 +1,110 @@
+{
+  "schema": "acrosswam2-daily-schedule-state/1",
+  "captured_at_cst": "2026-10-27T23:56:49.787008+08:00",
+  "sources": {
+    "formal_progress": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_deterministic_formal_v5_20261027/formal_progress.json",
+      "sha256": "dd9d8d90be545b5745126531a8d45d05640c0431252c3800608a01656b19ee85",
+      "state": {
+        "status": "RUNNING",
+        "updated_at_utc": "2026-10-27T15:53:50.195798+00:00",
+        "arms": {
+          "baseline12": {
+            "tasks_complete": 2,
+            "episodes_complete": 147,
+            "successes_complete": 80
+          },
+          "ensemble12": {
+            "tasks_complete": 2,
+            "episodes_complete": 121,
+            "successes_complete": 98
+          },
+          "replan24": {
+            "tasks_complete": 2,
+            "episodes_complete": 119,
+            "successes_complete": 101
+          }
+        },
+        "audits": {
+          "audit_qwen_deterministic_formal50x50_20261027.py": "PENDING",
+          "audit_qwen_deterministic_candidate_replan24_20261027.py": "PENDING"
+        },
+        "failed_tasks": {
+          "baseline12": [],
+          "ensemble12": [],
+          "replan24": []
+        },
+        "scope": "50 tasks × 50 independently accepted episodes per arm"
+      }
+    },
+    "seed2_training": {
+      "path": "/data/vam2_backbone_swap_20261018/logs/flow36_seed2_pair_20261022/state.json",
+      "sha256": "82ea02db6a4d114b904598204c19d5902ccbb2a5746e99a6ac42443e8e67505d",
+      "state": {
+        "arm_episodes": {
+          "baseline12": 147,
+          "ensemble12": 121,
+          "replan24": 119
+        },
+        "status": "WAIT_FORMAL_V5",
+        "time": "2026-10-27T23:56:39.106603+08:00"
+      }
+    },
+    "seed2_paired_evaluation": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_seed2_detflow_formal_20261027/queue/state.json",
+      "sha256": "04bc0775c9150599a3f03035aaa03d224ea981fa2468cc400db95df6da469b90",
+      "state": {
+        "status": "WAIT_TRAINING_AND_REFERENCE",
+        "updated_at_utc": "2026-10-27T15:56:10.014789+00:00",
+        "training": "WAIT_FORMAL_V5",
+        "reference": "RUNNING"
+      }
+    },
+    "vam2_aborted_first_attempt": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_flow36_seed1_early_trace_20261027/queue/state.json",
+      "sha256": "3a3f9cb1fb529b5cfe884cba075cff4a12d8a04d8c004a8d8787c7cfcd5da9c5",
+      "state": {
+        "controller_pid": 1194550,
+        "error": "VAM2 early trace evaluator exited -2",
+        "error_type": "RuntimeError",
+        "status": "CONTROLLER_ERROR",
+        "updated_at_utc": "2026-10-27T15:55:09.415071+00:00"
+      }
+    },
+    "vam2_idle_wait_retry": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_flow36_seed1_early_trace_retry1_20261027/queue/state.json",
+      "sha256": "1ec84eb5175038776f18e7113ba4e87adcd5451cf1cbd3b10f40d0db16cbc0e8",
+      "state": {
+        "controller_pid": 1208535,
+        "first": {
+          "0": {
+            "free_mib": 29900,
+            "used_mib": 10542,
+            "util_pct": 51
+          },
+          "4": {
+            "free_mib": 30286,
+            "used_mib": 10156,
+            "util_pct": 48
+          },
+          "6": {
+            "free_mib": 39771,
+            "used_mib": 671,
+            "util_pct": 0
+          },
+          "7": {
+            "free_mib": 29512,
+            "used_mib": 10930,
+            "util_pct": 50
+          }
+        },
+        "reason": "requires_120_seconds_continuous_exclusive_idle",
+        "second": null,
+        "status": "WAIT_IDLE_GPU",
+        "updated_at_utc": "2026-10-27T15:56:49.667423+00:00"
+      }
+    }
+  },
+  "resource_note": "At 23:56 GPU6 had an active AcrossDEX simulator process. First VAM2 trace attempt was stopped after a resource race, without a completed episode; retry waits for 120 continuous seconds of exclusive idle before launching. Qwen evaluation occupies GPUs0-5/7.",
+  "inference_boundary": "Qwen formal-v5 arm prefixes are incomplete, VAM2 trace is exploratory, and seed-2 training/evaluation have not started."
+}

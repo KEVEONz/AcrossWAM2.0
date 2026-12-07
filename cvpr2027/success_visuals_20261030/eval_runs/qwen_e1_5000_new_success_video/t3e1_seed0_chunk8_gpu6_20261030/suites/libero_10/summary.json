@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-10-30T01:42:29",
+  "task_suite_name": "libero_10",
+  "benchmark_variant": "libero",
+  "checkpoint_path": "/data/models/AcrossWAM2.0/results/acrosswam2/e1_a10040_s0+acrosswam2_libero_e1_a10040_s0/final_model/pytorch_model.pt",
+  "language_arm": "correct",
+  "language_manifest": null,
+  "language_manifest_sha256": null,
+  "world_gate_override": null,
+  "total_episodes": 3,
+  "total_successes": 3,
+  "total_success_rate": 1.0,
+  "num_trials_per_task": 1,
+  "seed": 0,
+  "max_tasks": 3,
+  "category_summary_path": null
+}

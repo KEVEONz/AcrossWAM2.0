@@ -1,0 +1,53 @@
+{
+  "schema": "wam1-candidate-reconstructed-cpu-probe/1",
+  "time": "2026-10-22T20:15:35+08:00",
+  "status": "PASS_DIAGNOSTIC_CPU_LOAD_AND_SYNTHETIC_FORWARD_ONLY",
+  "source_full_checkpoint": {
+    "path": "/data/models/AcrossWAM2.0/pytorch_model.pt",
+    "sha256": "d90db7dea84c0fd75d026a54af5b8853e99d53116d04f1fb7e53ebebdd862a40"
+  },
+  "derived_slim_checkpoint": {
+    "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_full_to_slim_identity_fastpath_20261022/final_model/pytorch_model.pt",
+    "sha256": "3896921cfc4b0034fa461a4d3a03d42a3a7dbcdcd47b28eaf227f1aa4a10ef72",
+    "historical_wam1_slim_sha256": "02978af5846a4205939b9e37655b42968e90e58c13ae4d98e3bcac5549073578",
+    "historical_byte_identity": false
+  },
+  "reconstructed_dependencies": {
+    "dinov3_receipt": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/dino_identity.json",
+    "dinov3_tensors_equal_source": 211,
+    "lam_receipt": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/lam_identity.json",
+    "inference_lam_tensors_equal_source": 339,
+    "diagnostic_config_manifest": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/diagnostic_config_manifest.json",
+    "diagnostic_config_sha256": "40067578022b97f5f930520b0a74f9ba2272cee3f80f4669a32540d9c59e08b7",
+    "diagnostic_normalization_stats_sha256": "c4127b8e5f26202012599ee6df982ca52a8629a9ede8564941eceb38a49eda1f"
+  },
+  "cpu_materialization": {
+    "receipt": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/diagnostic_cpu_smoke.json",
+    "status": "PASS",
+    "policy_class": "LaWAMFramework",
+    "unique_parameters": 1472646976,
+    "required_inference_components_present": 6,
+    "state_coverage_receipt": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/diagnostic_state_coverage.json",
+    "checkpoint_keys": 1078,
+    "nonalias_missing_keys": 0,
+    "unexpected_keys": 0,
+    "shape_mismatch_keys": 0,
+    "missing_alias_keys_verified_equal_to_backend": 718
+  },
+  "synthetic_action_forward": {
+    "receipt": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/diagnostic_cpu_action_probe_fixed.json",
+    "model_dtype": "bfloat16",
+    "flow_steps": 1,
+    "output_shape": [1, 8, 32],
+    "output_dtype": "float32",
+    "all_finite": true,
+    "input_kind": "synthetic all-zero RGB and state, synthetic instruction"
+  },
+  "bf16_transport_fix": {
+    "source": "/data/models/AcrossWAM2.0/starVLA/model/framework/latent_world/runtime/output_mapper.py",
+    "source_sha256": "cd94f5a6f3c0a881a52708c7e11c430abd611186c1d652184ca508faaf0a1db9",
+    "regression_test": "/data/models/AcrossWAM2.0/tests/acrosswam2/test_latent_world_output_mapper_bf16.py",
+    "targeted_result": "2 passed"
+  },
+  "limitations": "All checks use a reconstructed diagnostic config and WAM2 E1 normalization statistics, not the missing source-run files. The derived checkpoint differs from the historical WAM1 slim SHA. The synthetic query uses one flow step rather than the formal ten and no simulator. This is neither an original-product identity proof nor a closed-loop success/runtime result."
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "acrosswam2-formal-source-freeze-recovery/1",
+  "time": "2026-10-22T20:38:15.755243+08:00",
+  "status": "PASS_FROZEN_FORMAL_SOURCE_RESTORED_AND_WAM1_FIX_ISOLATED",
+  "initial_preflight_error": "Frozen source changed: starVLA/model/framework/latent_world/runtime/output_mapper.py",
+  "initial_main_mapper_sha256": "cd94f5a6f3c0a881a52708c7e11c430abd611186c1d652184ca508faaf0a1db9",
+  "frozen_manifest_expected_mapper_sha256": "e5e8a780529683883d4e3c52f8c75681307efce9e6f4d95856bdaa425984773e",
+  "restored_main_mapper_sha256": "e5e8a780529683883d4e3c52f8c75681307efce9e6f4d95856bdaa425984773e",
+  "restored_main_matches_git_head": true,
+  "diagnostic_mapper_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/diagnostic_output_mapper_bf16.py",
+  "diagnostic_mapper_sha256": "cd94f5a6f3c0a881a52708c7e11c430abd611186c1d652184ca508faaf0a1db9",
+  "diagnostic_probe": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/diagnostic_cpu_action_probe_tenstep_frozen_safe.json",
+  "diagnostic_probe_sha256": "52d852ebf0907c28b9536b82b5f9b9a47985e47d854af9bacf45e5b267ad9028",
+  "diagnostic_probe_status": "PASS_SYNTHETIC_TEN_STEP_ACTION_WITH_DIAGNOSTIC_MAPPER_OVERRIDE",
+  "main_repo_bf16_regression_test_removed_after_relocation": true,
+  "read_only_preflights": {
+    "seed0_formal": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_formal_frozen_source_recovery_seed0_verify_20261022.log",
+      "sha256": "73f8cf1ca9dc3de59b3a5986b150f98a79864506806198fc65451fd94d328423",
+      "tail": "Formal Flow36 paired evaluation manifest/source/deploy verification PASS"
+    },
+    "seed1_training": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_formal_frozen_source_recovery_seed1_train_verify_20261022.log",
+      "sha256": "4a1d0b9c50a5e205456579ea54d17991756597130041a78782552a466ae00f0c",
+      "tail": "Seed-1 pair config/source/manifest verification PASS"
+    },
+    "seed1_evaluation": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_formal_frozen_source_recovery_seed1_eval_verify_20261022.log",
+      "sha256": "042dfc25614656d6d992ce95f575dcc443d52a3a70608d0f21a4584061fc96bc",
+      "tail": "{\"ready\": false, \"seed0_direct_seeds_frozen\": false, \"seed0_formal\": \"RUN_FORMAL\", \"seed1_training\": \"RUN_FORMAL\", \"status\": \"STATIC_PASS\"}"
+    },
+    "isolated_bf16_regression": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/test_diagnostic_output_mapper_bf16.log",
+      "sha256": "a02fd3ffbe01114444d53e5250af4e01e775103b10b8213ddd552504a3ef118a",
+      "tail": "..                                                                       [100%]\n2 passed in 1.57s"
+    },
+    "vam2_training": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_flow36_frozen_source_recovery_verify_20261022.json",
+      "sha256": "335dba4edf19417e4f5cdc8ac957472e3f945d12a7a274c2c5186df33b5fd67e",
+      "status": "PREFLIGHT_PASS"
+    }
+  },
+  "live_host_pids_checked": [
+    2982679,
+    2578294,
+    3352455
+  ],
+  "direct_scheduler_counts": {
+    "completed": 21,
+    "failed": 1,
+    "in_progress": 3,
+    "pending": 25
+  },
+  "boundary": "The active frozen Qwen queue requires the original mapper SHA, so the BF16 transport fix remains isolated to WAM1 diagnostics. Any future mainline fix requires a new frozen evaluation manifest after the current formal runs; this receipt does not establish WAM1 closed-loop quality."
+}

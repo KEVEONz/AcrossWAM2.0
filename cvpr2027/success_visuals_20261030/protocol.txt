@@ -1,0 +1,11 @@
+checkpoint_sha256=cabc62f9ba5d468f34aa6cf91fea54b560cd9d4fff825a66fa4937d5ee7a6805
+checkpoint=/data/models/AcrossWAM2.0/results/acrosswam2/e1_a10040_s0+acrosswam2_libero_e1_a10040_s0/final_model/pytorch_model.pt
+model=Qwen3.5-0.8B E1, 5000-step local control
+suite=libero_10
+simulator_seed=0
+tasks=0,1,2
+episode_index=0 per task
+execution_chunk=8
+save_videos=True
+save_only_failure_videos=False
+scope=qualitative new rerun; not historical mature three-seed result

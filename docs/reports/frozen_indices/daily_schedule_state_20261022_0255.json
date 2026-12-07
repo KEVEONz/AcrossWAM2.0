@@ -1,0 +1,52 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-instruction-seed-v2",
+  "time": "2026-10-22T02:55:09.051200+08:00",
+  "flow12": {
+    "step": 53134,
+    "total": 75000,
+    "log_age_s": 0.1,
+    "best_step": 52000,
+    "best_val_action_mse": 0.00249629423152429
+  },
+  "coverage": {
+    "qwen_direct": {
+      "completed": 37,
+      "in_progress": 1,
+      "pending": 12,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:54:40"
+    },
+    "qwen_none": {
+      "completed": 29,
+      "in_progress": 1,
+      "pending": 20,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:54:53"
+    },
+    "vam2_l1": {
+      "completed": 22,
+      "in_progress": 2,
+      "pending": 26,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:55:00"
+    }
+  },
+  "qwen_formal": {
+    "status": "WAIT_COVERAGE",
+    "manifest": "/data/vam2_backbone_swap_20261018/experiments/manifests/qwen_flow36_full50n50_20261022_v2.json",
+    "controller_pid": 2813522
+  },
+  "vam2_flow36_full75k": {
+    "status": "WAIT_HIGHER_PRIORITY",
+    "controller_pid": 2816616,
+    "trainer_started": false
+  },
+  "controller_live": {
+    "qwen_formal_v2": true,
+    "vam2_flow36_wait": true,
+    "vam2_gpu7_sidecar": true,
+    "vam2_gpu7_worker": true
+  },
+  "instruction_seed_fix_audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/robotwin_instruction_seed_fix_20261022.json",
+  "note": "No formal 50x50 episode yet; coverage prefixes retain the original instruction-selection implementation."
+}

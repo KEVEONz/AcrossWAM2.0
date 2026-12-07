@@ -1,0 +1,26 @@
+{
+  "schema": "wam1-candidate-tenstep-cpu-probe/1",
+  "time": "2026-10-22T20:22:56.013281+08:00",
+  "status": "PASS_DIAGNOSTIC_TEN_STEP_CPU_ONLY",
+  "source_full_checkpoint": "/data/models/AcrossWAM2.0/pytorch_model.pt",
+  "derived_slim_sha256": "3896921cfc4b0034fa461a4d3a03d42a3a7dbcdcd47b28eaf227f1aa4a10ef72",
+  "historic_wam1_slim_sha256": "02978af5846a4205939b9e37655b42968e90e58c13ae4d98e3bcac5549073578",
+  "probe_script": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/probe_tenstep.py",
+  "probe_script_sha256": "221bf781844163e908179d5178abd93cbc37abe69a51457ac0caade2685b8a9f",
+  "result": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/diagnostic_cpu_action_probe_tenstep.json",
+  "result_sha256": "ea68298e4d662936bdba7253712c59334cd619c44e9b0773f084ba20e4f5a9cf",
+  "pass_log": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/diagnostic_cpu_action_probe_tenstep.log",
+  "pass_log_sha256": "3c9057901882852b9062194688b38b9d87fbf090d03d1171251e8729f347835d",
+  "fastpath_environment_failure_log": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/wam1_candidate_runtime_bundle_20261022/diagnostic_cpu_action_probe_tenstep_fastpath_extension_failure.log",
+  "fastpath_environment_failure_log_sha256": "167e986c6849fb792032487c2052c5977cc1ba4bba31a68edd1c7971fe9d9ee6",
+  "fastpath_failure_cause": "CUDA-only causal_conv1d extension invoked for a CPU Qwen3.5 forward; no checkpoint conclusion inferred. Retry in /root/miniforge3/envs/acrosswam2 without that extension passed.",
+  "flow_inference_steps": 10,
+  "action_shape": [
+    1,
+    8,
+    32
+  ],
+  "action_dtype": "float32",
+  "all_finite": true,
+  "boundary": "The checkpoint-derived diagnostic bundle with a reconstructed config and WAM2 E1 normalization can execute its default ten-step synthetic CPU action query. Its original WAM1 identity and config, real LIBERO compatibility, and closed-loop success rate remain unestablished."
+}

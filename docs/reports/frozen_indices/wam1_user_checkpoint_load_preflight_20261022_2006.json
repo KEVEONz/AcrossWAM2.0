@@ -1,0 +1,28 @@
+{
+  "schema": "wam1-user-checkpoint-load-preflight/1",
+  "time": "2026-10-22T20:06:07+08:00",
+  "status": "MISSING_SOURCE_RUN_ASSETS_NO_MODEL_LOAD_ATTEMPTED",
+  "candidate_full_checkpoint": "/data/models/AcrossWAM2.0/pytorch_model.pt",
+  "candidate_slim_derivation": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/wam1_user_checkpoint_slim_derivation_20261022_2000.json",
+  "checks": {
+    "candidate_full_checkpoint_exists": true,
+    "candidate_derivative_tensor_verifier_passed": true,
+    "candidate_derivative_matches_historical_slim_sha256": false,
+    "source_run_config_yaml_next_to_user_file": false,
+    "source_run_dataset_statistics_json_next_to_user_file": false,
+    "historical_original_loader_root_available": false,
+    "historical_wam2_e1_libero_10_episodes_jsonl_available": false,
+    "template_libero_qwen35_yaml_available": true,
+    "template_qwen35_base_path_available": false,
+    "alternate_local_qwen35_model_available_provenance_unverified": true,
+    "template_lam_checkpoint_available": false,
+    "template_lam_yaml_path_available": false,
+    "local_lam_yaml_template_available": true,
+    "local_lam_yaml_template_dinov3_pretrained_path_available": false
+  },
+  "template_config": "/data/models/AcrossWAM2.0/starVLA/config/training/train_libero_qwen35_0p8b.yaml",
+  "available_alternative_qwen35": "/data/models/AcrossWAM2.0/Qwen3.5-0.8B",
+  "missing_template_lam_checkpoint": "/data/models/AcrossWAM2.0/latent_action_model/logs/dino_large_vae/lam_release/checkpoints/pytorch_model.pt",
+  "missing_template_dinov3_snapshot": "/mnt/xx/xx/weights/dinov3-vitb16-pretrain-lvd1689m",
+  "interpretation": "The supplied state_dict can be structurally slimmed and tensor-verified, but its original training-run configuration and statistics are absent. The available training template points to missing LAM and DINOv3 initialization assets; substituting another local Qwen model or statistics would be a new diagnostic configuration, not proof of the historical product baseline. No CPU materialization or simulator evaluation was attempted under an invented config. Recover the source run directory/manifest and compatible loader or explicitly identify this as a distinct model before evaluating it."
+}

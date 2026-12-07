@@ -1,0 +1,38 @@
+{
+  "updated_at": "2026-10-17T01:46:07+08:00",
+  "project": "AcrossWAM2.0",
+  "base_state": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/daily_schedule_state_20261016.json",
+  "robotwin_deploy_contract_audit": {
+    "status": "PASS",
+    "report": "/data/models/AcrossWAM2.0/results/diagnostics/robotwin_deploy_contract_audit.json",
+    "sample_rows": 10000,
+    "state_forward_max_abs": 0.0,
+    "action_roundtrip_max_abs": 8.940696716308594e-08,
+    "checks": [
+      "16D state/action order",
+      "EEF to ee mapping",
+      "quaternion passthrough",
+      "gripper inversion",
+      "min-max normalization",
+      "30Hz, 36-step training and 12-step replan contract"
+    ]
+  },
+  "resource_snapshot": {
+    "gpu6": {
+      "status": "occupied",
+      "pid": 1678308,
+      "process": "AcrossDEX/scripts/human/train.py --config hot3d_history30.json --method bc",
+      "memory_mib": 1906,
+      "utilization_percent": 32,
+      "action": "do_not_interfere"
+    },
+    "flow_h36_direct_gpu_ids": [1, 2, 3, 5],
+    "flow_h36_direct_observed_step": 24705,
+    "closed_loop_diagnostic": "deferred_until_exclusive_gpu"
+  },
+  "schedule_next": [
+    "Keep the current E1-Flow 25.92% result as descriptive only.",
+    "After an exclusive GPU is available, run 5 tasks x 5 fixed seeds with replan 12/36 and action smoothing before another full50 run.",
+    "Continue Flow36 direct-world to its 75k terminal checkpoint; do not interrupt the running job."
+  ]
+}

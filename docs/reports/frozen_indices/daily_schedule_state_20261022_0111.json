@@ -1,0 +1,150 @@
+{
+  "eval_runs": {
+    "qwen_direct": {
+      "active_tasks": [
+        "move_stapler_pad"
+      ],
+      "completed": 15,
+      "failed": 0,
+      "in_progress": 1,
+      "pending": 34,
+      "run_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022",
+      "updated_at": "2026-10-22T01:10:33"
+    },
+    "qwen_none": {
+      "active_tasks": [
+        "hanging_mug"
+      ],
+      "completed": 10,
+      "failed": 0,
+      "in_progress": 1,
+      "pending": 39,
+      "run_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022",
+      "updated_at": "2026-10-22T01:10:41"
+    },
+    "vam2_coverage": {
+      "active_tasks": [
+        "click_bell"
+      ],
+      "completed": 5,
+      "failed": 0,
+      "in_progress": 1,
+      "pending": 44,
+      "run_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full50x2_20261022/vam2_multiview_full75k_s0_best__demo_randomized/coverage_full50x2_20261022",
+      "updated_at": "2026-10-22T01:11:11"
+    },
+    "vam2_screen": {
+      "active_tasks": [
+        "stack_bowls_two"
+      ],
+      "completed": 9,
+      "failed": 0,
+      "in_progress": 1,
+      "pending": 0,
+      "run_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021",
+      "updated_at": "2026-10-22T01:11:13"
+    }
+  },
+  "flow12_step_from_live_log": 48648,
+  "flow12_total_steps": 75000,
+  "formal_queue": {
+    "pid": 2672037,
+    "state": {
+      "status": "WAIT_COVERAGE",
+      "statuses": {
+        "direct": "RUNNING",
+        "none": "RUNNING"
+      },
+      "time": "2026-10-22T01:10:50.982825+08:00"
+    }
+  },
+  "gpus": [
+    {
+      "free_mib": 31713,
+      "index": 0,
+      "used_mib": 8729,
+      "util_percent": 52
+    },
+    {
+      "free_mib": 23535,
+      "index": 1,
+      "used_mib": 16907,
+      "util_percent": 72
+    },
+    {
+      "free_mib": 23509,
+      "index": 2,
+      "used_mib": 16933,
+      "util_percent": 55
+    },
+    {
+      "free_mib": 23493,
+      "index": 3,
+      "used_mib": 16949,
+      "util_percent": 53
+    },
+    {
+      "free_mib": 35277,
+      "index": 4,
+      "used_mib": 5166,
+      "util_percent": 8
+    },
+    {
+      "free_mib": 23537,
+      "index": 5,
+      "used_mib": 16905,
+      "util_percent": 61
+    },
+    {
+      "free_mib": 7337,
+      "index": 6,
+      "used_mib": 33105,
+      "util_percent": 76
+    },
+    {
+      "free_mib": 13825,
+      "index": 7,
+      "used_mib": 26618,
+      "util_percent": 14
+    }
+  ],
+  "note": "Partial coverage is diagnostic; no formal success rate or exact-paired full50 result",
+  "qwen_common_coverage_tasks": 10,
+  "qwen_coverage_seed_mismatches": [
+    {
+      "seeds": {
+        "qwen_direct": [
+          100007,
+          100012
+        ],
+        "qwen_none": [
+          100003,
+          100007
+        ]
+      },
+      "task": "dump_bin_bigbin"
+    }
+  ],
+  "schema": "acrosswam2-daily-state/20261022-paired-seed",
+  "time": "2026-10-22T01:11:29.983811+08:00",
+  "vam2_coverage_sidecars": {
+    "0": {
+      "pid": 2661742,
+      "state": {
+        "arm": "direct",
+        "gpu": 0,
+        "phase": "WAIT_QWEN_COVERAGE",
+        "time": "2026-10-22T01:05:05+08:00"
+      }
+    },
+    "4": {
+      "pid": 2661743,
+      "state": {
+        "arm": "none",
+        "gpu": 4,
+        "phase": "WAIT_QWEN_COVERAGE",
+        "time": "2026-10-22T01:05:05+08:00"
+      }
+    }
+  }
+}

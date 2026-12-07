@@ -1,0 +1,97 @@
+{
+  "schema": "wam1-candidate-libero-local-assets/1",
+  "time": "2026-10-22T20:19:28.870286+08:00",
+  "status": "STATIC_ASSETS_PARTIAL_NO_MATCHED_EVAL",
+  "libero_clone": "/data/Across/repos/openpi/third_party/libero/libero",
+  "bddl_count": 10,
+  "init_count": 10,
+  "matching_task_names": 10,
+  "missing_init_for_bddl": [],
+  "extra_init_without_bddl": [],
+  "asset_hashes": [
+    {
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+      "bddl_sha256": "491835cc2eb6956f7ce3d1ee4e266377116168fe453e6529fe105e3b0333635d",
+      "init_sha256": "02a8401f8d59f5447fc8c5a16f4c158dd8c426c3eaed6779927a2a53e9abf3c5"
+    },
+    {
+      "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+      "bddl_sha256": "5255fe54d7f25fad4dee8fa30a30033d8cb908f1708d953c91ab609264fb4fb8",
+      "init_sha256": "e98ded151f64a036c74c872336dd09b968c379f3c9db7bc333aba37e7c235b86"
+    },
+    {
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+      "bddl_sha256": "456d145f92be049f445fc77673dc583d9d17ea7afe92f6ffcb2fd1fa5565d420",
+      "init_sha256": "6b75c8d4d1e1c40b5d99c78ceea380d99ccffb0a484a4cb2d3153488a0afbbe2"
+    },
+    {
+      "task_name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+      "bddl_sha256": "ae1299a707d3e810096ad648948c517de40474bcdacca93a15e17d191e34454a",
+      "init_sha256": "44f992e911c84a1340589510ecdaf947a4872966f7678c8364d8bb5d13dc4dac"
+    },
+    {
+      "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+      "bddl_sha256": "e27ab37f512fe42e35771d6130f531e6a9656929e7b4c60b348b81360cf5675d",
+      "init_sha256": "2113ea5923fcbbe1b57b428383934496072f062729d0b72d3021573d55d25abc"
+    },
+    {
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+      "bddl_sha256": "2e661058917f683a25bce480015197f0a2c1911bcbc2b9dd9d947199069c9618",
+      "init_sha256": "1899fe54c51e24a41d5f9e32254730d6777f4894ab68e0e873f1fa7ae2062030"
+    },
+    {
+      "task_name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+      "bddl_sha256": "3f552805c7ab34c44debcf38a48b8131d6fee3011dd86c039650b84e0f77d058",
+      "init_sha256": "f8ac06ea8f43bb328d40cba1e6a9767da2f8f5386fd7ff3f845c64a96bf6d2ce"
+    },
+    {
+      "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+      "bddl_sha256": "0c6749b920bff1e1efe47ffb0e0b801a3e6959a650e710f376dd2b812c74e865",
+      "init_sha256": "b6f20784b381c75d715f4fdaadda1fb460cbe24adcbad76f381a009419b8474e"
+    },
+    {
+      "task_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+      "bddl_sha256": "dbc9464b424cdc9b771b92d0b8a8c185b1b539f6a4133b323dc858bcf8f6a9c2",
+      "init_sha256": "6e811394c4ff9a43ae23515d8512e9b657c04344b94dd5baed121b595490514f"
+    },
+    {
+      "task_name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+      "bddl_sha256": "07ca32c940d70c065e870452ef9c63e6dfa1d8506e6a86cf9b3763f652ba2d9f",
+      "init_sha256": "6cd3937ba18d64e72223222af36888d26ea201840415adbc4dae590454d0a5a8"
+    }
+  ],
+  "libero_config": "/data/Across/repos/openpi/third_party/libero/libero/libero/config.yaml",
+  "libero_config_exists": false,
+  "historic_wam2_e1_episode_reference": "/data/models/AcrossWAM2.0/results/eval_runs/libero/acrosswam2_mature_gpu4_e1_s0/mature_gpu567_s0_libero10_t10e10_chunk8_gpu4/suites/libero_10/episodes.jsonl",
+  "historic_wam2_e1_episode_reference_exists": false,
+  "python_environments": {
+    "acrosswam2": {
+      "python": "/root/miniforge3/envs/acrosswam2/bin/python",
+      "module_specs": {
+        "libero": false,
+        "robosuite": false,
+        "mujoco": false
+      },
+      "exit_code": 0
+    },
+    "fastpath": {
+      "python": "/data/envs/acrosswam2-fastpath-20261012/bin/python",
+      "module_specs": {
+        "libero": false,
+        "robosuite": false,
+        "mujoco": false
+      },
+      "exit_code": 0
+    },
+    "robotwin": {
+      "python": "/root/miniforge3/envs/robotwin/bin/python",
+      "module_specs": {
+        "libero": false,
+        "robosuite": false,
+        "mujoco": false
+      },
+      "exit_code": 0
+    }
+  },
+  "boundary": "A cloned LIBERO task-asset tree exists with 10/10 BDDL/init pairs, but it has no local config.yaml, no historic WAM2 per-episode reference, and none of three checked Python environments has importable LIBERO/robosuite/MuJoCo; this is not an executable matched benchmark."
+}

@@ -1,0 +1,2313 @@
+{
+  "schema": "acrosswam2-completed-main-results/1",
+  "status": "PASS",
+  "vam2_libero": [
+    {
+      "route": "higher_rate_restart",
+      "base_learning_rate": 0.0001,
+      "resume_step": 17500,
+      "steps": [
+        30000,
+        50000,
+        75000,
+        100000
+      ],
+      "successes_out_of_100": [
+        0,
+        0,
+        9,
+        5
+      ]
+    },
+    {
+      "route": "lower_rate_continuation",
+      "base_learning_rate": 1e-05,
+      "resume_step": 20000,
+      "steps": [
+        30000,
+        50000,
+        75000,
+        100000
+      ],
+      "successes_out_of_100": [
+        0,
+        1,
+        8,
+        10
+      ]
+    }
+  ],
+  "robotwin_full_raster": {
+    "arms": {
+      "baseline12": {
+        "successes": 496,
+        "episodes": 2500,
+        "replan_steps": 12,
+        "ensemble": false,
+        "per_task_successes": {
+          "move_stapler_pad": 2,
+          "place_fan": 4,
+          "place_mouse_pad": 8,
+          "stamp_seal": 14,
+          "adjust_bottle": 22,
+          "beat_block_hammer": 2,
+          "blocks_ranking_rgb": 4,
+          "blocks_ranking_size": 1,
+          "click_alarmclock": 1,
+          "click_bell": 13,
+          "dump_bin_bigbin": 18,
+          "grab_roller": 11,
+          "handover_block": 0,
+          "handover_mic": 0,
+          "hanging_mug": 3,
+          "lift_pot": 0,
+          "move_can_pot": 1,
+          "move_pillbottle_pad": 8,
+          "move_playingcard_away": 10,
+          "open_laptop": 21,
+          "open_microwave": 3,
+          "pick_diverse_bottles": 21,
+          "pick_dual_bottles": 28,
+          "place_a2b_left": 8,
+          "place_a2b_right": 5,
+          "place_bread_basket": 13,
+          "place_bread_skillet": 21,
+          "place_burger_fries": 19,
+          "place_can_basket": 11,
+          "place_cans_plasticbox": 29,
+          "place_container_plate": 22,
+          "place_dual_shoes": 4,
+          "place_empty_cup": 7,
+          "place_object_basket": 4,
+          "place_object_scale": 8,
+          "place_object_stand": 16,
+          "place_phone_stand": 3,
+          "place_shoe": 3,
+          "press_stapler": 4,
+          "put_bottles_dustbin": 0,
+          "put_object_cabinet": 0,
+          "rotate_qrcode": 7,
+          "scan_object": 16,
+          "shake_bottle_horizontally": 34,
+          "shake_bottle": 35,
+          "stack_blocks_three": 1,
+          "stack_blocks_two": 5,
+          "stack_bowls_three": 2,
+          "stack_bowls_two": 14,
+          "turn_switch": 10
+        }
+      },
+      "ensemble12": {
+        "successes": 994,
+        "episodes": 2500,
+        "replan_steps": 12,
+        "ensemble": true,
+        "per_task_successes": {
+          "move_stapler_pad": 6,
+          "place_fan": 10,
+          "place_mouse_pad": 11,
+          "stamp_seal": 12,
+          "adjust_bottle": 36,
+          "beat_block_hammer": 9,
+          "blocks_ranking_rgb": 14,
+          "blocks_ranking_size": 4,
+          "click_alarmclock": 7,
+          "click_bell": 37,
+          "dump_bin_bigbin": 21,
+          "grab_roller": 16,
+          "handover_block": 2,
+          "handover_mic": 12,
+          "hanging_mug": 6,
+          "lift_pot": 35,
+          "move_can_pot": 5,
+          "move_pillbottle_pad": 22,
+          "move_playingcard_away": 42,
+          "open_laptop": 48,
+          "open_microwave": 2,
+          "pick_diverse_bottles": 38,
+          "pick_dual_bottles": 43,
+          "place_a2b_left": 16,
+          "place_a2b_right": 14,
+          "place_bread_basket": 32,
+          "place_bread_skillet": 35,
+          "place_burger_fries": 45,
+          "place_can_basket": 17,
+          "place_cans_plasticbox": 47,
+          "place_container_plate": 27,
+          "place_dual_shoes": 6,
+          "place_empty_cup": 26,
+          "place_object_basket": 17,
+          "place_object_scale": 15,
+          "place_object_stand": 33,
+          "place_phone_stand": 17,
+          "place_shoe": 11,
+          "press_stapler": 3,
+          "put_bottles_dustbin": 2,
+          "put_object_cabinet": 0,
+          "rotate_qrcode": 19,
+          "scan_object": 23,
+          "shake_bottle_horizontally": 46,
+          "shake_bottle": 43,
+          "stack_blocks_three": 4,
+          "stack_blocks_two": 19,
+          "stack_bowls_three": 6,
+          "stack_bowls_two": 16,
+          "turn_switch": 17
+        }
+      },
+      "replan24": {
+        "successes": 1000,
+        "episodes": 2500,
+        "replan_steps": 24,
+        "ensemble": false,
+        "per_task_successes": {
+          "move_stapler_pad": 4,
+          "place_fan": 18,
+          "place_mouse_pad": 11,
+          "stamp_seal": 18,
+          "adjust_bottle": 24,
+          "beat_block_hammer": 25,
+          "blocks_ranking_rgb": 9,
+          "blocks_ranking_size": 3,
+          "click_alarmclock": 17,
+          "click_bell": 39,
+          "dump_bin_bigbin": 25,
+          "grab_roller": 26,
+          "handover_block": 1,
+          "handover_mic": 5,
+          "hanging_mug": 4,
+          "lift_pot": 39,
+          "move_can_pot": 14,
+          "move_pillbottle_pad": 22,
+          "move_playingcard_away": 24,
+          "open_laptop": 49,
+          "open_microwave": 1,
+          "pick_diverse_bottles": 33,
+          "pick_dual_bottles": 38,
+          "place_a2b_left": 19,
+          "place_a2b_right": 13,
+          "place_bread_basket": 29,
+          "place_bread_skillet": 34,
+          "place_burger_fries": 44,
+          "place_can_basket": 14,
+          "place_cans_plasticbox": 40,
+          "place_container_plate": 34,
+          "place_dual_shoes": 3,
+          "place_empty_cup": 30,
+          "place_object_basket": 14,
+          "place_object_scale": 18,
+          "place_object_stand": 36,
+          "place_phone_stand": 10,
+          "place_shoe": 15,
+          "press_stapler": 3,
+          "put_bottles_dustbin": 1,
+          "put_object_cabinet": 5,
+          "rotate_qrcode": 17,
+          "scan_object": 30,
+          "shake_bottle_horizontally": 41,
+          "shake_bottle": 43,
+          "stack_blocks_three": 2,
+          "stack_blocks_two": 11,
+          "stack_bowls_three": 8,
+          "stack_bowls_two": 23,
+          "turn_switch": 14
+        }
+      }
+    },
+    "paired_statistics": {
+      "method": "paired task-and-within-task seed bootstrap",
+      "resamples": 5000,
+      "random_seed": 20261028,
+      "success_rate": {
+        "baseline12": {
+          "observed": 0.1984,
+          "ci95": [
+            0.1496,
+            0.2536
+          ]
+        },
+        "ensemble12": {
+          "observed": 0.3976,
+          "ci95": [
+            0.32,
+            0.4808099999999999
+          ]
+        },
+        "replan24": {
+          "observed": 0.4,
+          "ci95": [
+            0.32559000000000005,
+            0.47760999999999987
+          ]
+        }
+      },
+      "delta_vs_baseline": {
+        "ensemble12": {
+          "observed": 0.19920000000000002,
+          "ci95": [
+            0.1504,
+            0.2512
+          ]
+        },
+        "replan24": {
+          "observed": 0.20160000000000003,
+          "ci95": [
+            0.1536,
+            0.2524
+          ]
+        }
+      }
+    },
+    "scope": "One fixed Qwen Direct checkpoint; 50 tasks x 50 identical accepted seeds per arm. Bootstrap resamples tasks and seeds, not training runs.",
+    "checkpoint_sha256_revalidated": "6b6b5f2c6b7ec2643d5b5f44fcac13fca323107469fb5635612291998458dea3"
+  },
+  "robotwin_factorial": [
+    {
+      "task": "beat_block_hammer",
+      "seeds": [
+        100001,
+        100002,
+        100003,
+        100004,
+        100005,
+        100006,
+        100010,
+        100011,
+        100012,
+        100013
+      ],
+      "successes_out_of_10": {
+        "baseline12": 4,
+        "ensemble12": 8,
+        "baseline24": 8,
+        "ensemble24": 9
+      }
+    },
+    {
+      "task": "press_stapler",
+      "seeds": [
+        100000,
+        100001,
+        100002,
+        100003,
+        100004,
+        100006,
+        100007,
+        100009,
+        100010,
+        100011
+      ],
+      "successes_out_of_10": {
+        "baseline12": 3,
+        "ensemble12": 5,
+        "baseline24": 7,
+        "ensemble24": 7
+      }
+    },
+    {
+      "task": "move_stapler_pad",
+      "seeds": [
+        100000,
+        100001,
+        100002,
+        100003,
+        100004,
+        100005,
+        100006,
+        100007,
+        100008,
+        100011
+      ],
+      "successes_out_of_10": {
+        "baseline12": 4,
+        "ensemble12": 4,
+        "baseline24": 3,
+        "ensemble24": 0
+      }
+    }
+  ],
+  "replanning": {
+    "four_step_40": 13,
+    "contemporary_twelve_step_40": 26,
+    "historical_twelve_step_30": 7,
+    "repeat_twelve_step_30": 22
+  },
+  "source_files": {
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_formal_manifest_20261028.json": {
+      "sha256": "53cf8aa9ce90a1343634e261ffa0b69b80b51ee9b676ea340c9a178c851286fa",
+      "bytes": 4349,
+      "archive": "results_20261030/sources/53cf8aa9ce90a1343634e261ffa0b69b80b51ee9b676ea340c9a178c851286fa_qwen_detflow_raster_v6_formal_manifest_20261028.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_detflow_raster_v6_paired_v4_seeds_20261028.json": {
+      "sha256": "9f7e1d6f55826f47987aedcd61f848aee0869aec2554c99bc50f7f7e6c6fb06d",
+      "bytes": 37003,
+      "archive": "results_20261030/sources/9f7e1d6f55826f47987aedcd61f848aee0869aec2554c99bc50f7f7e6c6fb06d_qwen_detflow_raster_v6_paired_v4_seeds_20261028.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/formal_audit.json": {
+      "sha256": "607d87dffac003d60696b2684f8ae850bc6d26bf096bb6da3dd20cc083cea03f",
+      "bytes": 16790,
+      "archive": "results_20261030/sources/607d87dffac003d60696b2684f8ae850bc6d26bf096bb6da3dd20cc083cea03f_formal_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_qwen_detflow_raster_v6_20261028.py": {
+      "sha256": "26cf57c803f52959645203f623dd7e94431f8a85e2d9284198df0d12a9c31fdb",
+      "bytes": 10037,
+      "archive": "results_20261030/sources/26cf57c803f52959645203f623dd7e94431f8a85e2d9284198df0d12a9c31fdb_audit_qwen_detflow_raster_v6_20261028.py"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/.task_scheduler.json": {
+      "sha256": "a84e048e68b7f65b9e64afaabcdee6fe2c3ff232c70885b9ee98d6ac0b097e6f",
+      "bytes": 18612,
+      "archive": "results_20261030/sources/a84e048e68b7f65b9e64afaabcdee6fe2c3ff232c70885b9ee98d6ac0b097e6f_.task_scheduler.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/run_meta.json": {
+      "sha256": "c0871292f1a16ddf1e812a4cb7d1e0da0b288ec51e95b3efd81364c8aca594b5",
+      "bytes": 2288,
+      "archive": "results_20261030/sources/c0871292f1a16ddf1e812a4cb7d1e0da0b288ec51e95b3efd81364c8aca594b5_run_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_stapler_pad/summary.json": {
+      "sha256": "4bd77a59761f92db5f49b41ccf193081176fc2470bec7da22eb0f6e9197e123c",
+      "bytes": 7069,
+      "archive": "results_20261030/sources/4bd77a59761f92db5f49b41ccf193081176fc2470bec7da22eb0f6e9197e123c_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_stapler_pad/meta.json": {
+      "sha256": "3629447e384e8a933dad247303d029828af970a4cec2afe86cd137a63d3cca38",
+      "bytes": 2932,
+      "archive": "results_20261030/sources/3629447e384e8a933dad247303d029828af970a4cec2afe86cd137a63d3cca38_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_fan/summary.json": {
+      "sha256": "3aa594f478850fc650fb3482397c8af3a04ca7689097948becb1502495851736",
+      "bytes": 7063,
+      "archive": "results_20261030/sources/3aa594f478850fc650fb3482397c8af3a04ca7689097948becb1502495851736_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_fan/meta.json": {
+      "sha256": "3dfeec9f955b2aa50ba8bb707caeb40655295562cf00dad3924fea208babebff",
+      "bytes": 2904,
+      "archive": "results_20261030/sources/3dfeec9f955b2aa50ba8bb707caeb40655295562cf00dad3924fea208babebff_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_mouse_pad/summary.json": {
+      "sha256": "fd39aa25d47839f041efc9a1ac7d421c5f60e8ba0538e656fc9f6fa174c010fc",
+      "bytes": 7063,
+      "archive": "results_20261030/sources/fd39aa25d47839f041efc9a1ac7d421c5f60e8ba0538e656fc9f6fa174c010fc_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_mouse_pad/meta.json": {
+      "sha256": "8e126b29d5200758ad7f480d48cbfbdc2df5cb0d7f1c613008a0d2cbd860ff21",
+      "bytes": 2928,
+      "archive": "results_20261030/sources/8e126b29d5200758ad7f480d48cbfbdc2df5cb0d7f1c613008a0d2cbd860ff21_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stamp_seal/summary.json": {
+      "sha256": "6224e2992a6e250c35aba89888b58748806439a56f6533c23f25fe2e590ff317",
+      "bytes": 7052,
+      "archive": "results_20261030/sources/6224e2992a6e250c35aba89888b58748806439a56f6533c23f25fe2e590ff317_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stamp_seal/meta.json": {
+      "sha256": "a1d6bb81c5077d4f893f143201a74dbc3d506170972b2511b13d51d306be9e09",
+      "bytes": 2908,
+      "archive": "results_20261030/sources/a1d6bb81c5077d4f893f143201a74dbc3d506170972b2511b13d51d306be9e09_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/adjust_bottle/summary.json": {
+      "sha256": "860fbe24c19df4f3eb93414cc07f0baa5bcff1002016e6d9c7b94fcc10a704ba",
+      "bytes": 7048,
+      "archive": "results_20261030/sources/860fbe24c19df4f3eb93414cc07f0baa5bcff1002016e6d9c7b94fcc10a704ba_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/adjust_bottle/meta.json": {
+      "sha256": "fc7dea8ecb5b285f36ebd15e845748c88da08f63d0e66a088d5e2c3e0f5faf57",
+      "bytes": 2916,
+      "archive": "results_20261030/sources/fc7dea8ecb5b285f36ebd15e845748c88da08f63d0e66a088d5e2c3e0f5faf57_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/beat_block_hammer/summary.json": {
+      "sha256": "268657e371f5e843249088bc66fa49db353a33817682b2850f663852e154235c",
+      "bytes": 7073,
+      "archive": "results_20261030/sources/268657e371f5e843249088bc66fa49db353a33817682b2850f663852e154235c_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/beat_block_hammer/meta.json": {
+      "sha256": "76b2fd908c10f4fd7ff0b826587e50cdf84ee9e7e0267082f0de973ae8e0ab56",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/76b2fd908c10f4fd7ff0b826587e50cdf84ee9e7e0267082f0de973ae8e0ab56_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_rgb/summary.json": {
+      "sha256": "ba0711ed8006388d337e02e5c83d5a1bca48b3c41fc2ede93f738952e913e30c",
+      "bytes": 7119,
+      "archive": "results_20261030/sources/ba0711ed8006388d337e02e5c83d5a1bca48b3c41fc2ede93f738952e913e30c_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_rgb/meta.json": {
+      "sha256": "7ea07ec0334b4cab085f136323a28bb500edebfad01445122995188f0847d667",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/7ea07ec0334b4cab085f136323a28bb500edebfad01445122995188f0847d667_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_size/summary.json": {
+      "sha256": "66b44b381c193458fb1ed6f14fa0f7e476cfae800eb8f8fbafa864829714e69b",
+      "bytes": 7119,
+      "archive": "results_20261030/sources/66b44b381c193458fb1ed6f14fa0f7e476cfae800eb8f8fbafa864829714e69b_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_size/meta.json": {
+      "sha256": "b32e7d0952118e8391ec0a731e938523a915cd7f2ea2c1ebfb591eede26d8713",
+      "bytes": 2944,
+      "archive": "results_20261030/sources/b32e7d0952118e8391ec0a731e938523a915cd7f2ea2c1ebfb591eede26d8713_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_alarmclock/summary.json": {
+      "sha256": "2d9fc1c8e03169bc45c0d29d1692fb4b79ee2e4c58a7f83f56370c4ee5c9dd63",
+      "bytes": 7071,
+      "archive": "results_20261030/sources/2d9fc1c8e03169bc45c0d29d1692fb4b79ee2e4c58a7f83f56370c4ee5c9dd63_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_alarmclock/meta.json": {
+      "sha256": "b2ff374b8746aa7b1d6a061587e8199008458e5b56967ccf77c23c3cab38557c",
+      "bytes": 2932,
+      "archive": "results_20261030/sources/b2ff374b8746aa7b1d6a061587e8199008458e5b56967ccf77c23c3cab38557c_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_bell/summary.json": {
+      "sha256": "046aa5b244665f4db11338644c618949d142d0631b3cde46b4edf1d620c28612",
+      "bytes": 7046,
+      "archive": "results_20261030/sources/046aa5b244665f4db11338644c618949d142d0631b3cde46b4edf1d620c28612_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_bell/meta.json": {
+      "sha256": "7e8b1268589f682ce6400dc4ac04b1be8110aa87b66a93ab66082bdf1044c55f",
+      "bytes": 2904,
+      "archive": "results_20261030/sources/7e8b1268589f682ce6400dc4ac04b1be8110aa87b66a93ab66082bdf1044c55f_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/dump_bin_bigbin/summary.json": {
+      "sha256": "a82e47db2488a258c526ca4309f2094f752fc3776fca911bfe4a8c9110f86509",
+      "bytes": 7047,
+      "archive": "results_20261030/sources/a82e47db2488a258c526ca4309f2094f752fc3776fca911bfe4a8c9110f86509_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/dump_bin_bigbin/meta.json": {
+      "sha256": "4bcd671dd104456d67fe482280daf5a4822cb3791dd541da4f8dc4c22c7e4794",
+      "bytes": 2928,
+      "archive": "results_20261030/sources/4bcd671dd104456d67fe482280daf5a4822cb3791dd541da4f8dc4c22c7e4794_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/grab_roller/summary.json": {
+      "sha256": "f9b806ea3e3673380da2f0784a4af87dec93308c958c327da2d39946ad8db44e",
+      "bytes": 7048,
+      "archive": "results_20261030/sources/f9b806ea3e3673380da2f0784a4af87dec93308c958c327da2d39946ad8db44e_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/grab_roller/meta.json": {
+      "sha256": "904185aeb6beef22642e3907da4957c8e0d9b1dc7d5a850a00e3553844dd0ee8",
+      "bytes": 2912,
+      "archive": "results_20261030/sources/904185aeb6beef22642e3907da4957c8e0d9b1dc7d5a850a00e3553844dd0ee8_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_block/summary.json": {
+      "sha256": "28f1fc5408ba52377a9fcc5fe27ffa689acc3959130e37c856beb0a6cf43fe05",
+      "bytes": 7070,
+      "archive": "results_20261030/sources/28f1fc5408ba52377a9fcc5fe27ffa689acc3959130e37c856beb0a6cf43fe05_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_block/meta.json": {
+      "sha256": "06d1c8ee1a055f68526fd8de19fe43ed9d5e9b20dcc5b6195fd1cb48b9d4051d",
+      "bytes": 2924,
+      "archive": "results_20261030/sources/06d1c8ee1a055f68526fd8de19fe43ed9d5e9b20dcc5b6195fd1cb48b9d4051d_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_mic/summary.json": {
+      "sha256": "9b1fbd3cadab6fbf87cac4016b37afaff681a3a8af83b43adb79788fc51a83e5",
+      "bytes": 7068,
+      "archive": "results_20261030/sources/9b1fbd3cadab6fbf87cac4016b37afaff681a3a8af83b43adb79788fc51a83e5_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_mic/meta.json": {
+      "sha256": "8790b884313c0245d172edefba45e6d20adb8886510d30386efc079b76229e6d",
+      "bytes": 2916,
+      "archive": "results_20261030/sources/8790b884313c0245d172edefba45e6d20adb8886510d30386efc079b76229e6d_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/hanging_mug/summary.json": {
+      "sha256": "736be457b6aeda705be3518df8ea6521e9e8914cd7d7fe8622ee7bf25bc3ab09",
+      "bytes": 7068,
+      "archive": "results_20261030/sources/736be457b6aeda705be3518df8ea6521e9e8914cd7d7fe8622ee7bf25bc3ab09_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/hanging_mug/meta.json": {
+      "sha256": "4b62bb23eb38d85c5700ea81501cda035279a63268e79501d2491dd9c1172c9e",
+      "bytes": 2911,
+      "archive": "results_20261030/sources/4b62bb23eb38d85c5700ea81501cda035279a63268e79501d2491dd9c1172c9e_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/lift_pot/summary.json": {
+      "sha256": "1ed1967d58c97a15c9d52e713672d0e697d472f4a335d13dd6a649f256201b7c",
+      "bytes": 7066,
+      "archive": "results_20261030/sources/1ed1967d58c97a15c9d52e713672d0e697d472f4a335d13dd6a649f256201b7c_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/lift_pot/meta.json": {
+      "sha256": "ac78b5a2524abb5e2defdb63c5e0aca11e285d28e77fe8c059fb22f8065ff35e",
+      "bytes": 2896,
+      "archive": "results_20261030/sources/ac78b5a2524abb5e2defdb63c5e0aca11e285d28e77fe8c059fb22f8065ff35e_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_can_pot/summary.json": {
+      "sha256": "4cb51ebdd685ebc2fc122dab0ee69392269fc22902ffc4d744d044f26b205d0c",
+      "bytes": 7066,
+      "archive": "results_20261030/sources/4cb51ebdd685ebc2fc122dab0ee69392269fc22902ffc4d744d044f26b205d0c_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_can_pot/meta.json": {
+      "sha256": "95a018e06f205fe13f26b7148df69b447d904d58697a43f975297bc631ceb212",
+      "bytes": 2916,
+      "archive": "results_20261030/sources/95a018e06f205fe13f26b7148df69b447d904d58697a43f975297bc631ceb212_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_pillbottle_pad/summary.json": {
+      "sha256": "1bba0c60a5d55dfc61134aa41d888c2fbf05a16b78fdf9be99f445b403717fde",
+      "bytes": 7067,
+      "archive": "results_20261030/sources/1bba0c60a5d55dfc61134aa41d888c2fbf05a16b78fdf9be99f445b403717fde_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_pillbottle_pad/meta.json": {
+      "sha256": "44317be515af89f7114dae53201e29aa67afff18b36457e87b610ba3c19f47bb",
+      "bytes": 2944,
+      "archive": "results_20261030/sources/44317be515af89f7114dae53201e29aa67afff18b36457e87b610ba3c19f47bb_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_playingcard_away/summary.json": {
+      "sha256": "0d9cf7c0884977a04822fd37ad82dca3c10e02de28c23d141fcfaebecdc89177",
+      "bytes": 7066,
+      "archive": "results_20261030/sources/0d9cf7c0884977a04822fd37ad82dca3c10e02de28c23d141fcfaebecdc89177_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_playingcard_away/meta.json": {
+      "sha256": "4d79b89e8dd0c7d613d5662eff931252e8dc2388276a8239e0425641afa204c0",
+      "bytes": 2948,
+      "archive": "results_20261030/sources/4d79b89e8dd0c7d613d5662eff931252e8dc2388276a8239e0425641afa204c0_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_laptop/summary.json": {
+      "sha256": "5cbc1832c60984e7429d5cd73492dfceb58eee71ce2e30812c652e29d31a0543",
+      "bytes": 7039,
+      "archive": "results_20261030/sources/5cbc1832c60984e7429d5cd73492dfceb58eee71ce2e30812c652e29d31a0543_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_laptop/meta.json": {
+      "sha256": "00fc5fbdf7e068b312ff0ad3fe1831df95fe97b38946a602acfcdab4f6aefacc",
+      "bytes": 2912,
+      "archive": "results_20261030/sources/00fc5fbdf7e068b312ff0ad3fe1831df95fe97b38946a602acfcdab4f6aefacc_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_microwave/summary.json": {
+      "sha256": "dd9d7a11590ba2ecd33037e434ccba9d3fd66fdc24bfc1d78675c2c06493ce03",
+      "bytes": 7113,
+      "archive": "results_20261030/sources/dd9d7a11590ba2ecd33037e434ccba9d3fd66fdc24bfc1d78675c2c06493ce03_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_microwave/meta.json": {
+      "sha256": "c270fff7ba21250cf16c0d4c2f1d63a58c29c24ce5385cf73f55aa09025b08df",
+      "bytes": 2924,
+      "archive": "results_20261030/sources/c270fff7ba21250cf16c0d4c2f1d63a58c29c24ce5385cf73f55aa09025b08df_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_diverse_bottles/summary.json": {
+      "sha256": "a0cfbf1fedc3d9d433ffaf422c28bc28bd791c2c5e306697a0ec57a6ce556fd4",
+      "bytes": 7052,
+      "archive": "results_20261030/sources/a0cfbf1fedc3d9d433ffaf422c28bc28bd791c2c5e306697a0ec57a6ce556fd4_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_diverse_bottles/meta.json": {
+      "sha256": "9fce5abd9af4f3bce569280600073f69fd6440d87eeb0a8f6cc5c2f659db066c",
+      "bytes": 2944,
+      "archive": "results_20261030/sources/9fce5abd9af4f3bce569280600073f69fd6440d87eeb0a8f6cc5c2f659db066c_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_dual_bottles/summary.json": {
+      "sha256": "e44ca0dcfcfca42a5dec687cbf87d29796d7d688c3512923e065d060b85bb62e",
+      "bytes": 7044,
+      "archive": "results_20261030/sources/e44ca0dcfcfca42a5dec687cbf87d29796d7d688c3512923e065d060b85bb62e_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_dual_bottles/meta.json": {
+      "sha256": "9eb8d1bbbbeb4b51b650bf728949595fa2ba939f4515431eb5506135585cb803",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/9eb8d1bbbbeb4b51b650bf728949595fa2ba939f4515431eb5506135585cb803_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_left/summary.json": {
+      "sha256": "71672a53fa59eafb30116f027e86c2edbc2a51566506f5bebc49a7bbe82b7473",
+      "bytes": 27562,
+      "archive": "results_20261030/sources/71672a53fa59eafb30116f027e86c2edbc2a51566506f5bebc49a7bbe82b7473_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_left/meta.json": {
+      "sha256": "7a75da3e17654da4c4cf89a577d141fdbe063b601860dc269a39d5c765678247",
+      "bytes": 2924,
+      "archive": "results_20261030/sources/7a75da3e17654da4c4cf89a577d141fdbe063b601860dc269a39d5c765678247_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_right/summary.json": {
+      "sha256": "33358d0e83ab1b614a1f708ee8539de8c3ad36b7e73365c9b113ac668b837e45",
+      "bytes": 27566,
+      "archive": "results_20261030/sources/33358d0e83ab1b614a1f708ee8539de8c3ad36b7e73365c9b113ac668b837e45_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_right/meta.json": {
+      "sha256": "e6eb2aa72e754d28f6d5b16a599c1aec246c76da64d1cd86de5a79b39fdcb820",
+      "bytes": 2928,
+      "archive": "results_20261030/sources/e6eb2aa72e754d28f6d5b16a599c1aec246c76da64d1cd86de5a79b39fdcb820_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_basket/summary.json": {
+      "sha256": "f39b943ccb67df5a29e95bd1b206947ab97b4019773d337f7ee317e21102497e",
+      "bytes": 7063,
+      "archive": "results_20261030/sources/f39b943ccb67df5a29e95bd1b206947ab97b4019773d337f7ee317e21102497e_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_basket/meta.json": {
+      "sha256": "a8da41adc81ffc4aca678ad49ca22fbc83e378f0e6e8e31c9f373f8d7da489db",
+      "bytes": 2940,
+      "archive": "results_20261030/sources/a8da41adc81ffc4aca678ad49ca22fbc83e378f0e6e8e31c9f373f8d7da489db_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_skillet/summary.json": {
+      "sha256": "50114290cd311cc4bbeefe2a09755f548f0885521feae7bd7138105f8f2dfc3b",
+      "bytes": 7059,
+      "archive": "results_20261030/sources/50114290cd311cc4bbeefe2a09755f548f0885521feae7bd7138105f8f2dfc3b_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_skillet/meta.json": {
+      "sha256": "04fb70a0de2ae7f4fae35b9ea1bda8aea8c19957f93fc27572cd620c4084d1f1",
+      "bytes": 2944,
+      "archive": "results_20261030/sources/04fb70a0de2ae7f4fae35b9ea1bda8aea8c19957f93fc27572cd620c4084d1f1_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_burger_fries/summary.json": {
+      "sha256": "c4d75c37355cd529b2719f9be887a848abf62ca64c1408332a6a28470d04cf6f",
+      "bytes": 7056,
+      "archive": "results_20261030/sources/c4d75c37355cd529b2719f9be887a848abf62ca64c1408332a6a28470d04cf6f_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_burger_fries/meta.json": {
+      "sha256": "5804c54e9706cf466f34a45d0ca4e54ba316556a918d8131e81a0eb4522d126c",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/5804c54e9706cf466f34a45d0ca4e54ba316556a918d8131e81a0eb4522d126c_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_can_basket/summary.json": {
+      "sha256": "611448706f4fe9461dc56ff88a1d6b09faddb37022c646f4c99b4ce17facd2e2",
+      "bytes": 7065,
+      "archive": "results_20261030/sources/611448706f4fe9461dc56ff88a1d6b09faddb37022c646f4c99b4ce17facd2e2_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_can_basket/meta.json": {
+      "sha256": "3228670b458e86aa066ec195c690ffa8916bfca986a06dc14422d46585c15f24",
+      "bytes": 2932,
+      "archive": "results_20261030/sources/3228670b458e86aa066ec195c690ffa8916bfca986a06dc14422d46585c15f24_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_cans_plasticbox/summary.json": {
+      "sha256": "97a6a9da19516c232c909b169ea5c7a1aa511560447da732e138424e5a0088f0",
+      "bytes": 7052,
+      "archive": "results_20261030/sources/97a6a9da19516c232c909b169ea5c7a1aa511560447da732e138424e5a0088f0_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_cans_plasticbox/meta.json": {
+      "sha256": "bac58ede5f3b809c687ab3decf5ee37a3c5fdcdd152f7502c2d92cc52fd51031",
+      "bytes": 2952,
+      "archive": "results_20261030/sources/bac58ede5f3b809c687ab3decf5ee37a3c5fdcdd152f7502c2d92cc52fd51031_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_container_plate/summary.json": {
+      "sha256": "080351990051c997e27c0c73cf7f118fd4514507debe78c22d379b51959bb1d2",
+      "bytes": 7058,
+      "archive": "results_20261030/sources/080351990051c997e27c0c73cf7f118fd4514507debe78c22d379b51959bb1d2_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_container_plate/meta.json": {
+      "sha256": "d74d0450432595099349f9adeb63fdd3893f978e54d8661aa49315c00330342a",
+      "bytes": 2952,
+      "archive": "results_20261030/sources/d74d0450432595099349f9adeb63fdd3893f978e54d8661aa49315c00330342a_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_dual_shoes/summary.json": {
+      "sha256": "84956325e125cfef1bd2cc52f97171a44db4e048e0bbc1fc102f35609f4a9cbf",
+      "bytes": 7068,
+      "archive": "results_20261030/sources/84956325e125cfef1bd2cc52f97171a44db4e048e0bbc1fc102f35609f4a9cbf_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_dual_shoes/meta.json": {
+      "sha256": "01e07d512d8d637f69a2e15fb3b7f3435032cd0f12a6be2395d6685be386e1cb",
+      "bytes": 2928,
+      "archive": "results_20261030/sources/01e07d512d8d637f69a2e15fb3b7f3435032cd0f12a6be2395d6685be386e1cb_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_empty_cup/summary.json": {
+      "sha256": "f2d15c376cbd09ccf15cdb4d07c255d1b133b76b08181558ce31f7e71e76f009",
+      "bytes": 7065,
+      "archive": "results_20261030/sources/f2d15c376cbd09ccf15cdb4d07c255d1b133b76b08181558ce31f7e71e76f009_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_empty_cup/meta.json": {
+      "sha256": "160a4bc91604144ed7559b1593fbdabc31c6918fa4bbf238ea567a2fb37a72cb",
+      "bytes": 2924,
+      "archive": "results_20261030/sources/160a4bc91604144ed7559b1593fbdabc31c6918fa4bbf238ea567a2fb37a72cb_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_basket/summary.json": {
+      "sha256": "b0dc192942ba2cde6df5fbdd5ef9f2326ace5209371b51a946abb86f77f2bc70",
+      "bytes": 7076,
+      "archive": "results_20261030/sources/b0dc192942ba2cde6df5fbdd5ef9f2326ace5209371b51a946abb86f77f2bc70_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_basket/meta.json": {
+      "sha256": "20afb4b4d9d7fbe54d55a72ec6672146600f51414755999f36c920be7232f393",
+      "bytes": 2944,
+      "archive": "results_20261030/sources/20afb4b4d9d7fbe54d55a72ec6672146600f51414755999f36c920be7232f393_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_scale/summary.json": {
+      "sha256": "355e45319bac2ce64292a76aa1f0cfaaa56db9e0fd2e80e63c40fc7d0a12d77e",
+      "bytes": 7069,
+      "archive": "results_20261030/sources/355e45319bac2ce64292a76aa1f0cfaaa56db9e0fd2e80e63c40fc7d0a12d77e_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_scale/meta.json": {
+      "sha256": "d89e55e478db6690d160a275342169ce42288fb716f50b9944d8d34d701e2194",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/d89e55e478db6690d160a275342169ce42288fb716f50b9944d8d34d701e2194_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_stand/summary.json": {
+      "sha256": "d133a7969f5e19f149e39b460f9b167e0e318c796439cde25f8482d2686a5163",
+      "bytes": 7060,
+      "archive": "results_20261030/sources/d133a7969f5e19f149e39b460f9b167e0e318c796439cde25f8482d2686a5163_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_stand/meta.json": {
+      "sha256": "83c7b4f086d642301c45322ef9cd6efd49a141fa588aac7a20178f1b68ef7c04",
+      "bytes": 2940,
+      "archive": "results_20261030/sources/83c7b4f086d642301c45322ef9cd6efd49a141fa588aac7a20178f1b68ef7c04_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_phone_stand/summary.json": {
+      "sha256": "3634cb78ab298fb24072a8f1b1fc9a03addf40869029ad080f3e99f672565742",
+      "bytes": 7072,
+      "archive": "results_20261030/sources/3634cb78ab298fb24072a8f1b1fc9a03addf40869029ad080f3e99f672565742_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_phone_stand/meta.json": {
+      "sha256": "7e5f1e125c97ba944e745bd3d23aaf0045209e62db114c4f53d80ab014c42527",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/7e5f1e125c97ba944e745bd3d23aaf0045209e62db114c4f53d80ab014c42527_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_shoe/summary.json": {
+      "sha256": "a88daa3f71b1b6b31b12eb9c2a564206fcf1d1231b87666cd36373cca0b0f498",
+      "bytes": 7065,
+      "archive": "results_20261030/sources/a88daa3f71b1b6b31b12eb9c2a564206fcf1d1231b87666cd36373cca0b0f498_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_shoe/meta.json": {
+      "sha256": "1532679e40a4672c54dda76d748acf15e7c8b5d7e1297472f27797d390a6c086",
+      "bytes": 2904,
+      "archive": "results_20261030/sources/1532679e40a4672c54dda76d748acf15e7c8b5d7e1297472f27797d390a6c086_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/press_stapler/summary.json": {
+      "sha256": "03de8c009cd424972893f7ff11b6024cfc52d57a3562e1432e893a722de036b7",
+      "bytes": 7062,
+      "archive": "results_20261030/sources/03de8c009cd424972893f7ff11b6024cfc52d57a3562e1432e893a722de036b7_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/press_stapler/meta.json": {
+      "sha256": "028edc58e79eca3e75d499d1bb193458bbcdbf90018ab7a26ef32927decfb5f8",
+      "bytes": 2920,
+      "archive": "results_20261030/sources/028edc58e79eca3e75d499d1bb193458bbcdbf90018ab7a26ef32927decfb5f8_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_bottles_dustbin/summary.json": {
+      "sha256": "7544f25946aefc69b4e6fdc7f7bd7e4601b1a3dd7171ff2c5f6f7c31a9e534ef",
+      "bytes": 7127,
+      "archive": "results_20261030/sources/7544f25946aefc69b4e6fdc7f7bd7e4601b1a3dd7171ff2c5f6f7c31a9e534ef_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_bottles_dustbin/meta.json": {
+      "sha256": "1c1bd022065b4de7975490ffb6de8656f5fb61070589b9e99adfde8c6b2cc6d5",
+      "bytes": 2940,
+      "archive": "results_20261030/sources/1c1bd022065b4de7975490ffb6de8656f5fb61070589b9e99adfde8c6b2cc6d5_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_object_cabinet/summary.json": {
+      "sha256": "925f32365b3b48dcfa09fcd2d67258f20ddd744e7e7a79bf67a18d418df70c96",
+      "bytes": 7077,
+      "archive": "results_20261030/sources/925f32365b3b48dcfa09fcd2d67258f20ddd744e7e7a79bf67a18d418df70c96_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_object_cabinet/meta.json": {
+      "sha256": "39d641014ce44a6aaaae067a193d128adcb0a5a5537c9ba8eeff173dda9ee85b",
+      "bytes": 2940,
+      "archive": "results_20261030/sources/39d641014ce44a6aaaae067a193d128adcb0a5a5537c9ba8eeff173dda9ee85b_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/rotate_qrcode/summary.json": {
+      "sha256": "48f4185ea8f103c47c8eef99b39628772dc6e2e7b0422063df5efa90531e06c2",
+      "bytes": 7063,
+      "archive": "results_20261030/sources/48f4185ea8f103c47c8eef99b39628772dc6e2e7b0422063df5efa90531e06c2_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/rotate_qrcode/meta.json": {
+      "sha256": "75c169b243d1ab4e65b9ce093ef896ed19e5f1eff670fc524469c0f6a8c4974f",
+      "bytes": 2920,
+      "archive": "results_20261030/sources/75c169b243d1ab4e65b9ce093ef896ed19e5f1eff670fc524469c0f6a8c4974f_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/scan_object/summary.json": {
+      "sha256": "3bd234d709cda5f0e505d23fa2b932adff6d8eb15f48c443f0ed67f31287d609",
+      "bytes": 7058,
+      "archive": "results_20261030/sources/3bd234d709cda5f0e505d23fa2b932adff6d8eb15f48c443f0ed67f31287d609_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/scan_object/meta.json": {
+      "sha256": "d9fb74cb87e5d3525e5b5d81cddbc8e4e6a3f32ac7a7687b67766433d11ebe28",
+      "bytes": 2912,
+      "archive": "results_20261030/sources/d9fb74cb87e5d3525e5b5d81cddbc8e4e6a3f32ac7a7687b67766433d11ebe28_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle_horizontally/summary.json": {
+      "sha256": "4f00ac89ff930e70bf928b968364c54999953dae241b3cdfe9805c612bdee448",
+      "bytes": 7030,
+      "archive": "results_20261030/sources/4f00ac89ff930e70bf928b968364c54999953dae241b3cdfe9805c612bdee448_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle_horizontally/meta.json": {
+      "sha256": "215e699175168b31855f38c0e5669bbb3682e3c1358a4b67a5eec9c29bc898e2",
+      "bytes": 2964,
+      "archive": "results_20261030/sources/215e699175168b31855f38c0e5669bbb3682e3c1358a4b67a5eec9c29bc898e2_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle/summary.json": {
+      "sha256": "6271cb297ff45310d4c68811dc3500b358d026054b60cc725924b18ebf6c2e5e",
+      "bytes": 7011,
+      "archive": "results_20261030/sources/6271cb297ff45310d4c68811dc3500b358d026054b60cc725924b18ebf6c2e5e_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle/meta.json": {
+      "sha256": "995a341bb304ad6660efa0afc00e23a75db0627dd5da7546a36b4b47d8e2743b",
+      "bytes": 2916,
+      "archive": "results_20261030/sources/995a341bb304ad6660efa0afc00e23a75db0627dd5da7546a36b4b47d8e2743b_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_three/summary.json": {
+      "sha256": "77f7975ed19c03020b2e2947d0602f489fe4990ff96cddebfcf74f24ffac96e0",
+      "bytes": 7121,
+      "archive": "results_20261030/sources/77f7975ed19c03020b2e2947d0602f489fe4990ff96cddebfcf74f24ffac96e0_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_three/meta.json": {
+      "sha256": "e98ae8649a70f0544d04b572d87e42116e0a0002f296549828ee4179435a8189",
+      "bytes": 2940,
+      "archive": "results_20261030/sources/e98ae8649a70f0544d04b572d87e42116e0a0002f296549828ee4179435a8189_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_two/summary.json": {
+      "sha256": "9a39697f49dfb57e7ee4cc6e7f0db833b801884dd8ad0e3139850abe52d33514",
+      "bytes": 7063,
+      "archive": "results_20261030/sources/9a39697f49dfb57e7ee4cc6e7f0db833b801884dd8ad0e3139850abe52d33514_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_two/meta.json": {
+      "sha256": "f5ec8aaf7bd6f3e825ceccfbca2e8c50e44cf553be020a2dc51ccbeb1d99eabb",
+      "bytes": 2928,
+      "archive": "results_20261030/sources/f5ec8aaf7bd6f3e825ceccfbca2e8c50e44cf553be020a2dc51ccbeb1d99eabb_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_three/summary.json": {
+      "sha256": "11b0299142bd9f73028c3288a9a17b57e4a16a313ac1ff6d1916c0f8f099467a",
+      "bytes": 7116,
+      "archive": "results_20261030/sources/11b0299142bd9f73028c3288a9a17b57e4a16a313ac1ff6d1916c0f8f099467a_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_three/meta.json": {
+      "sha256": "e32d9d91dec3e18946821427feecbb5ced0cc4db195a57479596ead090df75af",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/e32d9d91dec3e18946821427feecbb5ced0cc4db195a57479596ead090df75af_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_two/summary.json": {
+      "sha256": "9d137e69111787c0d03c6480ae604b3d5a1fa032814de34a7f2522cec508a9a9",
+      "bytes": 7058,
+      "archive": "results_20261030/sources/9d137e69111787c0d03c6480ae604b3d5a1fa032814de34a7f2522cec508a9a9_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_two/meta.json": {
+      "sha256": "28ade212186f7ab4624c40a51e665ff782312924bd00b5f69e30e85260f8aec3",
+      "bytes": 2928,
+      "archive": "results_20261030/sources/28ade212186f7ab4624c40a51e665ff782312924bd00b5f69e30e85260f8aec3_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/turn_switch/summary.json": {
+      "sha256": "298f4ffd86cddf18d27afa53f700b6936c4cb64d62bac1654fffd047e1c67631",
+      "bytes": 7054,
+      "archive": "results_20261030/sources/298f4ffd86cddf18d27afa53f700b6936c4cb64d62bac1654fffd047e1c67631_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_baseline_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/turn_switch/meta.json": {
+      "sha256": "5297d9e216feca00968af78bc2226d2273d1f745f26482c5594ae0807e98b5d7",
+      "bytes": 2912,
+      "archive": "results_20261030/sources/5297d9e216feca00968af78bc2226d2273d1f745f26482c5594ae0807e98b5d7_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/.task_scheduler.json": {
+      "sha256": "5df23a97133186dfe72e9f9155575004dc90dfe9aad6970140cb9720c264c707",
+      "bytes": 18669,
+      "archive": "results_20261030/sources/5df23a97133186dfe72e9f9155575004dc90dfe9aad6970140cb9720c264c707_.task_scheduler.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/run_meta.json": {
+      "sha256": "81d500f123f2af15be88b570c8ad849ce5b64c06f7708753ab5879b5e2a23f8b",
+      "bytes": 2288,
+      "archive": "results_20261030/sources/81d500f123f2af15be88b570c8ad849ce5b64c06f7708753ab5879b5e2a23f8b_run_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_stapler_pad/summary.json": {
+      "sha256": "bb32441f8bacf55b27396f7dc3c9f8525def107a80e3a2b496f088afa14b9b15",
+      "bytes": 7066,
+      "archive": "results_20261030/sources/bb32441f8bacf55b27396f7dc3c9f8525def107a80e3a2b496f088afa14b9b15_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_stapler_pad/meta.json": {
+      "sha256": "506e252258644c0db7eb581bfd96dbdb2ff54a06ab88199eb1ed1e809f0e45b5",
+      "bytes": 2931,
+      "archive": "results_20261030/sources/506e252258644c0db7eb581bfd96dbdb2ff54a06ab88199eb1ed1e809f0e45b5_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_fan/summary.json": {
+      "sha256": "69d36b45a5103afb04e39a20d9dfe801fadb25deea191485d6dcb012a69e992b",
+      "bytes": 7057,
+      "archive": "results_20261030/sources/69d36b45a5103afb04e39a20d9dfe801fadb25deea191485d6dcb012a69e992b_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_fan/meta.json": {
+      "sha256": "5dce2a2e2e6b643068e77089f2f5ebbdb4c1a2e95a4c481da682db571505ea55",
+      "bytes": 2903,
+      "archive": "results_20261030/sources/5dce2a2e2e6b643068e77089f2f5ebbdb4c1a2e95a4c481da682db571505ea55_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_mouse_pad/summary.json": {
+      "sha256": "93e7c11e1682fb0e22b2bfe91aeb5c53c490e62728da2d2e10924ee646e521e6",
+      "bytes": 7064,
+      "archive": "results_20261030/sources/93e7c11e1682fb0e22b2bfe91aeb5c53c490e62728da2d2e10924ee646e521e6_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_mouse_pad/meta.json": {
+      "sha256": "8a00235b49d4689f26a447c47add492bfda955054dab2f74b5aa15265c59795e",
+      "bytes": 2927,
+      "archive": "results_20261030/sources/8a00235b49d4689f26a447c47add492bfda955054dab2f74b5aa15265c59795e_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stamp_seal/summary.json": {
+      "sha256": "181b30f993cd89cbbad4d6a70fca41e0169987bada558656c11b51c0a8a64345",
+      "bytes": 7056,
+      "archive": "results_20261030/sources/181b30f993cd89cbbad4d6a70fca41e0169987bada558656c11b51c0a8a64345_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stamp_seal/meta.json": {
+      "sha256": "2bd09014d1945606a053283fb9c1e1f09c6dfdaa76e144c5aa1817d81967c7ae",
+      "bytes": 2907,
+      "archive": "results_20261030/sources/2bd09014d1945606a053283fb9c1e1f09c6dfdaa76e144c5aa1817d81967c7ae_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/adjust_bottle/summary.json": {
+      "sha256": "25104d86625f9cb2d302568d78d2df2c998165c32e7719109d300c182f8faeda",
+      "bytes": 7035,
+      "archive": "results_20261030/sources/25104d86625f9cb2d302568d78d2df2c998165c32e7719109d300c182f8faeda_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/adjust_bottle/meta.json": {
+      "sha256": "dd29ae67f0849d81c35e458ead8ebdc5ad0c2dbeb177f6ded7eb716fb5451768",
+      "bytes": 2915,
+      "archive": "results_20261030/sources/dd29ae67f0849d81c35e458ead8ebdc5ad0c2dbeb177f6ded7eb716fb5451768_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/beat_block_hammer/summary.json": {
+      "sha256": "4ab84aa8044bbf53eef5d256e4b8000f64be3e88f67cdf6ff4d9213b7da3a8a6",
+      "bytes": 7065,
+      "archive": "results_20261030/sources/4ab84aa8044bbf53eef5d256e4b8000f64be3e88f67cdf6ff4d9213b7da3a8a6_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/beat_block_hammer/meta.json": {
+      "sha256": "7f2141992b9e81a3fcf4049f43b296614c555b04e6737e62fdc87eeca3a3b258",
+      "bytes": 2935,
+      "archive": "results_20261030/sources/7f2141992b9e81a3fcf4049f43b296614c555b04e6737e62fdc87eeca3a3b258_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_rgb/summary.json": {
+      "sha256": "ad4d26a8f99e7f8defe0b1030ef4789b141b3b73f3dec051e0a78d4a4d3d9657",
+      "bytes": 7099,
+      "archive": "results_20261030/sources/ad4d26a8f99e7f8defe0b1030ef4789b141b3b73f3dec051e0a78d4a4d3d9657_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_rgb/meta.json": {
+      "sha256": "cead51d4f25521cd04f92f5dba2e37ac32ccff15d74ae65264117891a31c703c",
+      "bytes": 2939,
+      "archive": "results_20261030/sources/cead51d4f25521cd04f92f5dba2e37ac32ccff15d74ae65264117891a31c703c_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_size/summary.json": {
+      "sha256": "e4dcc85fe5aecca9fcf9256eb8774a493dbe878570a544f1ca9c471936fa016b",
+      "bytes": 7113,
+      "archive": "results_20261030/sources/e4dcc85fe5aecca9fcf9256eb8774a493dbe878570a544f1ca9c471936fa016b_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_size/meta.json": {
+      "sha256": "8d595c26a2ed69a6cb452472a75fb89455f79dfbbfb32ad5dbaef7b71923a87c",
+      "bytes": 2943,
+      "archive": "results_20261030/sources/8d595c26a2ed69a6cb452472a75fb89455f79dfbbfb32ad5dbaef7b71923a87c_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_alarmclock/summary.json": {
+      "sha256": "f1c170945319c7e520021c32c2c90ebbf87379669639e649c02a1897f38fd3da",
+      "bytes": 7059,
+      "archive": "results_20261030/sources/f1c170945319c7e520021c32c2c90ebbf87379669639e649c02a1897f38fd3da_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_alarmclock/meta.json": {
+      "sha256": "f665b56c8efbc23dcc3c258d8a111ed934bd0ef3dfb22553bf845378beb4412e",
+      "bytes": 2931,
+      "archive": "results_20261030/sources/f665b56c8efbc23dcc3c258d8a111ed934bd0ef3dfb22553bf845378beb4412e_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_bell/summary.json": {
+      "sha256": "47ebbf7207e5dd691f41ec2b27322e4106e3ad6863e0c99f601bb3fb9dafea78",
+      "bytes": 6990,
+      "archive": "results_20261030/sources/47ebbf7207e5dd691f41ec2b27322e4106e3ad6863e0c99f601bb3fb9dafea78_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_bell/meta.json": {
+      "sha256": "db50d33649af1e251338da5a952c22cf3c99c33637b3e09688846e0b0e6b1baf",
+      "bytes": 2903,
+      "archive": "results_20261030/sources/db50d33649af1e251338da5a952c22cf3c99c33637b3e09688846e0b0e6b1baf_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/dump_bin_bigbin/summary.json": {
+      "sha256": "252620a4fcb09eaef133e93ba2b507e98306f72f2bae136f7bfdde97ba558fd3",
+      "bytes": 7050,
+      "archive": "results_20261030/sources/252620a4fcb09eaef133e93ba2b507e98306f72f2bae136f7bfdde97ba558fd3_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/dump_bin_bigbin/meta.json": {
+      "sha256": "a84bc3fb27ec23bd76e3da6083c733285c3f2b5e0f818a29dcb2e9f65c97c0c7",
+      "bytes": 2927,
+      "archive": "results_20261030/sources/a84bc3fb27ec23bd76e3da6083c733285c3f2b5e0f818a29dcb2e9f65c97c0c7_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/grab_roller/summary.json": {
+      "sha256": "958750efbbb0454c2d1d3efcf35923a68b04ada427a903a05d5b2e79ecb822fa",
+      "bytes": 7037,
+      "archive": "results_20261030/sources/958750efbbb0454c2d1d3efcf35923a68b04ada427a903a05d5b2e79ecb822fa_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/grab_roller/meta.json": {
+      "sha256": "7fea1ca9cfd13588e493b320b9116d7871e26267bd048ce732e9b7722d1d4bc4",
+      "bytes": 2907,
+      "archive": "results_20261030/sources/7fea1ca9cfd13588e493b320b9116d7871e26267bd048ce732e9b7722d1d4bc4_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_block/summary.json": {
+      "sha256": "c81db778bfe1d358e4fb4b4b6dbcf0a4f63969706d400791f911ebc50ddd8bf7",
+      "bytes": 7069,
+      "archive": "results_20261030/sources/c81db778bfe1d358e4fb4b4b6dbcf0a4f63969706d400791f911ebc50ddd8bf7_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_block/meta.json": {
+      "sha256": "d4362ffa11233df2c435cef164cc2fba8bbd2e45c94ff5de1703c11e2dedc303",
+      "bytes": 2923,
+      "archive": "results_20261030/sources/d4362ffa11233df2c435cef164cc2fba8bbd2e45c94ff5de1703c11e2dedc303_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_mic/summary.json": {
+      "sha256": "dcb7b1953601b04af6928bcf89d6357c7090d28f305741a10f8132f59ed7afd4",
+      "bytes": 7060,
+      "archive": "results_20261030/sources/dcb7b1953601b04af6928bcf89d6357c7090d28f305741a10f8132f59ed7afd4_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_mic/meta.json": {
+      "sha256": "c17e2eea3f92447c8f250a2c9a5e3d7b9d36858c224f9895205f533b6256fd75",
+      "bytes": 2911,
+      "archive": "results_20261030/sources/c17e2eea3f92447c8f250a2c9a5e3d7b9d36858c224f9895205f533b6256fd75_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/hanging_mug/summary.json": {
+      "sha256": "3c460760668e8936638be874a0f8985dd6e5d92f397c07c08b7f1c5aff53246a",
+      "bytes": 7067,
+      "archive": "results_20261030/sources/3c460760668e8936638be874a0f8985dd6e5d92f397c07c08b7f1c5aff53246a_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/hanging_mug/meta.json": {
+      "sha256": "9b28462be1511c53911f9e8c0d042ed3e0fdb2c6d792f5f3ebc58108c2829ef0",
+      "bytes": 2911,
+      "archive": "results_20261030/sources/9b28462be1511c53911f9e8c0d042ed3e0fdb2c6d792f5f3ebc58108c2829ef0_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/lift_pot/summary.json": {
+      "sha256": "4b0c431790e7cfafa1e9897c56ca50179cc433fe691a79410ee859758a13cb9b",
+      "bytes": 7027,
+      "archive": "results_20261030/sources/4b0c431790e7cfafa1e9897c56ca50179cc433fe691a79410ee859758a13cb9b_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/lift_pot/meta.json": {
+      "sha256": "64fd940455fb5ae5359a2757a4d212a5d5dd4d5de08ff6ee5953c1b0a1aa336d",
+      "bytes": 2899,
+      "archive": "results_20261030/sources/64fd940455fb5ae5359a2757a4d212a5d5dd4d5de08ff6ee5953c1b0a1aa336d_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_can_pot/summary.json": {
+      "sha256": "62cad4c4a5873b772b1531c339e870a134ca2a85036f61cc67f3e59d9cde7259",
+      "bytes": 7064,
+      "archive": "results_20261030/sources/62cad4c4a5873b772b1531c339e870a134ca2a85036f61cc67f3e59d9cde7259_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_can_pot/meta.json": {
+      "sha256": "578cbe84f86d8c808d608679dc1d958a369f3fb61896c5ff7592e4f66f501e31",
+      "bytes": 2915,
+      "archive": "results_20261030/sources/578cbe84f86d8c808d608679dc1d958a369f3fb61896c5ff7592e4f66f501e31_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_pillbottle_pad/summary.json": {
+      "sha256": "2a88d2a6839b804400c52c1fccee103e2a17a1603b9fb038a8bdb130da3be9ba",
+      "bytes": 7055,
+      "archive": "results_20261030/sources/2a88d2a6839b804400c52c1fccee103e2a17a1603b9fb038a8bdb130da3be9ba_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_pillbottle_pad/meta.json": {
+      "sha256": "00a7871fa8ffa19e885d549ab9d23c394181f96c2bf70db68557cabe263c7d4c",
+      "bytes": 2943,
+      "archive": "results_20261030/sources/00a7871fa8ffa19e885d549ab9d23c394181f96c2bf70db68557cabe263c7d4c_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_playingcard_away/summary.json": {
+      "sha256": "e9a9978ebecb765f79f64ae010c485565dbfcd9828d2e24f325a7f6c751ea77a",
+      "bytes": 7026,
+      "archive": "results_20261030/sources/e9a9978ebecb765f79f64ae010c485565dbfcd9828d2e24f325a7f6c751ea77a_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_playingcard_away/meta.json": {
+      "sha256": "5c9f99441896d271a23eb88eb49e92df6b86872b0d87fa0e900d4b2e80e07e82",
+      "bytes": 2947,
+      "archive": "results_20261030/sources/5c9f99441896d271a23eb88eb49e92df6b86872b0d87fa0e900d4b2e80e07e82_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_laptop/summary.json": {
+      "sha256": "3f7a64dd8ee12b35dbec2d95723007a898e2415b23cfdefb4cf01577f9c75c46",
+      "bytes": 7015,
+      "archive": "results_20261030/sources/3f7a64dd8ee12b35dbec2d95723007a898e2415b23cfdefb4cf01577f9c75c46_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_laptop/meta.json": {
+      "sha256": "c3551862b6f2b4a1c752d0c8a403a9c1d62a0d090276f2d80eb6c80207c23592",
+      "bytes": 2907,
+      "archive": "results_20261030/sources/c3551862b6f2b4a1c752d0c8a403a9c1d62a0d090276f2d80eb6c80207c23592_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_microwave/summary.json": {
+      "sha256": "4630b780a2ff7a1c78863f0668c047f879e9aee710b66b1dd29031ce1d089108",
+      "bytes": 7120,
+      "archive": "results_20261030/sources/4630b780a2ff7a1c78863f0668c047f879e9aee710b66b1dd29031ce1d089108_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_microwave/meta.json": {
+      "sha256": "7e847ab1a39146a24f3575f4af09bde1d90e9ee4d87283d2680b7543271345cf",
+      "bytes": 2923,
+      "archive": "results_20261030/sources/7e847ab1a39146a24f3575f4af09bde1d90e9ee4d87283d2680b7543271345cf_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_diverse_bottles/summary.json": {
+      "sha256": "58d106ae1a8718fc27e4f8980fa0e4ffa24f4437366b5fd14ef1bf80cfb5d592",
+      "bytes": 7029,
+      "archive": "results_20261030/sources/58d106ae1a8718fc27e4f8980fa0e4ffa24f4437366b5fd14ef1bf80cfb5d592_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_diverse_bottles/meta.json": {
+      "sha256": "0b1fd23ad4ff3ea3fd4bc13c3254257f6d29421859f407f184a9b586e1a1726a",
+      "bytes": 2947,
+      "archive": "results_20261030/sources/0b1fd23ad4ff3ea3fd4bc13c3254257f6d29421859f407f184a9b586e1a1726a_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_dual_bottles/summary.json": {
+      "sha256": "29255c6185f4ed3ded05b77f9bb19d69e3e5535ec647da3fcdc94894211d3446",
+      "bytes": 7029,
+      "archive": "results_20261030/sources/29255c6185f4ed3ded05b77f9bb19d69e3e5535ec647da3fcdc94894211d3446_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_dual_bottles/meta.json": {
+      "sha256": "acca648e729b329408520fea679c2b6174666347962f71411ccc2c2fe323b03a",
+      "bytes": 2931,
+      "archive": "results_20261030/sources/acca648e729b329408520fea679c2b6174666347962f71411ccc2c2fe323b03a_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_left/summary.json": {
+      "sha256": "207f1d3d975d7279dea97179ae8c78a3cede829f228ab6a715ed31631eac1731",
+      "bytes": 27589,
+      "archive": "results_20261030/sources/207f1d3d975d7279dea97179ae8c78a3cede829f228ab6a715ed31631eac1731_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_left/meta.json": {
+      "sha256": "1f88ecbcfbde7de69d09b78de727443560476c0deb202743d420b6e1b5d44b30",
+      "bytes": 2923,
+      "archive": "results_20261030/sources/1f88ecbcfbde7de69d09b78de727443560476c0deb202743d420b6e1b5d44b30_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_right/summary.json": {
+      "sha256": "9441d3b74ab8673e75baf7589ed8728c9a31913e813a6353ccb3c39644d1bd0a",
+      "bytes": 27585,
+      "archive": "results_20261030/sources/9441d3b74ab8673e75baf7589ed8728c9a31913e813a6353ccb3c39644d1bd0a_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_right/meta.json": {
+      "sha256": "8fc8bac3c7e9382bf1c7367c68e35b7afe5f1c62638206909d1bc7e98e9d7880",
+      "bytes": 2927,
+      "archive": "results_20261030/sources/8fc8bac3c7e9382bf1c7367c68e35b7afe5f1c62638206909d1bc7e98e9d7880_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_basket/summary.json": {
+      "sha256": "a62c5ebb503eb120dff839fa1471e6c867ea2b6f9b6ef9ccf94970493b8e7be6",
+      "bytes": 7042,
+      "archive": "results_20261030/sources/a62c5ebb503eb120dff839fa1471e6c867ea2b6f9b6ef9ccf94970493b8e7be6_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_basket/meta.json": {
+      "sha256": "d7513ef34ddfb583499f3bb30ae10783e890d6a613ead3c8bb9ede09fc45cf00",
+      "bytes": 2939,
+      "archive": "results_20261030/sources/d7513ef34ddfb583499f3bb30ae10783e890d6a613ead3c8bb9ede09fc45cf00_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_skillet/summary.json": {
+      "sha256": "80ba247fbbc90a157059c90c2ccfc252a1b8bdc70110a66e5fe25d9699bd0537",
+      "bytes": 7043,
+      "archive": "results_20261030/sources/80ba247fbbc90a157059c90c2ccfc252a1b8bdc70110a66e5fe25d9699bd0537_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_skillet/meta.json": {
+      "sha256": "7e6dbbcfc8517d49accb6664e61c2856f1141ea56f8afdde33b922156c7814d4",
+      "bytes": 2943,
+      "archive": "results_20261030/sources/7e6dbbcfc8517d49accb6664e61c2856f1141ea56f8afdde33b922156c7814d4_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_burger_fries/summary.json": {
+      "sha256": "d3cba509b2878853e87a3aaf8fe8257d0378fd7c56c074d6d1e2bc453c92948c",
+      "bytes": 7032,
+      "archive": "results_20261030/sources/d3cba509b2878853e87a3aaf8fe8257d0378fd7c56c074d6d1e2bc453c92948c_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_burger_fries/meta.json": {
+      "sha256": "53afcc4adc8f689c91c877ca0058897a09abecaf7790c2e5095ebd61315213e2",
+      "bytes": 2939,
+      "archive": "results_20261030/sources/53afcc4adc8f689c91c877ca0058897a09abecaf7790c2e5095ebd61315213e2_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_can_basket/summary.json": {
+      "sha256": "4acd0329507dbe6cda4fbcb8c3ac04820637dfffd95a57720720438c9bf5dadc",
+      "bytes": 7058,
+      "archive": "results_20261030/sources/4acd0329507dbe6cda4fbcb8c3ac04820637dfffd95a57720720438c9bf5dadc_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_can_basket/meta.json": {
+      "sha256": "c254ed4a0ae246b69b9296f4a59bfa453f97cdcb031c9dad580c945e49e4cae2",
+      "bytes": 2927,
+      "archive": "results_20261030/sources/c254ed4a0ae246b69b9296f4a59bfa453f97cdcb031c9dad580c945e49e4cae2_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_cans_plasticbox/summary.json": {
+      "sha256": "c962646d0ea2bb9593a2e1c857e1403b1565fb93d546dd2c177c4d23c5d55c8d",
+      "bytes": 7031,
+      "archive": "results_20261030/sources/c962646d0ea2bb9593a2e1c857e1403b1565fb93d546dd2c177c4d23c5d55c8d_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_cans_plasticbox/meta.json": {
+      "sha256": "4b9bc68cfc12a2f349335cb7604ad9533d9def20085c8c2eaf40e7776143b5ff",
+      "bytes": 2951,
+      "archive": "results_20261030/sources/4b9bc68cfc12a2f349335cb7604ad9533d9def20085c8c2eaf40e7776143b5ff_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_container_plate/summary.json": {
+      "sha256": "335e8d929061d6495b0f0964cd154113bb00c42525cde0877c0242095b3fdaf1",
+      "bytes": 7052,
+      "archive": "results_20261030/sources/335e8d929061d6495b0f0964cd154113bb00c42525cde0877c0242095b3fdaf1_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_container_plate/meta.json": {
+      "sha256": "95f193cae14c7a61ac6424e078ea547765d3d50c991928dfb30abc827f8a2a59",
+      "bytes": 2951,
+      "archive": "results_20261030/sources/95f193cae14c7a61ac6424e078ea547765d3d50c991928dfb30abc827f8a2a59_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_dual_shoes/summary.json": {
+      "sha256": "7183f752f50094327b9b52b6d949d6a73fd83a3ff0965d95010726310fa439ea",
+      "bytes": 7065,
+      "archive": "results_20261030/sources/7183f752f50094327b9b52b6d949d6a73fd83a3ff0965d95010726310fa439ea_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_dual_shoes/meta.json": {
+      "sha256": "bbdfca622e51266d63c38e660f064739462d8e72a425a8eb13c1f4a69480f6c3",
+      "bytes": 2931,
+      "archive": "results_20261030/sources/bbdfca622e51266d63c38e660f064739462d8e72a425a8eb13c1f4a69480f6c3_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_empty_cup/summary.json": {
+      "sha256": "6c4f730d2fecef244344b00229f4db40359d01516f06137f8147f2922f18332c",
+      "bytes": 7047,
+      "archive": "results_20261030/sources/6c4f730d2fecef244344b00229f4db40359d01516f06137f8147f2922f18332c_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_empty_cup/meta.json": {
+      "sha256": "e6033770cffeb39cc26983f02d2204d91b14cd6f194c2b985cffcbe6fc554c79",
+      "bytes": 2927,
+      "archive": "results_20261030/sources/e6033770cffeb39cc26983f02d2204d91b14cd6f194c2b985cffcbe6fc554c79_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_basket/summary.json": {
+      "sha256": "bf55ac6b0a2fb6c16cebb456ce33d5d03aeabb6d12219e6def3425f46997d5ba",
+      "bytes": 7061,
+      "archive": "results_20261030/sources/bf55ac6b0a2fb6c16cebb456ce33d5d03aeabb6d12219e6def3425f46997d5ba_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_basket/meta.json": {
+      "sha256": "84bab65785cf34e5cca9973403f1709f1afe213dfc298d6d747e1c379ef7f3d4",
+      "bytes": 2943,
+      "archive": "results_20261030/sources/84bab65785cf34e5cca9973403f1709f1afe213dfc298d6d747e1c379ef7f3d4_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_scale/summary.json": {
+      "sha256": "3bbffb105fb4dccea11b8751bf05cd72e93d768a182eca318f992a04a5af39d0",
+      "bytes": 7061,
+      "archive": "results_20261030/sources/3bbffb105fb4dccea11b8751bf05cd72e93d768a182eca318f992a04a5af39d0_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_scale/meta.json": {
+      "sha256": "49fce16dd3a4fb145b3e51f9ff7d56a09c9c5640c80ccafc6d936bdcbe8ee393",
+      "bytes": 2939,
+      "archive": "results_20261030/sources/49fce16dd3a4fb145b3e51f9ff7d56a09c9c5640c80ccafc6d936bdcbe8ee393_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_stand/summary.json": {
+      "sha256": "a5e2da2b4dae160c1708809208a9ab0058d2d6f7caef2ed64c475a8408307cbc",
+      "bytes": 7041,
+      "archive": "results_20261030/sources/a5e2da2b4dae160c1708809208a9ab0058d2d6f7caef2ed64c475a8408307cbc_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_stand/meta.json": {
+      "sha256": "fdd0cb3f5c70f84c0a3fd55ba9820f396752df0079edd7a069a7f75a7b03de55",
+      "bytes": 2935,
+      "archive": "results_20261030/sources/fdd0cb3f5c70f84c0a3fd55ba9820f396752df0079edd7a069a7f75a7b03de55_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_phone_stand/summary.json": {
+      "sha256": "b003db5bae637ba2958bb2c7f95e66188e5214a09868692189e532336b137262",
+      "bytes": 7059,
+      "archive": "results_20261030/sources/b003db5bae637ba2958bb2c7f95e66188e5214a09868692189e532336b137262_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_phone_stand/meta.json": {
+      "sha256": "c155d97d3920c67a50452fcd77f529b9d55783369a8f4b0848b470abe3d62043",
+      "bytes": 2935,
+      "archive": "results_20261030/sources/c155d97d3920c67a50452fcd77f529b9d55783369a8f4b0848b470abe3d62043_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_shoe/summary.json": {
+      "sha256": "e5807b8376874a022f3b854241bcf7a05a03cc40260a98067d3312da4aa3b20c",
+      "bytes": 7056,
+      "archive": "results_20261030/sources/e5807b8376874a022f3b854241bcf7a05a03cc40260a98067d3312da4aa3b20c_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_shoe/meta.json": {
+      "sha256": "f604ecaceae45a05f14db45e78e62eaccc3dc79557483063ddb1c29a4eb1223e",
+      "bytes": 2907,
+      "archive": "results_20261030/sources/f604ecaceae45a05f14db45e78e62eaccc3dc79557483063ddb1c29a4eb1223e_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/press_stapler/summary.json": {
+      "sha256": "75c016035f9245e13154f55b58200de466d6530d961e90b1c67d28816d3e0024",
+      "bytes": 7066,
+      "archive": "results_20261030/sources/75c016035f9245e13154f55b58200de466d6530d961e90b1c67d28816d3e0024_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/press_stapler/meta.json": {
+      "sha256": "35fbabcfe37f22333429f9205df6f3b5149f3447fdeb0a15129ae22eec12cc4e",
+      "bytes": 2915,
+      "archive": "results_20261030/sources/35fbabcfe37f22333429f9205df6f3b5149f3447fdeb0a15129ae22eec12cc4e_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_bottles_dustbin/summary.json": {
+      "sha256": "5b8653c8cd1ae5ed15842e13f89b5cc055d0eef72197cd50f909fb73b4874415",
+      "bytes": 7119,
+      "archive": "results_20261030/sources/5b8653c8cd1ae5ed15842e13f89b5cc055d0eef72197cd50f909fb73b4874415_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_bottles_dustbin/meta.json": {
+      "sha256": "5331e70f21f01f5592113ed833a8d62f4fa722f066212c8d602e70d1ee69c9b4",
+      "bytes": 2943,
+      "archive": "results_20261030/sources/5331e70f21f01f5592113ed833a8d62f4fa722f066212c8d602e70d1ee69c9b4_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_object_cabinet/summary.json": {
+      "sha256": "660da5a76db3e306840c530ae590211844f3b9054a0b7ba73b798a5d81598590",
+      "bytes": 7076,
+      "archive": "results_20261030/sources/660da5a76db3e306840c530ae590211844f3b9054a0b7ba73b798a5d81598590_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_object_cabinet/meta.json": {
+      "sha256": "68506e4d082bfbda663ed09ff352227a400dba1fbea27654513ac3d85bb31bb7",
+      "bytes": 2938,
+      "archive": "results_20261030/sources/68506e4d082bfbda663ed09ff352227a400dba1fbea27654513ac3d85bb31bb7_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/rotate_qrcode/summary.json": {
+      "sha256": "af6baf3c75eace5bf5832f24cabeb97e62600359e8d5813ec5e4b80e33e03124",
+      "bytes": 7051,
+      "archive": "results_20261030/sources/af6baf3c75eace5bf5832f24cabeb97e62600359e8d5813ec5e4b80e33e03124_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/rotate_qrcode/meta.json": {
+      "sha256": "90f7fefd4fc05ca9386680914415cae0eabfacd31df0b548cb0c7718f3264ca4",
+      "bytes": 2915,
+      "archive": "results_20261030/sources/90f7fefd4fc05ca9386680914415cae0eabfacd31df0b548cb0c7718f3264ca4_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/scan_object/summary.json": {
+      "sha256": "8460c28f44319be2216734bffa5d409aac11476481f730a2bd85406deba788d5",
+      "bytes": 7048,
+      "archive": "results_20261030/sources/8460c28f44319be2216734bffa5d409aac11476481f730a2bd85406deba788d5_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/scan_object/meta.json": {
+      "sha256": "c16bb120b49a4b173fff05b5f4b458162ac0faf0143cc8e9e2eb95df6a68ed44",
+      "bytes": 2910,
+      "archive": "results_20261030/sources/c16bb120b49a4b173fff05b5f4b458162ac0faf0143cc8e9e2eb95df6a68ed44_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle_horizontally/summary.json": {
+      "sha256": "60e05a17ee8967df9494733a6e77ab2d810889c45890366849c3b25e4ae9df43",
+      "bytes": 6994,
+      "archive": "results_20261030/sources/60e05a17ee8967df9494733a6e77ab2d810889c45890366849c3b25e4ae9df43_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle_horizontally/meta.json": {
+      "sha256": "4dd220b4577f577754d6fdba4a5639ec076f0f1f875728cdbad4ef00faf6d76b",
+      "bytes": 2967,
+      "archive": "results_20261030/sources/4dd220b4577f577754d6fdba4a5639ec076f0f1f875728cdbad4ef00faf6d76b_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle/summary.json": {
+      "sha256": "b6e91818f2ae4715f7d2fcf0f1dbe5cdd24edb2d4afa8ea5bb69e914669a5aee",
+      "bytes": 6983,
+      "archive": "results_20261030/sources/b6e91818f2ae4715f7d2fcf0f1dbe5cdd24edb2d4afa8ea5bb69e914669a5aee_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle/meta.json": {
+      "sha256": "fc695f969047294652ae7da255625bfddf64beabcd1f8a803d67743032f6befb",
+      "bytes": 2915,
+      "archive": "results_20261030/sources/fc695f969047294652ae7da255625bfddf64beabcd1f8a803d67743032f6befb_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_three/summary.json": {
+      "sha256": "45d1cb2702b260e2b77d94f627be8e5de1bae0be15ed82958dc997fe1a0e6683",
+      "bytes": 7115,
+      "archive": "results_20261030/sources/45d1cb2702b260e2b77d94f627be8e5de1bae0be15ed82958dc997fe1a0e6683_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_three/meta.json": {
+      "sha256": "4deded07bb8d7c2eb3cd377f4b5fe595423b5505007b457fceacd71cf1a7db94",
+      "bytes": 2935,
+      "archive": "results_20261030/sources/4deded07bb8d7c2eb3cd377f4b5fe595423b5505007b457fceacd71cf1a7db94_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_two/summary.json": {
+      "sha256": "5f477d9117a6891a59b417d841b8a7ab1ab334712be63286645190c04a4ba7bf",
+      "bytes": 7053,
+      "archive": "results_20261030/sources/5f477d9117a6891a59b417d841b8a7ab1ab334712be63286645190c04a4ba7bf_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_two/meta.json": {
+      "sha256": "f634531744ef3d04d91a4b527b9eb66ab9ba57bb6a8ffa352495d3565c86ab3d",
+      "bytes": 2931,
+      "archive": "results_20261030/sources/f634531744ef3d04d91a4b527b9eb66ab9ba57bb6a8ffa352495d3565c86ab3d_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_three/summary.json": {
+      "sha256": "5bb3ba3762cc3e031cac84da3924798cd425f9e8ecb91e91be358109a575a275",
+      "bytes": 7110,
+      "archive": "results_20261030/sources/5bb3ba3762cc3e031cac84da3924798cd425f9e8ecb91e91be358109a575a275_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_three/meta.json": {
+      "sha256": "5aa36c9ca54e7e61e9fb9fb16023463029922ca1e5d9eaaf425b2ef1518f1931",
+      "bytes": 2935,
+      "archive": "results_20261030/sources/5aa36c9ca54e7e61e9fb9fb16023463029922ca1e5d9eaaf425b2ef1518f1931_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_two/summary.json": {
+      "sha256": "2b1b8795287ce8092a41e89c3c5d2e830b6b96281040e92f74026ac4ff2dd69e",
+      "bytes": 7055,
+      "archive": "results_20261030/sources/2b1b8795287ce8092a41e89c3c5d2e830b6b96281040e92f74026ac4ff2dd69e_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_two/meta.json": {
+      "sha256": "421005362e36ac651784418dc6c1b7a37c10587cdc9580fc5db22121565a84ec",
+      "bytes": 2927,
+      "archive": "results_20261030/sources/421005362e36ac651784418dc6c1b7a37c10587cdc9580fc5db22121565a84ec_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/turn_switch/summary.json": {
+      "sha256": "cae34a37eca6c1b03de191b4dc0f26a4bc79708b127bc1ccb3dce2a7fce360a6",
+      "bytes": 7045,
+      "archive": "results_20261030/sources/cae34a37eca6c1b03de191b4dc0f26a4bc79708b127bc1ccb3dce2a7fce360a6_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_ensemble_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/turn_switch/meta.json": {
+      "sha256": "a043b69163551189c69e106cd638da770f0c83590a3bc961f88ca5bfcbdc36b7",
+      "bytes": 2907,
+      "archive": "results_20261030/sources/a043b69163551189c69e106cd638da770f0c83590a3bc961f88ca5bfcbdc36b7_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/.task_scheduler.json": {
+      "sha256": "6956ea88caec47665276f6ec8db94a5b08bfd90f9e68320c16089365a95a7c4a",
+      "bytes": 18655,
+      "archive": "results_20261030/sources/6956ea88caec47665276f6ec8db94a5b08bfd90f9e68320c16089365a95a7c4a_.task_scheduler.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/run_meta.json": {
+      "sha256": "e5fd73aceab68e105c71752ac45ba2bb7d598c63f02c093fbe64e186ba74891c",
+      "bytes": 2288,
+      "archive": "results_20261030/sources/e5fd73aceab68e105c71752ac45ba2bb7d598c63f02c093fbe64e186ba74891c_run_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_stapler_pad/summary.json": {
+      "sha256": "921c378d77a79e77c6e44fa3d9e6fcf35513b3ae12f90f5967832608b2213eeb",
+      "bytes": 7065,
+      "archive": "results_20261030/sources/921c378d77a79e77c6e44fa3d9e6fcf35513b3ae12f90f5967832608b2213eeb_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_stapler_pad/meta.json": {
+      "sha256": "b30b642b79058c3b959ec5941c85a8c4d25a73cb55b9991dba868fa3eb2147c9",
+      "bytes": 2932,
+      "archive": "results_20261030/sources/b30b642b79058c3b959ec5941c85a8c4d25a73cb55b9991dba868fa3eb2147c9_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_fan/summary.json": {
+      "sha256": "dd715105ae3170f304349b363d4e4251838508924dd06eaa3240a7980011ea32",
+      "bytes": 7048,
+      "archive": "results_20261030/sources/dd715105ae3170f304349b363d4e4251838508924dd06eaa3240a7980011ea32_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_fan/meta.json": {
+      "sha256": "dbfa31c8755ea6116824e5cb323814e7b5cb4bb00fc8fe49fa1780245296a431",
+      "bytes": 2904,
+      "archive": "results_20261030/sources/dbfa31c8755ea6116824e5cb323814e7b5cb4bb00fc8fe49fa1780245296a431_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_mouse_pad/summary.json": {
+      "sha256": "ad4937e9a891edb130476cecdcf6eb8f6964bf1e137644e82727bdbb8acab9a4",
+      "bytes": 7061,
+      "archive": "results_20261030/sources/ad4937e9a891edb130476cecdcf6eb8f6964bf1e137644e82727bdbb8acab9a4_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_mouse_pad/meta.json": {
+      "sha256": "ad5dc2a2b1f904f10f3bd1dd879f912c006c67f7cc0a389559ced8457535f57b",
+      "bytes": 2928,
+      "archive": "results_20261030/sources/ad5dc2a2b1f904f10f3bd1dd879f912c006c67f7cc0a389559ced8457535f57b_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stamp_seal/summary.json": {
+      "sha256": "e1bb94297e10f59ecf021b348b668651bec5629f5793672d87c9f1525f22e45e",
+      "bytes": 7048,
+      "archive": "results_20261030/sources/e1bb94297e10f59ecf021b348b668651bec5629f5793672d87c9f1525f22e45e_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stamp_seal/meta.json": {
+      "sha256": "3355f00aa025033667a9efe1ac25f4b66da15713b645094e42c782f25e913d82",
+      "bytes": 2907,
+      "archive": "results_20261030/sources/3355f00aa025033667a9efe1ac25f4b66da15713b645094e42c782f25e913d82_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/adjust_bottle/summary.json": {
+      "sha256": "438e2bcae5098842819bb5cd50782d2bae488a676f61303f635888fa6e15b556",
+      "bytes": 7044,
+      "archive": "results_20261030/sources/438e2bcae5098842819bb5cd50782d2bae488a676f61303f635888fa6e15b556_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/adjust_bottle/meta.json": {
+      "sha256": "52fbf623661f3c8d08a12aff5745b9bb173b3d8ee5551dff5c263e45a5273d2c",
+      "bytes": 2916,
+      "archive": "results_20261030/sources/52fbf623661f3c8d08a12aff5745b9bb173b3d8ee5551dff5c263e45a5273d2c_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/beat_block_hammer/summary.json": {
+      "sha256": "b0fbe815ede9e23f7c5533464af856ba69eddd05954d6ea6d82c9f241cf0a710",
+      "bytes": 7046,
+      "archive": "results_20261030/sources/b0fbe815ede9e23f7c5533464af856ba69eddd05954d6ea6d82c9f241cf0a710_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/beat_block_hammer/meta.json": {
+      "sha256": "d3a6208cab09633c59af4925869a97cdb21aa1c6665342b3ed10fc92058f3588",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/d3a6208cab09633c59af4925869a97cdb21aa1c6665342b3ed10fc92058f3588_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_rgb/summary.json": {
+      "sha256": "168e1c1210f8aff6ef849279cc480046d79ccd1b57fffa6d675bc224f47e15a4",
+      "bytes": 7108,
+      "archive": "results_20261030/sources/168e1c1210f8aff6ef849279cc480046d79ccd1b57fffa6d675bc224f47e15a4_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_rgb/meta.json": {
+      "sha256": "5237bbd74a76e4977c69e7d14ae90217dd12b97ff3592c4c9305dfd3db3dc466",
+      "bytes": 2940,
+      "archive": "results_20261030/sources/5237bbd74a76e4977c69e7d14ae90217dd12b97ff3592c4c9305dfd3db3dc466_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_size/summary.json": {
+      "sha256": "3c8af8be4bdaa19640bbe990bdfb73398edeef363310013f4a37fa7f5324c402",
+      "bytes": 7120,
+      "archive": "results_20261030/sources/3c8af8be4bdaa19640bbe990bdfb73398edeef363310013f4a37fa7f5324c402_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/blocks_ranking_size/meta.json": {
+      "sha256": "0f3061a7805b31c5424e80a76496bf0816817f2c7409c3252b1a7d7662dc43b2",
+      "bytes": 2944,
+      "archive": "results_20261030/sources/0f3061a7805b31c5424e80a76496bf0816817f2c7409c3252b1a7d7662dc43b2_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_alarmclock/summary.json": {
+      "sha256": "3f09a75e3c0443911952b315468a8bf454bc15db012eb162ffcee39bbf45dff0",
+      "bytes": 7041,
+      "archive": "results_20261030/sources/3f09a75e3c0443911952b315468a8bf454bc15db012eb162ffcee39bbf45dff0_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_alarmclock/meta.json": {
+      "sha256": "1b356edbdbd4dd01af698fc883b5575136ad3c9749b12ab8dc0b4ddf150c99f0",
+      "bytes": 2928,
+      "archive": "results_20261030/sources/1b356edbdbd4dd01af698fc883b5575136ad3c9749b12ab8dc0b4ddf150c99f0_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_bell/summary.json": {
+      "sha256": "fee1c2cea739733befcd5e61564631132e8315d590caf4b3edcd1d671b945d0b",
+      "bytes": 6989,
+      "archive": "results_20261030/sources/fee1c2cea739733befcd5e61564631132e8315d590caf4b3edcd1d671b945d0b_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/click_bell/meta.json": {
+      "sha256": "f2ea7cfb1ad13ad556210722e62f4eb4131d05deb7d483cd40fee6553d5d5014",
+      "bytes": 2908,
+      "archive": "results_20261030/sources/f2ea7cfb1ad13ad556210722e62f4eb4131d05deb7d483cd40fee6553d5d5014_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/dump_bin_bigbin/summary.json": {
+      "sha256": "6058edb7c0712f8e680bf881b791af410fee13812f3970b91c958dd35e7cf714",
+      "bytes": 7040,
+      "archive": "results_20261030/sources/6058edb7c0712f8e680bf881b791af410fee13812f3970b91c958dd35e7cf714_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/dump_bin_bigbin/meta.json": {
+      "sha256": "3c5859ff401949287b7e1e62affadfc9689cf7f332ad6c6b41d86439cc68a6be",
+      "bytes": 2928,
+      "archive": "results_20261030/sources/3c5859ff401949287b7e1e62affadfc9689cf7f332ad6c6b41d86439cc68a6be_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/grab_roller/summary.json": {
+      "sha256": "176b90261c09f7fa06e0597133b4dd39c103f6c6f1f8e379cabac390878283d3",
+      "bytes": 7019,
+      "archive": "results_20261030/sources/176b90261c09f7fa06e0597133b4dd39c103f6c6f1f8e379cabac390878283d3_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/grab_roller/meta.json": {
+      "sha256": "ea6dc920c03ad9a0963dff0f681576963b0a4c05671b5359b694e629c7f1d81f",
+      "bytes": 2908,
+      "archive": "results_20261030/sources/ea6dc920c03ad9a0963dff0f681576963b0a4c05671b5359b694e629c7f1d81f_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_block/summary.json": {
+      "sha256": "cfa0eab0f1b3d57805fe004ad67cdbc4371830d71064c5d3aabc240aa4669349",
+      "bytes": 7076,
+      "archive": "results_20261030/sources/cfa0eab0f1b3d57805fe004ad67cdbc4371830d71064c5d3aabc240aa4669349_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_block/meta.json": {
+      "sha256": "ab230ad5de3cf1d8beb1c9ec43b5b248cb83cb37003a50dce59b45799d275116",
+      "bytes": 2924,
+      "archive": "results_20261030/sources/ab230ad5de3cf1d8beb1c9ec43b5b248cb83cb37003a50dce59b45799d275116_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_mic/summary.json": {
+      "sha256": "263345e2d5ee9b75e264634fc5912ee9a8a0de5e84ef0bec3bfcefbffe4baa9b",
+      "bytes": 7063,
+      "archive": "results_20261030/sources/263345e2d5ee9b75e264634fc5912ee9a8a0de5e84ef0bec3bfcefbffe4baa9b_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/handover_mic/meta.json": {
+      "sha256": "6eba11f86f0c000fa76aee23a23ca662fd47fa94474e239b5be7c1b7b1082a1c",
+      "bytes": 2912,
+      "archive": "results_20261030/sources/6eba11f86f0c000fa76aee23a23ca662fd47fa94474e239b5be7c1b7b1082a1c_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/hanging_mug/summary.json": {
+      "sha256": "6409434fe0ada54fbc63b2436217746caa7054b3cdefcafeb300042e5c009925",
+      "bytes": 7061,
+      "archive": "results_20261030/sources/6409434fe0ada54fbc63b2436217746caa7054b3cdefcafeb300042e5c009925_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/hanging_mug/meta.json": {
+      "sha256": "2f1894eaa267947ab3843a850733e557fad06943e9810be9211c5023355292fd",
+      "bytes": 2908,
+      "archive": "results_20261030/sources/2f1894eaa267947ab3843a850733e557fad06943e9810be9211c5023355292fd_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/lift_pot/summary.json": {
+      "sha256": "f5cca37af449f556ee88550ab0020acee80b8b94cb9da918e28751798b97ccf2",
+      "bytes": 7025,
+      "archive": "results_20261030/sources/f5cca37af449f556ee88550ab0020acee80b8b94cb9da918e28751798b97ccf2_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/lift_pot/meta.json": {
+      "sha256": "4b4a8d397c093ba8c4e50b5c75ba5b061dc30bd0db3f3bcc2715bb3a4347481d",
+      "bytes": 2900,
+      "archive": "results_20261030/sources/4b4a8d397c093ba8c4e50b5c75ba5b061dc30bd0db3f3bcc2715bb3a4347481d_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_can_pot/summary.json": {
+      "sha256": "36a2d70e788b27f5baeea6cabc4a789577e6ef7b9bc6347d47ae788639284260",
+      "bytes": 7056,
+      "archive": "results_20261030/sources/36a2d70e788b27f5baeea6cabc4a789577e6ef7b9bc6347d47ae788639284260_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_can_pot/meta.json": {
+      "sha256": "a484e3b3ab4ed18319c7ac621bd0be48b7fa2aa2ac0925d850c831007c6d9934",
+      "bytes": 2916,
+      "archive": "results_20261030/sources/a484e3b3ab4ed18319c7ac621bd0be48b7fa2aa2ac0925d850c831007c6d9934_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_pillbottle_pad/summary.json": {
+      "sha256": "8be63f25ccb7f52e506996aaf17185afdae53c0fcee7ee9421373b1d524e5ae3",
+      "bytes": 7055,
+      "archive": "results_20261030/sources/8be63f25ccb7f52e506996aaf17185afdae53c0fcee7ee9421373b1d524e5ae3_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_pillbottle_pad/meta.json": {
+      "sha256": "c494015e74f661061b4d75271dbb4a0ee39f77b2e1894cbd247de1c6e817a658",
+      "bytes": 2944,
+      "archive": "results_20261030/sources/c494015e74f661061b4d75271dbb4a0ee39f77b2e1894cbd247de1c6e817a658_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_playingcard_away/summary.json": {
+      "sha256": "855bc1eec31ab87338ca124f129e4a6a64e6fb7db603aa3a878fb9d336b7869b",
+      "bytes": 7053,
+      "archive": "results_20261030/sources/855bc1eec31ab87338ca124f129e4a6a64e6fb7db603aa3a878fb9d336b7869b_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/move_playingcard_away/meta.json": {
+      "sha256": "a128200b8d8d4a610fec8ded038f011b58f17f8f9d18819f53b3b8520f439eb7",
+      "bytes": 2952,
+      "archive": "results_20261030/sources/a128200b8d8d4a610fec8ded038f011b58f17f8f9d18819f53b3b8520f439eb7_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_laptop/summary.json": {
+      "sha256": "4d99f3518fe78e7ae512a42cfd2bff6860270c5607278cfb81156391fc19e480",
+      "bytes": 7015,
+      "archive": "results_20261030/sources/4d99f3518fe78e7ae512a42cfd2bff6860270c5607278cfb81156391fc19e480_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_laptop/meta.json": {
+      "sha256": "8208286c056b024d9bc0e95d2127cacd76d4f820fe1e2a1e347403814851c428",
+      "bytes": 2912,
+      "archive": "results_20261030/sources/8208286c056b024d9bc0e95d2127cacd76d4f820fe1e2a1e347403814851c428_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_microwave/summary.json": {
+      "sha256": "07f80834199c5f18367e574490639acd484d7380852d408845ec56334a52fe32",
+      "bytes": 7120,
+      "archive": "results_20261030/sources/07f80834199c5f18367e574490639acd484d7380852d408845ec56334a52fe32_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/open_microwave/meta.json": {
+      "sha256": "3aa9b23ca07b687010749beaee507f75e76599dc37cb3bf586c53e0eef8e3a0f",
+      "bytes": 2923,
+      "archive": "results_20261030/sources/3aa9b23ca07b687010749beaee507f75e76599dc37cb3bf586c53e0eef8e3a0f_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_diverse_bottles/summary.json": {
+      "sha256": "f3f4df3d7a8a84d137195304fd5bb9cb9916f1979ac934d3b97f42a3a2c97b8e",
+      "bytes": 7033,
+      "archive": "results_20261030/sources/f3f4df3d7a8a84d137195304fd5bb9cb9916f1979ac934d3b97f42a3a2c97b8e_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_diverse_bottles/meta.json": {
+      "sha256": "cd478674a34beb69f52c64b28f61a0e2f1387c582ddb3c832d8274852667cddf",
+      "bytes": 2948,
+      "archive": "results_20261030/sources/cd478674a34beb69f52c64b28f61a0e2f1387c582ddb3c832d8274852667cddf_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_dual_bottles/summary.json": {
+      "sha256": "ea7131604b4960dd0a03c3d7795f3c7a687ec9fb3f7d0789889b550770f338b8",
+      "bytes": 7030,
+      "archive": "results_20261030/sources/ea7131604b4960dd0a03c3d7795f3c7a687ec9fb3f7d0789889b550770f338b8_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/pick_dual_bottles/meta.json": {
+      "sha256": "63368484ac9121fe41c75a066661da6279b57069d2191a074fa525a7b3870283",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/63368484ac9121fe41c75a066661da6279b57069d2191a074fa525a7b3870283_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_left/summary.json": {
+      "sha256": "6115bfad70f48566ee0fd141eb7ea2ee39657a144117ed0d1051e4d10058dd65",
+      "bytes": 27591,
+      "archive": "results_20261030/sources/6115bfad70f48566ee0fd141eb7ea2ee39657a144117ed0d1051e4d10058dd65_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_left/meta.json": {
+      "sha256": "e8984121597eb3b191f61205363b064fb87f9719bba78ea02f272b779392de5e",
+      "bytes": 2924,
+      "archive": "results_20261030/sources/e8984121597eb3b191f61205363b064fb87f9719bba78ea02f272b779392de5e_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_right/summary.json": {
+      "sha256": "dda04cdbe173a9798a52e8b75ee0246aee3fe8033e6cfdd19890ab32c2beadd3",
+      "bytes": 27577,
+      "archive": "results_20261030/sources/dda04cdbe173a9798a52e8b75ee0246aee3fe8033e6cfdd19890ab32c2beadd3_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_a2b_right/meta.json": {
+      "sha256": "d3ec056b4f36899be6139884976d0f8b07021195e993ffdb86d95af5ce9dadd8",
+      "bytes": 2928,
+      "archive": "results_20261030/sources/d3ec056b4f36899be6139884976d0f8b07021195e993ffdb86d95af5ce9dadd8_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_basket/summary.json": {
+      "sha256": "55b96d5ba5f0b5cf741de4b57e85e131174024c04d02350bb177555924a66e38",
+      "bytes": 7046,
+      "archive": "results_20261030/sources/55b96d5ba5f0b5cf741de4b57e85e131174024c04d02350bb177555924a66e38_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_basket/meta.json": {
+      "sha256": "2209bc3e6a9cedd6680cdb28770794660ce774c1bb9d0675c15fec649807d422",
+      "bytes": 2940,
+      "archive": "results_20261030/sources/2209bc3e6a9cedd6680cdb28770794660ce774c1bb9d0675c15fec649807d422_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_skillet/summary.json": {
+      "sha256": "a0269c0308ac3a9068331c20a9baee69a9747fee069efb643cdd33171ddc0b14",
+      "bytes": 7044,
+      "archive": "results_20261030/sources/a0269c0308ac3a9068331c20a9baee69a9747fee069efb643cdd33171ddc0b14_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_bread_skillet/meta.json": {
+      "sha256": "7b1ab167924148ac57e6d7834550d8f6362b744b55b3898287541ab0828c1140",
+      "bytes": 2944,
+      "archive": "results_20261030/sources/7b1ab167924148ac57e6d7834550d8f6362b744b55b3898287541ab0828c1140_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_burger_fries/summary.json": {
+      "sha256": "1ca7ab9e546e9b3a33c5aa7509f4e005df60daa9e38cb7f396158215d081c77b",
+      "bytes": 7030,
+      "archive": "results_20261030/sources/1ca7ab9e546e9b3a33c5aa7509f4e005df60daa9e38cb7f396158215d081c77b_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_burger_fries/meta.json": {
+      "sha256": "77e13922d67d4e5a8031cd9e3c5734c2bba4d18fed561aa07f85c43ba6a12e20",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/77e13922d67d4e5a8031cd9e3c5734c2bba4d18fed561aa07f85c43ba6a12e20_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_can_basket/summary.json": {
+      "sha256": "888549fe10bd0e4768899d941df361a07f7ac4ffaaca5f6405af6c1bd8aad749",
+      "bytes": 7062,
+      "archive": "results_20261030/sources/888549fe10bd0e4768899d941df361a07f7ac4ffaaca5f6405af6c1bd8aad749_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_can_basket/meta.json": {
+      "sha256": "750ab3f3b55efce6a0f138f978662fef92006cd82c0629295d9ce5f9ddecb495",
+      "bytes": 2932,
+      "archive": "results_20261030/sources/750ab3f3b55efce6a0f138f978662fef92006cd82c0629295d9ce5f9ddecb495_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_cans_plasticbox/summary.json": {
+      "sha256": "9832a28ead7ec4b62091dffcc34a42610c29572de69488ec57fd2e50edd05ec1",
+      "bytes": 7038,
+      "archive": "results_20261030/sources/9832a28ead7ec4b62091dffcc34a42610c29572de69488ec57fd2e50edd05ec1_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_cans_plasticbox/meta.json": {
+      "sha256": "21f66658afb83d0998c10f8306a3cdde6e6ba81cc6e4d9a1effdb54612ffd7e4",
+      "bytes": 2952,
+      "archive": "results_20261030/sources/21f66658afb83d0998c10f8306a3cdde6e6ba81cc6e4d9a1effdb54612ffd7e4_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_container_plate/summary.json": {
+      "sha256": "3400b1942b2b759e6a1d2e028646eee4e4a944f3e19a562c505d52cf2df98cf1",
+      "bytes": 7044,
+      "archive": "results_20261030/sources/3400b1942b2b759e6a1d2e028646eee4e4a944f3e19a562c505d52cf2df98cf1_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_container_plate/meta.json": {
+      "sha256": "46228e06a553010490f69cd74e605c53ef1af094311a9982522d6cdc522ccfe3",
+      "bytes": 2948,
+      "archive": "results_20261030/sources/46228e06a553010490f69cd74e605c53ef1af094311a9982522d6cdc522ccfe3_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_dual_shoes/summary.json": {
+      "sha256": "2193e34316dd3989471129f52e3b0c05ea72915aed908de24a68918c8ef0cfe8",
+      "bytes": 7074,
+      "archive": "results_20261030/sources/2193e34316dd3989471129f52e3b0c05ea72915aed908de24a68918c8ef0cfe8_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_dual_shoes/meta.json": {
+      "sha256": "c534ad2d4e7e7b25f4768469fc0769a2f57d101bca26bc48973d366066c9f0dd",
+      "bytes": 2932,
+      "archive": "results_20261030/sources/c534ad2d4e7e7b25f4768469fc0769a2f57d101bca26bc48973d366066c9f0dd_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_empty_cup/summary.json": {
+      "sha256": "c98ac0b3d175e2f0381fe357efe1113f9351258462cf4895775f0b12e5f5ebfa",
+      "bytes": 7040,
+      "archive": "results_20261030/sources/c98ac0b3d175e2f0381fe357efe1113f9351258462cf4895775f0b12e5f5ebfa_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_empty_cup/meta.json": {
+      "sha256": "8fe27ecdf6965757af9c2b5c6d8b2e658a78a6643b7384bb1d9faed25db4306b",
+      "bytes": 2924,
+      "archive": "results_20261030/sources/8fe27ecdf6965757af9c2b5c6d8b2e658a78a6643b7384bb1d9faed25db4306b_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_basket/summary.json": {
+      "sha256": "f654aa57e0db3f1ccfa3d27ce0d3196792f29fb8ed801dbdfa1605189a1b0832",
+      "bytes": 7065,
+      "archive": "results_20261030/sources/f654aa57e0db3f1ccfa3d27ce0d3196792f29fb8ed801dbdfa1605189a1b0832_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_basket/meta.json": {
+      "sha256": "cbd3aa8856783ef8098af1989bcc82f16d7df2fa8098797ec2e94eab698c9262",
+      "bytes": 2944,
+      "archive": "results_20261030/sources/cbd3aa8856783ef8098af1989bcc82f16d7df2fa8098797ec2e94eab698c9262_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_scale/summary.json": {
+      "sha256": "3636a25170bef9ff5c0e4ed21cd581ee598bd31ef66d06aaf28d72901c908f01",
+      "bytes": 7056,
+      "archive": "results_20261030/sources/3636a25170bef9ff5c0e4ed21cd581ee598bd31ef66d06aaf28d72901c908f01_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_scale/meta.json": {
+      "sha256": "031c809dc622c0c42c16256018c318d68bf06381e991165f6f444b95f8106560",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/031c809dc622c0c42c16256018c318d68bf06381e991165f6f444b95f8106560_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_stand/summary.json": {
+      "sha256": "0a1b5108c5f3cda3f63c50bcc77a321acfe4b1d75884fe1fd2e15f5f612c5d16",
+      "bytes": 7036,
+      "archive": "results_20261030/sources/0a1b5108c5f3cda3f63c50bcc77a321acfe4b1d75884fe1fd2e15f5f612c5d16_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_object_stand/meta.json": {
+      "sha256": "4facb1338c30c4b9c653202f2f372b010e50fe4be0fb479ac5925edfcb896668",
+      "bytes": 2940,
+      "archive": "results_20261030/sources/4facb1338c30c4b9c653202f2f372b010e50fe4be0fb479ac5925edfcb896668_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_phone_stand/summary.json": {
+      "sha256": "1f478bc1ba5d6ec1d7c8e6fc203597427cc753ecbc327ca67c73086443267a70",
+      "bytes": 7061,
+      "archive": "results_20261030/sources/1f478bc1ba5d6ec1d7c8e6fc203597427cc753ecbc327ca67c73086443267a70_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_phone_stand/meta.json": {
+      "sha256": "06cedda96009fba6239bd53c39323ff8cccf75efad8f1af55c24b8dfbf665851",
+      "bytes": 2936,
+      "archive": "results_20261030/sources/06cedda96009fba6239bd53c39323ff8cccf75efad8f1af55c24b8dfbf665851_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_shoe/summary.json": {
+      "sha256": "cc7a527d9d1b20599b7d9e4208903d548ec76091d791ea7bdd9b2896d1a5aa45",
+      "bytes": 7050,
+      "archive": "results_20261030/sources/cc7a527d9d1b20599b7d9e4208903d548ec76091d791ea7bdd9b2896d1a5aa45_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/place_shoe/meta.json": {
+      "sha256": "1c50b3a9c54c565c8d59d652c09b27aa15c26171142a63c2da40459b8358c424",
+      "bytes": 2908,
+      "archive": "results_20261030/sources/1c50b3a9c54c565c8d59d652c09b27aa15c26171142a63c2da40459b8358c424_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/press_stapler/summary.json": {
+      "sha256": "baf342d0e0fe2823498ac3f01206c5eb4e1188acae6d2532e31952e919ca0465",
+      "bytes": 7066,
+      "archive": "results_20261030/sources/baf342d0e0fe2823498ac3f01206c5eb4e1188acae6d2532e31952e919ca0465_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/press_stapler/meta.json": {
+      "sha256": "daafc3a0a6892856c7a749b0ee263baa8b9776ebcb3c8bba4b586e0a00e187b7",
+      "bytes": 2916,
+      "archive": "results_20261030/sources/daafc3a0a6892856c7a749b0ee263baa8b9776ebcb3c8bba4b586e0a00e187b7_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_bottles_dustbin/summary.json": {
+      "sha256": "daa204e34a3a32ed7da2e2448f521de8f11bfe9a187ec5a1f4b59b4e33736b99",
+      "bytes": 7125,
+      "archive": "results_20261030/sources/daa204e34a3a32ed7da2e2448f521de8f11bfe9a187ec5a1f4b59b4e33736b99_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_bottles_dustbin/meta.json": {
+      "sha256": "4f14a994b68eef8cd9f9c0761b1d2edb7cfb430d27c00a5c8e649bffd27aaf52",
+      "bytes": 2944,
+      "archive": "results_20261030/sources/4f14a994b68eef8cd9f9c0761b1d2edb7cfb430d27c00a5c8e649bffd27aaf52_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_object_cabinet/summary.json": {
+      "sha256": "aaee482087910f66ad16215becd5d8d16643bbd523b6c1a4c354af8c9665a55d",
+      "bytes": 7072,
+      "archive": "results_20261030/sources/aaee482087910f66ad16215becd5d8d16643bbd523b6c1a4c354af8c9665a55d_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/put_object_cabinet/meta.json": {
+      "sha256": "dda367233e4f92df5ed41a4f0456e1009115ce97e32a07fd5b69ee3243a376a5",
+      "bytes": 2939,
+      "archive": "results_20261030/sources/dda367233e4f92df5ed41a4f0456e1009115ce97e32a07fd5b69ee3243a376a5_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/rotate_qrcode/summary.json": {
+      "sha256": "e50be919e498cc1de20cb7af6d9072afdb047653b1848f92b6a6ecb8e449b430",
+      "bytes": 7054,
+      "archive": "results_20261030/sources/e50be919e498cc1de20cb7af6d9072afdb047653b1848f92b6a6ecb8e449b430_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/rotate_qrcode/meta.json": {
+      "sha256": "c67e9c074d8bc0a6ad8760c129983597cd2a9d13a93a15dc73b221e89a478794",
+      "bytes": 2920,
+      "archive": "results_20261030/sources/c67e9c074d8bc0a6ad8760c129983597cd2a9d13a93a15dc73b221e89a478794_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/scan_object/summary.json": {
+      "sha256": "227b4fafc21c1d0e4475ff872a6cd46a04af2585dd860b87f2a6a099bcd814ae",
+      "bytes": 7038,
+      "archive": "results_20261030/sources/227b4fafc21c1d0e4475ff872a6cd46a04af2585dd860b87f2a6a099bcd814ae_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/scan_object/meta.json": {
+      "sha256": "2583d903d6d65fc265d0022e9e1c52dd3330471f21c3d361163dd953db48698d",
+      "bytes": 2911,
+      "archive": "results_20261030/sources/2583d903d6d65fc265d0022e9e1c52dd3330471f21c3d361163dd953db48698d_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle_horizontally/summary.json": {
+      "sha256": "6457d493d7c1d2556fa95c3f920cf7024ee0d4602afa8dd61ff60281c6aa4ad0",
+      "bytes": 7005,
+      "archive": "results_20261030/sources/6457d493d7c1d2556fa95c3f920cf7024ee0d4602afa8dd61ff60281c6aa4ad0_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle_horizontally/meta.json": {
+      "sha256": "241d513dd076e71090b9e4f405b952868658a70932fe9573d6963512df3b2152",
+      "bytes": 2968,
+      "archive": "results_20261030/sources/241d513dd076e71090b9e4f405b952868658a70932fe9573d6963512df3b2152_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle/summary.json": {
+      "sha256": "a90e36c0882ace11f4e0aa1134814aff1fdae050fd78889d6d39a528498445b3",
+      "bytes": 6988,
+      "archive": "results_20261030/sources/a90e36c0882ace11f4e0aa1134814aff1fdae050fd78889d6d39a528498445b3_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/shake_bottle/meta.json": {
+      "sha256": "aea7235b3d224a57305a10a22aea6bd71fad08112b24d532c919d0732e597b49",
+      "bytes": 2912,
+      "archive": "results_20261030/sources/aea7235b3d224a57305a10a22aea6bd71fad08112b24d532c919d0732e597b49_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_three/summary.json": {
+      "sha256": "e08ca76ddba862a6351b77766695d7003ca9b54b229f54500e4979d10db8cb21",
+      "bytes": 7120,
+      "archive": "results_20261030/sources/e08ca76ddba862a6351b77766695d7003ca9b54b229f54500e4979d10db8cb21_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_three/meta.json": {
+      "sha256": "09b695746a6aadc71f5554a23a13002350e4eb7ffd42a5e2c16bbf99495b027f",
+      "bytes": 2940,
+      "archive": "results_20261030/sources/09b695746a6aadc71f5554a23a13002350e4eb7ffd42a5e2c16bbf99495b027f_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_two/summary.json": {
+      "sha256": "6c0c72bc64e8ea9d4ae30de1e48a6da21919fc7a4c46294c7038651c53e3045b",
+      "bytes": 7061,
+      "archive": "results_20261030/sources/6c0c72bc64e8ea9d4ae30de1e48a6da21919fc7a4c46294c7038651c53e3045b_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_blocks_two/meta.json": {
+      "sha256": "afd893db60963ebf6ffb074502086f0a30d710adfb5ad59d8f32a728e04ed9b8",
+      "bytes": 2932,
+      "archive": "results_20261030/sources/afd893db60963ebf6ffb074502086f0a30d710adfb5ad59d8f32a728e04ed9b8_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_three/summary.json": {
+      "sha256": "a7c979fb53054333931b94f2b199be5790c3dde3e3eff4bd76e40763e5c5b52a",
+      "bytes": 7110,
+      "archive": "results_20261030/sources/a7c979fb53054333931b94f2b199be5790c3dde3e3eff4bd76e40763e5c5b52a_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_three/meta.json": {
+      "sha256": "07368c051bfb763e2849bc7ce76d88cc034c16334822324d67387f343661572d",
+      "bytes": 2929,
+      "archive": "results_20261030/sources/07368c051bfb763e2849bc7ce76d88cc034c16334822324d67387f343661572d_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_two/summary.json": {
+      "sha256": "8c1e29afa736b45ee675cbd55dd2721d299f8cc121ad1e2e71a7f88e19e10ca3",
+      "bytes": 7051,
+      "archive": "results_20261030/sources/8c1e29afa736b45ee675cbd55dd2721d299f8cc121ad1e2e71a7f88e19e10ca3_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/stack_bowls_two/meta.json": {
+      "sha256": "2b21b331fb23da31e3b6bd392f81351b8cfe88a7a1259256a950aa729b30f512",
+      "bytes": 2927,
+      "archive": "results_20261030/sources/2b21b331fb23da31e3b6bd392f81351b8cfe88a7a1259256a950aa729b30f512_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/turn_switch/summary.json": {
+      "sha256": "a3cfa37e7ca6a726153681d40425a6cfa670d4e4195f57ea5313622e9397fb97",
+      "bytes": 7045,
+      "archive": "results_20261030/sources/a3cfa37e7ca6a726153681d40425a6cfa670d4e4195f57ea5313622e9397fb97_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_detflow_raster_v6_20261028/qwen_flow36_direct_detflow_replan24_best66k_raster_v6__demo_randomized/formal_full50n50_detflow_raster_v6_20261028/tasks/turn_switch/meta.json": {
+      "sha256": "272e3df97e1cfdb83e5cc3ec777fec03375acc632968dfd9f30f742d4169cfd9",
+      "bytes": 2907,
+      "archive": "results_20261030/sources/272e3df97e1cfdb83e5cc3ec777fec03375acc632968dfd9f30f742d4169cfd9_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/runs/1026_234713+libero10_vam2_multiview_pad_qwen_head_init_100000_s0_20261026/config.json": {
+      "sha256": "ef7821db437daf2a4f2ce313ef9e54bf3f2b2d43ad40c7056d774e17600372b6",
+      "bytes": 4509,
+      "archive": "results_20261030/sources/ef7821db437daf2a4f2ce313ef9e54bf3f2b2d43ad40c7056d774e17600372b6_config.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step30000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/summary.json": {
+      "sha256": "b4e37308ba3c866a401de0eb4cda0bc53a1eccf2bc309e58578de2c0321e0c7c",
+      "bytes": 564,
+      "archive": "results_20261030/sources/b4e37308ba3c866a401de0eb4cda0bc53a1eccf2bc309e58578de2c0321e0c7c_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step30000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/postflight_audit.json": {
+      "sha256": "3ae93a3c18ac0147f52dbc43e83543a4ad4bc60570a8d44f2934b2e2281bd899",
+      "bytes": 616,
+      "archive": "results_20261030/sources/3ae93a3c18ac0147f52dbc43e83543a4ad4bc60570a8d44f2934b2e2281bd899_postflight_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step30000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/episodes.jsonl": {
+      "sha256": "f9f0465bc11dc80c4f3d724066821bb5a8c7536952d2226b4e7b4c89d6889bb7",
+      "bytes": 45140,
+      "archive": "results_20261030/sources/f9f0465bc11dc80c4f3d724066821bb5a8c7536952d2226b4e7b4c89d6889bb7_episodes.jsonl"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step30000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/eval.log": {
+      "sha256": "738332b9138908f9a06f3895cea4657317c35185a1cc44924eedfe8e7f5d6f5a",
+      "bytes": 2387,
+      "archive": "results_20261030/sources/738332b9138908f9a06f3895cea4657317c35185a1cc44924eedfe8e7f5d6f5a_eval.log"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step50000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/summary.json": {
+      "sha256": "65e0f0a705d3317a797ef837efa08297c3478669f8cacb49946e56b8b38f1c54",
+      "bytes": 564,
+      "archive": "results_20261030/sources/65e0f0a705d3317a797ef837efa08297c3478669f8cacb49946e56b8b38f1c54_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step50000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/postflight_audit.json": {
+      "sha256": "2b9bc70ba1c2efed6d8e38fe2fad0a750906a99655da35bcff59ebb412eb8502",
+      "bytes": 616,
+      "archive": "results_20261030/sources/2b9bc70ba1c2efed6d8e38fe2fad0a750906a99655da35bcff59ebb412eb8502_postflight_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step50000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/episodes.jsonl": {
+      "sha256": "f9f0465bc11dc80c4f3d724066821bb5a8c7536952d2226b4e7b4c89d6889bb7",
+      "bytes": 45140,
+      "archive": "results_20261030/sources/f9f0465bc11dc80c4f3d724066821bb5a8c7536952d2226b4e7b4c89d6889bb7_episodes.jsonl"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step50000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/eval.log": {
+      "sha256": "de0b627b139f807c1747e5e58ada26fd0ab0a2fffa5f8989bfe84d7557086e69",
+      "bytes": 2481,
+      "archive": "results_20261030/sources/de0b627b139f807c1747e5e58ada26fd0ab0a2fffa5f8989bfe84d7557086e69_eval.log"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step75000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/summary.json": {
+      "sha256": "b7b48d85b6418db1b30b046747350c45c474c4e8848e493fee7166d7fd2ad718",
+      "bytes": 565,
+      "archive": "results_20261030/sources/b7b48d85b6418db1b30b046747350c45c474c4e8848e493fee7166d7fd2ad718_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step75000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/postflight_audit.json": {
+      "sha256": "c55db02e3931b5b60dc04fadaa3b57b760922372a1360412b1e099de6c07e636",
+      "bytes": 617,
+      "archive": "results_20261030/sources/c55db02e3931b5b60dc04fadaa3b57b760922372a1360412b1e099de6c07e636_postflight_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step75000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/episodes.jsonl": {
+      "sha256": "19d4cc466cd76335a46e37658c799ea0775b70f67b156b9c80e32aebeca7d7b8",
+      "bytes": 45131,
+      "archive": "results_20261030/sources/19d4cc466cd76335a46e37658c799ea0775b70f67b156b9c80e32aebeca7d7b8_episodes.jsonl"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step75000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/eval.log": {
+      "sha256": "516b9523121a564dde376f14767105ad4211b12eefb954624cf918160a7d940a",
+      "bytes": 2387,
+      "archive": "results_20261030/sources/516b9523121a564dde376f14767105ad4211b12eefb954624cf918160a7d940a_eval.log"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step100000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/summary.json": {
+      "sha256": "5636c7da58dec481aa78c386aa6da38bbdf2773eb0fc6ccb1516a9163cdc5999",
+      "bytes": 566,
+      "archive": "results_20261030/sources/5636c7da58dec481aa78c386aa6da38bbdf2773eb0fc6ccb1516a9163cdc5999_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step100000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/postflight_audit.json": {
+      "sha256": "d0e9c860186a1c56d10250bcb5e61cacb193ef156d6eaa14d32dbd0ebc488926",
+      "bytes": 618,
+      "archive": "results_20261030/sources/d0e9c860186a1c56d10250bcb5e61cacb193ef156d6eaa14d32dbd0ebc488926_postflight_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step100000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/episodes.jsonl": {
+      "sha256": "cab4ff342f899942206b522d27815ead1866c176d465250c53dc3b672f84287e",
+      "bytes": 45135,
+      "archive": "results_20261030/sources/cab4ff342f899942206b522d27815ead1866c176d465250c53dc3b672f84287e_episodes.jsonl"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_step100000_s0_20261026/benchmark_t10e10_chunk8/suites/libero_10/eval.log": {
+      "sha256": "c81e11d6c3813b6124d4895e65fc3ee3e9c6fed958ee28c155f389de0d257a70",
+      "bytes": 2387,
+      "archive": "results_20261030/sources/c81e11d6c3813b6124d4895e65fc3ee3e9c6fed958ee28c155f389de0d257a70_eval.log"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/runs/1027_001919+libero10_vam2_multiview_pad_qwen_head_init_100000_lowlr_s0_20261027/config.json": {
+      "sha256": "b7616da5552d6ea0b84d053cac06bd0f482740bba263940efb7c8664813eda80",
+      "bytes": 4532,
+      "archive": "results_20261030/sources/b7616da5552d6ea0b84d053cac06bd0f482740bba263940efb7c8664813eda80_config.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step30000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/summary.json": {
+      "sha256": "6dcd0a3c206ec8f8db3238f190bc8c7c4c1b2768377bd95720bb371a0a21e3f6",
+      "bytes": 570,
+      "archive": "results_20261030/sources/6dcd0a3c206ec8f8db3238f190bc8c7c4c1b2768377bd95720bb371a0a21e3f6_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step30000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/postflight_audit.json": {
+      "sha256": "793ab53f3d34b955a8a50148e06d3d827c29018eb498384f0b1b68d4ecb2128c",
+      "bytes": 622,
+      "archive": "results_20261030/sources/793ab53f3d34b955a8a50148e06d3d827c29018eb498384f0b1b68d4ecb2128c_postflight_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step30000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/episodes.jsonl": {
+      "sha256": "f9f0465bc11dc80c4f3d724066821bb5a8c7536952d2226b4e7b4c89d6889bb7",
+      "bytes": 45140,
+      "archive": "results_20261030/sources/f9f0465bc11dc80c4f3d724066821bb5a8c7536952d2226b4e7b4c89d6889bb7_episodes.jsonl"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step30000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/eval.log": {
+      "sha256": "98694cf3198838035d3e59d2814a0f11724f0851cb9aeba00f34ab12c0ce74fe",
+      "bytes": 2387,
+      "archive": "results_20261030/sources/98694cf3198838035d3e59d2814a0f11724f0851cb9aeba00f34ab12c0ce74fe_eval.log"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step50000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/summary.json": {
+      "sha256": "a136050ca01cba8f2293df2939a1d851aff1d5ffddf702a8d321346bce05dd26",
+      "bytes": 571,
+      "archive": "results_20261030/sources/a136050ca01cba8f2293df2939a1d851aff1d5ffddf702a8d321346bce05dd26_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step50000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/postflight_audit.json": {
+      "sha256": "b564058caf362d1e12a5e9b6b62d56da695ca89a178d81e747fb9869d0a8911c",
+      "bytes": 623,
+      "archive": "results_20261030/sources/b564058caf362d1e12a5e9b6b62d56da695ca89a178d81e747fb9869d0a8911c_postflight_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step50000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/episodes.jsonl": {
+      "sha256": "bf3e25102fb5561f13235aec43a025771fcd9db845fad925134991c2084ad390",
+      "bytes": 45139,
+      "archive": "results_20261030/sources/bf3e25102fb5561f13235aec43a025771fcd9db845fad925134991c2084ad390_episodes.jsonl"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step50000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/eval.log": {
+      "sha256": "f5ecaa57b25590428c164595893093c7f3623d6bdfa9b6b4018c680979f4d90b",
+      "bytes": 2387,
+      "archive": "results_20261030/sources/f5ecaa57b25590428c164595893093c7f3623d6bdfa9b6b4018c680979f4d90b_eval.log"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step75000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/summary.json": {
+      "sha256": "3ac1e31780a9c20a70ab3f312d1dde23cb1cb2efe9c542ac1f378d1392a45383",
+      "bytes": 571,
+      "archive": "results_20261030/sources/3ac1e31780a9c20a70ab3f312d1dde23cb1cb2efe9c542ac1f378d1392a45383_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step75000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/postflight_audit.json": {
+      "sha256": "d59c47706ab39ee996eff9f33ab6ac9c34517e94894e0544ae0f65b34b0fe24c",
+      "bytes": 623,
+      "archive": "results_20261030/sources/d59c47706ab39ee996eff9f33ab6ac9c34517e94894e0544ae0f65b34b0fe24c_postflight_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step75000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/episodes.jsonl": {
+      "sha256": "204da85f849b5b83d26dd3234cc965b8a11c5dfcf53804f71383a4dc6d12d410",
+      "bytes": 45132,
+      "archive": "results_20261030/sources/204da85f849b5b83d26dd3234cc965b8a11c5dfcf53804f71383a4dc6d12d410_episodes.jsonl"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step75000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/eval.log": {
+      "sha256": "ff584f4ad7b1f63c484e57a0280a8c0b6bedfc941d07b7d2fb7d1ee5fb7c16d1",
+      "bytes": 2387,
+      "archive": "results_20261030/sources/ff584f4ad7b1f63c484e57a0280a8c0b6bedfc941d07b7d2fb7d1ee5fb7c16d1_eval.log"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step100000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/summary.json": {
+      "sha256": "95fe7325e7ad6324be1a82734e4b3242832caee014417f7c2bf6f3f3f21675b3",
+      "bytes": 572,
+      "archive": "results_20261030/sources/95fe7325e7ad6324be1a82734e4b3242832caee014417f7c2bf6f3f3f21675b3_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step100000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/postflight_audit.json": {
+      "sha256": "b5a6c27e53891c6af5180406a07861130fd6786a418eeef0557e12791c064f29",
+      "bytes": 624,
+      "archive": "results_20261030/sources/b5a6c27e53891c6af5180406a07861130fd6786a418eeef0557e12791c064f29_postflight_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step100000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/episodes.jsonl": {
+      "sha256": "97ff0a44f2a637b3ff20418b0a1f8240b86b63ba1f018c80b00313baa1345c83",
+      "bytes": 45130,
+      "archive": "results_20261030/sources/97ff0a44f2a637b3ff20418b0a1f8240b86b63ba1f018c80b00313baa1345c83_episodes.jsonl"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/eval_runs/libero10_vam2_long_budget_lowlr_step100000_s0_20261027/benchmark_t10e10_chunk8/suites/libero_10/eval.log": {
+      "sha256": "a008624252c48db259e8e217224cd13398cd8fbdb9bf64d0579bf673e24f152b",
+      "bytes": 2387,
+      "archive": "results_20261030/sources/a008624252c48db259e8e217224cd13398cd8fbdb9bf64d0579bf673e24f152b_eval.log"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/audit_qwen_control_factorial_20261027.py": {
+      "sha256": "d6b97f580b2a7bb05c8a7a1d11bf3c9b7c11727b0c6f2d0f7db71135aea2a3db",
+      "bytes": 4744,
+      "archive": "results_20261030/sources/d6b97f580b2a7bb05c8a7a1d11bf3c9b7c11727b0c6f2d0f7db71135aea2a3db_audit_qwen_control_factorial_20261027.py"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_control_factorial_audit_20261027.json": {
+      "sha256": "8c589471be5d471345eeb9610baeef3ba3bb41f5ffe70d2e40e7ef8451a12b83",
+      "bytes": 5566,
+      "archive": "results_20261030/sources/8c589471be5d471345eeb9610baeef3ba3bb41f5ffe70d2e40e7ef8451a12b83_qwen_control_factorial_audit_20261027.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_20261027/eval_runs/qwen_flow36_direct_deterministic_baseline_75k_best__demo_randomized/deterministic_baseline_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/summary.json": {
+      "sha256": "0447afd2b0bda97dcb01edc4f39973b3670971a26e49cd4fdb433b7af6420019",
+      "bytes": 2185,
+      "archive": "results_20261030/sources/0447afd2b0bda97dcb01edc4f39973b3670971a26e49cd4fdb433b7af6420019_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_20261027/eval_runs/qwen_flow36_direct_deterministic_baseline_75k_best__demo_randomized/deterministic_baseline_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/meta.json": {
+      "sha256": "70a496e700dc886ee3751d401a206131611b7aa8847fbf5a908f40bd1dd3793e",
+      "bytes": 2960,
+      "archive": "results_20261030/sources/70a496e700dc886ee3751d401a206131611b7aa8847fbf5a908f40bd1dd3793e_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_75k_best__demo_randomized/deterministic_ensemble_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/summary.json": {
+      "sha256": "1441774d8f05cbdf245677b808c399fd8b2829c857319be02c293f9f4d4473ca",
+      "bytes": 2179,
+      "archive": "results_20261030/sources/1441774d8f05cbdf245677b808c399fd8b2829c857319be02c293f9f4d4473ca_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_75k_best__demo_randomized/deterministic_ensemble_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/meta.json": {
+      "sha256": "d8d3c138e91314d90d22d1b814cc5a7e153ec808a7f6025710a34f820caf30e8",
+      "bytes": 2959,
+      "archive": "results_20261030/sources/d8d3c138e91314d90d22d1b814cc5a7e153ec808a7f6025710a34f820caf30e8_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_replan24_beat_20261027/eval_runs/qwen_flow36_direct_deterministic_replan24_75k_best__demo_randomized/deterministic_replan24_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/summary.json": {
+      "sha256": "7d9fcc2b93a02767f69be6666bfc0d5e69162bb919b085bb6781b382d31f54c6",
+      "bytes": 2175,
+      "archive": "results_20261030/sources/7d9fcc2b93a02767f69be6666bfc0d5e69162bb919b085bb6781b382d31f54c6_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_replan24_beat_20261027/eval_runs/qwen_flow36_direct_deterministic_replan24_75k_best__demo_randomized/deterministic_replan24_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/meta.json": {
+      "sha256": "dfdb64379ba27a966f805d1268aaf63c14882d2ba62d361d369ccd5ecebc1eeb",
+      "bytes": 2965,
+      "archive": "results_20261030/sources/dfdb64379ba27a966f805d1268aaf63c14882d2ba62d361d369ccd5ecebc1eeb_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_replan24_beat_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_replan24_75k_best__demo_randomized/deterministic_ensemble_replan24_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/summary.json": {
+      "sha256": "e7e2adb4b87e8c28e4bae48666f65b051a6c0b6165be2a657fcd049b0dc99673",
+      "bytes": 2177,
+      "archive": "results_20261030/sources/e7e2adb4b87e8c28e4bae48666f65b051a6c0b6165be2a657fcd049b0dc99673_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_replan24_beat_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_replan24_75k_best__demo_randomized/deterministic_ensemble_replan24_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/meta.json": {
+      "sha256": "3a9cc522fc98398d091d013d80f78ac8338e00259ae0cbacbe2faa8e7ecbbec4",
+      "bytes": 2991,
+      "archive": "results_20261030/sources/3a9cc522fc98398d091d013d80f78ac8338e00259ae0cbacbe2faa8e7ecbbec4_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_holdout_20261027/eval_runs/qwen_flow36_direct_deterministic_baseline_holdout_75k_best__demo_randomized/deterministic_baseline_holdout_press_stapler_first10_20261027/tasks/press_stapler/summary.json": {
+      "sha256": "9bf7ef3821dac59f03f39b3b9f9d7e53d93a54205f857608fe33f8aad25edaaf",
+      "bytes": 2176,
+      "archive": "results_20261030/sources/9bf7ef3821dac59f03f39b3b9f9d7e53d93a54205f857608fe33f8aad25edaaf_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_holdout_20261027/eval_runs/qwen_flow36_direct_deterministic_baseline_holdout_75k_best__demo_randomized/deterministic_baseline_holdout_press_stapler_first10_20261027/tasks/press_stapler/meta.json": {
+      "sha256": "e11ce793c861a1bbf62c3d84423b55a58a81b02396e80e35d7e16d81b901d074",
+      "bytes": 2964,
+      "archive": "results_20261030/sources/e11ce793c861a1bbf62c3d84423b55a58a81b02396e80e35d7e16d81b901d074_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_holdout_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_holdout_75k_best__demo_randomized/deterministic_ensemble_holdout_press_stapler_first10_20261027/tasks/press_stapler/summary.json": {
+      "sha256": "8c264d0650ffbffb076bd3b5dff193be6817dd4704a4c0aa97be18499f9535bb",
+      "bytes": 2174,
+      "archive": "results_20261030/sources/8c264d0650ffbffb076bd3b5dff193be6817dd4704a4c0aa97be18499f9535bb_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_holdout_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_holdout_75k_best__demo_randomized/deterministic_ensemble_holdout_press_stapler_first10_20261027/tasks/press_stapler/meta.json": {
+      "sha256": "441664038b66e6aea327244c3372614763a6a6761699cda7836d199872929857",
+      "bytes": 2963,
+      "archive": "results_20261030/sources/441664038b66e6aea327244c3372614763a6a6761699cda7836d199872929857_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_replan24_holdout_20261027/eval_runs/qwen_flow36_direct_deterministic_replan24_75k_best__demo_randomized/deterministic_replan24_press_stapler_first10_20261027/tasks/press_stapler/summary.json": {
+      "sha256": "cfc6fa853a1557563ff536e59c5d729caba5f8eeb795a8bf2e6e0dada5bcadc2",
+      "bytes": 2168,
+      "archive": "results_20261030/sources/cfc6fa853a1557563ff536e59c5d729caba5f8eeb795a8bf2e6e0dada5bcadc2_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_replan24_holdout_20261027/eval_runs/qwen_flow36_direct_deterministic_replan24_75k_best__demo_randomized/deterministic_replan24_press_stapler_first10_20261027/tasks/press_stapler/meta.json": {
+      "sha256": "0ae9adaacd7a6678964fdc7582f0cfd18e1e5fb204a422c29f0d96d467e7b419",
+      "bytes": 2948,
+      "archive": "results_20261030/sources/0ae9adaacd7a6678964fdc7582f0cfd18e1e5fb204a422c29f0d96d467e7b419_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_replan24_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_replan24_75k_best__demo_randomized/deterministic_ensemble_replan24_press_stapler_first10_20261027/tasks/press_stapler/summary.json": {
+      "sha256": "69f929fe99d3781b541f54d556c79583454c68cb662708e7033427f2382a0031",
+      "bytes": 2171,
+      "archive": "results_20261030/sources/69f929fe99d3781b541f54d556c79583454c68cb662708e7033427f2382a0031_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_replan24_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_replan24_75k_best__demo_randomized/deterministic_ensemble_replan24_press_stapler_first10_20261027/tasks/press_stapler/meta.json": {
+      "sha256": "af1818d83eedf02e99dde097d1ca38f52b9771b61f7987a1cae5214a17a4c0ef",
+      "bytes": 2966,
+      "archive": "results_20261030/sources/af1818d83eedf02e99dde097d1ca38f52b9771b61f7987a1cae5214a17a4c0ef_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_holdout2_20261027/eval_runs/qwen_flow36_direct_deterministic_baseline_holdout_75k_best__demo_randomized/deterministic_baseline_holdout_move_stapler_pad_first10_20261027/tasks/move_stapler_pad/summary.json": {
+      "sha256": "ffa3e0f2c29fae0758d880f4d77ab81a508a9b65f934145ff25ef0cae63d21c8",
+      "bytes": 2185,
+      "archive": "results_20261030/sources/ffa3e0f2c29fae0758d880f4d77ab81a508a9b65f934145ff25ef0cae63d21c8_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_holdout2_20261027/eval_runs/qwen_flow36_direct_deterministic_baseline_holdout_75k_best__demo_randomized/deterministic_baseline_holdout_move_stapler_pad_first10_20261027/tasks/move_stapler_pad/meta.json": {
+      "sha256": "a7065e867b2959baf6ecd4d1cae396319e66bddb66d19a80649f0a8ed948891d",
+      "bytes": 2980,
+      "archive": "results_20261030/sources/a7065e867b2959baf6ecd4d1cae396319e66bddb66d19a80649f0a8ed948891d_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_holdout2_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_holdout_75k_best__demo_randomized/deterministic_ensemble_holdout_move_stapler_pad_first10_20261027/tasks/move_stapler_pad/summary.json": {
+      "sha256": "6a2f84cbdf90ac47b431f521f6deb4670f68a27b0b88b0652488aabe71e39503",
+      "bytes": 2184,
+      "archive": "results_20261030/sources/6a2f84cbdf90ac47b431f521f6deb4670f68a27b0b88b0652488aabe71e39503_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_holdout2_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_holdout_75k_best__demo_randomized/deterministic_ensemble_holdout_move_stapler_pad_first10_20261027/tasks/move_stapler_pad/meta.json": {
+      "sha256": "eed0c91b83279d036ea66c681acf33f5958ad3dbdecbd8fd9f2ece7345053bb3",
+      "bytes": 2979,
+      "archive": "results_20261030/sources/eed0c91b83279d036ea66c681acf33f5958ad3dbdecbd8fd9f2ece7345053bb3_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_replan24_move_20261027/eval_runs/qwen_flow36_direct_deterministic_replan24_75k_best__demo_randomized/deterministic_replan24_move_stapler_pad_first10_20261027/tasks/move_stapler_pad/summary.json": {
+      "sha256": "d6843e3cf84cdf1dec3d15d2e094f7c29f9dc9835f4a278d6157b62fdc912376",
+      "bytes": 2183,
+      "archive": "results_20261030/sources/d6843e3cf84cdf1dec3d15d2e094f7c29f9dc9835f4a278d6157b62fdc912376_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_replan24_move_20261027/eval_runs/qwen_flow36_direct_deterministic_replan24_75k_best__demo_randomized/deterministic_replan24_move_stapler_pad_first10_20261027/tasks/move_stapler_pad/meta.json": {
+      "sha256": "6e6eed7b4a42ceb3895762242b87aeeb92ddd1167858e0a7688cbb7c1c1700f5",
+      "bytes": 2960,
+      "archive": "results_20261030/sources/6e6eed7b4a42ceb3895762242b87aeeb92ddd1167858e0a7688cbb7c1c1700f5_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_replan24_move_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_replan24_75k_best__demo_randomized/deterministic_ensemble_replan24_move_stapler_pad_first10_20261027/tasks/move_stapler_pad/summary.json": {
+      "sha256": "dafd7e3bbb8b1202d37e6229c496fc6ed872fc852b353553fc4ee5659fedcf04",
+      "bytes": 2186,
+      "archive": "results_20261030/sources/dafd7e3bbb8b1202d37e6229c496fc6ed872fc852b353553fc4ee5659fedcf04_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_deterministic_ensemble_replan24_move_20261027/eval_runs/qwen_flow36_direct_deterministic_ensemble_replan24_75k_best__demo_randomized/deterministic_ensemble_replan24_move_stapler_pad_first10_20261027/tasks/move_stapler_pad/meta.json": {
+      "sha256": "14af912cc426413eaf29858703f8eddd42a883fc81c061547d86fad9085e9eb7",
+      "bytes": 2986,
+      "archive": "results_20261030/sources/14af912cc426413eaf29858703f8eddd42a883fc81c061547d86fad9085e9eb7_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan4_pilot_20261027/paired_first10_audit.json": {
+      "sha256": "44197913219d1e4c3ca05769aee3245b49a0d4b17e5461ddec1e94fd845d279b",
+      "bytes": 6949,
+      "archive": "results_20261030/sources/44197913219d1e4c3ca05769aee3245b49a0d4b17e5461ddec1e94fd845d279b_paired_first10_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan4_holdout_20261027/holdout_paired_audit.json": {
+      "sha256": "d3d8c3d96adbda6867fbb0e9f5bbaf9190aa5b1771f7ce6237630f97bd74054e",
+      "bytes": 1207,
+      "archive": "results_20261030/sources/d3d8c3d96adbda6867fbb0e9f5bbaf9190aa5b1771f7ce6237630f97bd74054e_holdout_paired_audit.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/raster_v4_20261024/formal_runs/qwen_flow36_direct_75k_best__demo_randomized/formal_full50n50_raster_v4_20261024/tasks/grab_roller/summary.json": {
+      "sha256": "2d9c99d40ba9dcd5c78c91792b542144aa0bd4b0d9b30275bc3edfe509ec804f",
+      "bytes": 6934,
+      "archive": "results_20261030/sources/2d9c99d40ba9dcd5c78c91792b542144aa0bd4b0d9b30275bc3edfe509ec804f_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/raster_v4_20261024/formal_runs/qwen_flow36_direct_75k_best__demo_randomized/formal_full50n50_raster_v4_20261024/tasks/grab_roller/meta.json": {
+      "sha256": "d75013c3542897f2b3395046d2b704e3e971508a4a0e4f96361cf1b1d98d2c9a",
+      "bytes": 2658,
+      "archive": "results_20261030/sources/d75013c3542897f2b3395046d2b704e3e971508a4a0e4f96361cf1b1d98d2c9a_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan12_repeat_20261027/eval_runs/qwen_flow36_direct_replan12_repeat_75k_best__demo_randomized/replan12_repeat_grab_roller_first10_20261027/tasks/grab_roller/summary.json": {
+      "sha256": "ad2e91d03cf7bd2fd2de37344d24b963987c33965278f9c9f680ab33f9cea767",
+      "bytes": 2116,
+      "archive": "results_20261030/sources/ad2e91d03cf7bd2fd2de37344d24b963987c33965278f9c9f680ab33f9cea767_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan12_repeat_20261027/eval_runs/qwen_flow36_direct_replan12_repeat_75k_best__demo_randomized/replan12_repeat_grab_roller_first10_20261027/tasks/grab_roller/meta.json": {
+      "sha256": "e57285901b244c8f958d73d50fbb9821a28e3bd48f535b8e4f2bf1c11b1e7c53",
+      "bytes": 2858,
+      "archive": "results_20261030/sources/e57285901b244c8f958d73d50fbb9821a28e3bd48f535b8e4f2bf1c11b1e7c53_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan4_pilot_20261027/eval_runs/qwen_flow36_direct_replan4_75k_best__demo_randomized/replan4_grab_roller_first10_20261027/tasks/grab_roller/summary.json": {
+      "sha256": "1f1d8b8d79bbf240634657bbdd6cb79f8d579c13506df98cf3b63c8430ee4e13",
+      "bytes": 2125,
+      "archive": "results_20261030/sources/1f1d8b8d79bbf240634657bbdd6cb79f8d579c13506df98cf3b63c8430ee4e13_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan4_pilot_20261027/eval_runs/qwen_flow36_direct_replan4_75k_best__demo_randomized/replan4_grab_roller_first10_20261027/tasks/grab_roller/meta.json": {
+      "sha256": "a64c700bd2c887d0edab6d2f0d3adc4848c3e6b7bc58b9c7a986f590c34b64e3",
+      "bytes": 2837,
+      "archive": "results_20261030/sources/a64c700bd2c887d0edab6d2f0d3adc4848c3e6b7bc58b9c7a986f590c34b64e3_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/raster_v4_20261024/formal_runs/qwen_flow36_direct_75k_best__demo_randomized/formal_full50n50_raster_v4_20261024/tasks/beat_block_hammer/summary.json": {
+      "sha256": "9055c5241faf4c0ac76531bef5baa0b1fe2af16d247c141aab896f59ca102f3a",
+      "bytes": 6962,
+      "archive": "results_20261030/sources/9055c5241faf4c0ac76531bef5baa0b1fe2af16d247c141aab896f59ca102f3a_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/raster_v4_20261024/formal_runs/qwen_flow36_direct_75k_best__demo_randomized/formal_full50n50_raster_v4_20261024/tasks/beat_block_hammer/meta.json": {
+      "sha256": "1763e6669389bfa865b08d9aa7436f4dd4afb6434c7bb77206166db401efc08d",
+      "bytes": 2682,
+      "archive": "results_20261030/sources/1763e6669389bfa865b08d9aa7436f4dd4afb6434c7bb77206166db401efc08d_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan12_repeat_20261027/eval_runs/qwen_flow36_direct_replan12_repeat_75k_best__demo_randomized/replan12_repeat_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/summary.json": {
+      "sha256": "dec38c5cd8e0e2a44de8348c42d55f303e07a9f44162e70bdea82d3c9d52b610",
+      "bytes": 2133,
+      "archive": "results_20261030/sources/dec38c5cd8e0e2a44de8348c42d55f303e07a9f44162e70bdea82d3c9d52b610_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan12_repeat_20261027/eval_runs/qwen_flow36_direct_replan12_repeat_75k_best__demo_randomized/replan12_repeat_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/meta.json": {
+      "sha256": "410654ccd2f61e63d7f8d27b909db4d1f7f7a5c4e126640815ab314d48d0cd5c",
+      "bytes": 2888,
+      "archive": "results_20261030/sources/410654ccd2f61e63d7f8d27b909db4d1f7f7a5c4e126640815ab314d48d0cd5c_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan4_pilot_20261027/eval_runs/qwen_flow36_direct_replan4_75k_best__demo_randomized/replan4_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/summary.json": {
+      "sha256": "285315fb2ffd627dc9bfcf72a4c948cd8e3e2edc98ee1c2d7f0fa261f8da639f",
+      "bytes": 2136,
+      "archive": "results_20261030/sources/285315fb2ffd627dc9bfcf72a4c948cd8e3e2edc98ee1c2d7f0fa261f8da639f_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan4_pilot_20261027/eval_runs/qwen_flow36_direct_replan4_75k_best__demo_randomized/replan4_beat_block_hammer_first10_20261027/tasks/beat_block_hammer/meta.json": {
+      "sha256": "6dee93493d58fae26ab362845033f7e2f26ad2167b90addd24f94d4de99a8ea2",
+      "bytes": 2867,
+      "archive": "results_20261030/sources/6dee93493d58fae26ab362845033f7e2f26ad2167b90addd24f94d4de99a8ea2_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/raster_v4_20261024/formal_runs/qwen_flow36_direct_75k_best__demo_randomized/formal_full50n50_raster_v4_20261024/tasks/place_object_stand/summary.json": {
+      "sha256": "d51ca341a23fc4a349286a587ea27515de41df2376444193a2c115c494781751",
+      "bytes": 6944,
+      "archive": "results_20261030/sources/d51ca341a23fc4a349286a587ea27515de41df2376444193a2c115c494781751_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/raster_v4_20261024/formal_runs/qwen_flow36_direct_75k_best__demo_randomized/formal_full50n50_raster_v4_20261024/tasks/place_object_stand/meta.json": {
+      "sha256": "a34405b54b3033bed34a6f6878832e797ed2b151136f3ccec357ffa43d2e0b8f",
+      "bytes": 2686,
+      "archive": "results_20261030/sources/a34405b54b3033bed34a6f6878832e797ed2b151136f3ccec357ffa43d2e0b8f_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan12_repeat_20261027/eval_runs/qwen_flow36_direct_replan12_repeat_75k_best__demo_randomized/replan12_repeat_place_object_stand_first10_20261027/tasks/place_object_stand/summary.json": {
+      "sha256": "7f5da4e0f5d42dac197bcf3f391fcdba7b00c8292948cd87cf72bb99056cb1f7",
+      "bytes": 2134,
+      "archive": "results_20261030/sources/7f5da4e0f5d42dac197bcf3f391fcdba7b00c8292948cd87cf72bb99056cb1f7_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan12_repeat_20261027/eval_runs/qwen_flow36_direct_replan12_repeat_75k_best__demo_randomized/replan12_repeat_place_object_stand_first10_20261027/tasks/place_object_stand/meta.json": {
+      "sha256": "36ed34962c5d03b125cf55abd08c776621566b5e739c35665d20f7afab091b95",
+      "bytes": 2893,
+      "archive": "results_20261030/sources/36ed34962c5d03b125cf55abd08c776621566b5e739c35665d20f7afab091b95_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan4_pilot_20261027/eval_runs/qwen_flow36_direct_replan4_75k_best__demo_randomized/replan4_place_object_stand_first10_20261027/tasks/place_object_stand/summary.json": {
+      "sha256": "c2418a026f567e2aceb73df3e71c6cc24441c2192e941cf2d884e7168e7adca3",
+      "bytes": 2131,
+      "archive": "results_20261030/sources/c2418a026f567e2aceb73df3e71c6cc24441c2192e941cf2d884e7168e7adca3_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan4_pilot_20261027/eval_runs/qwen_flow36_direct_replan4_75k_best__demo_randomized/replan4_place_object_stand_first10_20261027/tasks/place_object_stand/meta.json": {
+      "sha256": "5406db023cca081bdb234a55e8b47457a27059871e20b21626e08cae8d5fd8ba",
+      "bytes": 2872,
+      "archive": "results_20261030/sources/5406db023cca081bdb234a55e8b47457a27059871e20b21626e08cae8d5fd8ba_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan4_holdout_20261027/eval_runs/qwen_flow36_direct_replan4_holdout_75k_best__demo_randomized/replan4_holdout_press_stapler_first10_20261027/tasks/press_stapler/summary.json": {
+      "sha256": "5bf7e868d4d4743bc58d874112393cd3300ce5772876e599e21cd6848dd485a2",
+      "bytes": 2134,
+      "archive": "results_20261030/sources/5bf7e868d4d4743bc58d874112393cd3300ce5772876e599e21cd6848dd485a2_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan4_holdout_20261027/eval_runs/qwen_flow36_direct_replan4_holdout_75k_best__demo_randomized/replan4_holdout_press_stapler_first10_20261027/tasks/press_stapler/meta.json": {
+      "sha256": "ccc18108447c2c542e78c396806dfccda20360f192305063532e8315d0d6e69a",
+      "bytes": 2865,
+      "archive": "results_20261030/sources/ccc18108447c2c542e78c396806dfccda20360f192305063532e8315d0d6e69a_meta.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan12_holdout_20261027/eval_runs/qwen_flow36_direct_replan12_holdout_75k_best__demo_randomized/replan12_holdout_press_stapler_first10_20261027/tasks/press_stapler/summary.json": {
+      "sha256": "f5e8b12289ff97da32914797f6541daea8d6ad73f5ef91793f4ef4e60d5b062f",
+      "bytes": 2130,
+      "archive": "results_20261030/sources/f5e8b12289ff97da32914797f6541daea8d6ad73f5ef91793f4ef4e60d5b062f_summary.json"
+    },
+    "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/qwen_replan12_holdout_20261027/eval_runs/qwen_flow36_direct_replan12_holdout_75k_best__demo_randomized/replan12_holdout_press_stapler_first10_20261027/tasks/press_stapler/meta.json": {
+      "sha256": "cb826b75001a5571ed1479f1bfd946376bb247d7483377027dbd23ddfb7772db",
+      "bytes": 2871,
+      "archive": "results_20261030/sources/cb826b75001a5571ed1479f1bfd946376bb247d7483377027dbd23ddfb7772db_meta.json"
+    }
+  },
+  "limits": [
+    "VAM2 schedules share seed 0 and earlier training history; not independent replicates or an isolated LR effect.",
+    "VAM2 LIBERO checkpoint hashes are historical postflight metadata, not revalidated checkpoint bytes; the full RoboTwin control checkpoint is revalidated.",
+    "RoboTwin selected-task diagnostics and full raster-v6 are separate protocols; their episodes are not pooled.",
+    "Four-step replanning diagnostic and deterministic-flow factorial are separate experiments."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-flow36-full75k-queued",
+  "time": "2026-10-22T02:29:58.366209+08:00",
+  "flow12": {
+    "step": 52038,
+    "total": 75000,
+    "state": "RUN_FORMAL"
+  },
+  "coverage": {
+    "qwen_direct": {
+      "completed": 31,
+      "in_progress": 1,
+      "pending": 18,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:29:00"
+    },
+    "qwen_none": {
+      "completed": 24,
+      "in_progress": 1,
+      "pending": 25,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:29:25"
+    },
+    "vam2": {
+      "completed": 17,
+      "in_progress": 2,
+      "pending": 31,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:29:42"
+    }
+  },
+  "qwen_formal": "WAIT_COVERAGE",
+  "flow12_screen": "WAIT_TRAINING",
+  "vam2_sidecar7": "RUNNING",
+  "vam2_flow36_pilot": {
+    "status": "COMPLETE",
+    "val_action_mse": 0.05498284575943318,
+    "postflight_status": "COMPLETE",
+    "query_p95_ms": 289.87629297189415
+  },
+  "vam2_flow36_full75k": {
+    "status": "WAIT_HIGHER_PRIORITY",
+    "queue_pid": 2780263,
+    "queue_pid_live": true,
+    "preflight": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_full75k_20261022/queue/preflight.json",
+    "physical_gpu": 7,
+    "steps": 75000,
+    "training_started": false
+  },
+  "note": "Full75k VAM2 Flow36 config is frozen but trainer waits for Qwen formal, Flow12 screen, VAM2 coverage and GPU7 availability."
+}

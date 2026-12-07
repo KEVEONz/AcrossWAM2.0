@@ -1,0 +1,49 @@
+{
+  "bibliography_generated": true,
+  "bibtex_engine": "BibTeX 0.99d (TeX Live 2022/dev/Debian)",
+  "build_script": "/data/models/AcrossWAM2.0/experiments/run_scripts/build_acrosswam2_v1_pdf.sh",
+  "build_script_sha256": "eacbf8415a4d2cb88ccdfb42573e3b96369800481b5fabc4b0478014b6174f64",
+  "build_sequence": [
+    "pdflatex",
+    "bibtex",
+    "pdflatex",
+    "pdflatex"
+  ],
+  "byte_identical_rebuilds_in_separate_directories": true,
+  "date": "2026-10-22",
+  "fatal_errors": 0,
+  "force_source_date": true,
+  "latex_engine": "pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)",
+  "limits": [
+    "researcher/coauthor review not performed",
+    "paired full RoboTwin, full-loop efficiency, and matched WAM1 evidence remain open"
+  ],
+  "numerical_claim_audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/acrosswam2_paper_claim_audit_l1_alignment_20261022.json",
+  "overfull_boxes": 0,
+  "page_size": "US Letter",
+  "pages": 10,
+  "pdf": "/data/models/AcrossWAM2.0/docs/manuscripts/builds/20261022/acrosswam2_v1.pdf",
+  "pdf_sha256": "1fd6a343a01cbda62370fc04190ee48043a96040ab4deea51deb336f45579780",
+  "remaining_layout_warnings": [
+    "underfull boxes",
+    "microtype eqnum patch unavailable"
+  ],
+  "rendered_contact_sheet": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/paper_build_l1_alignment_a_20261022/qa_contact.jpg",
+  "schema": "acrosswam2-paper-pdf-build/1",
+  "source_date_epoch": 1792598400,
+  "source_sha256": {
+    "docs/manuscripts/figures/acrosswam2_architecture_v1.png": "97be19d6b9d63de778de0169d0ddaf2af7b7bf6338576a364e97ae9dd3bc67c6",
+    "docs/manuscripts/figures/libero10_multiseed_v1.png": "67cbbd5f150951822f8d448a635d5617870ba743c6e146c730b036c34f1e8b53",
+    "docs/reports/frozen_indices/libero10_multiseed_main_tables.tex": "f91aad9734fc0760943907f8bfba6f2b78cd6d47d73f41bd79fe5d302a24aeaf",
+    "docs/reports/frozen_indices/libero10_per_task_multiseed.tex": "4d94895aea28338b9f21e88d5083b370beb3749143ec209a8e7f35c28cd15f94",
+    "iclr2027/acrosswam2_v1.tex": "19c1289d6afb958bc2935f06720d12d2300add1807da5b64b98a1960d7398df1",
+    "iclr2027/iclr2027_conference.bib": "482d85447b2a6d07a76fc61a0fdf561d5ec72f21d0ff9113d434e844cb2b6e54",
+    "iclr2027/iclr2027_conference.bst": "2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5",
+    "iclr2027/iclr2027_conference.sty": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6",
+    "iclr2027/math_commands.tex": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9"
+  },
+  "static_audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/acrosswam2_paper_v1_static_audit_l1_alignment_20261022.json",
+  "status": "PDF_BUILT_SOURCE_QA_PASS",
+  "undefined_citations_or_references": 0,
+  "visual_check": "All 10 refreshed pages inspected as a rendered contact sheet; added same-head comparison on page 7 remains visible with no clipping."
+}

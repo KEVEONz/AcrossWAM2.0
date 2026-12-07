@@ -1,0 +1,101 @@
+{
+  "task_name": "place_object_stand",
+  "task_config": "demo_randomized",
+  "n_episodes": 10,
+  "num_slots": 1,
+  "successes": 6,
+  "success_rate": 0.6,
+  "elapsed_sec": 1207.0626142024994,
+  "skip_get_obs_within_replan": true,
+  "model_queries": 638,
+  "cached_action_hits": 1904,
+  "obs_fetch_count": 638,
+  "obs_skip_count": 1904,
+  "obs_wait_sec": 392.616307253018,
+  "infer_wait_sec": 78.12568172439933,
+  "phase_seconds": {
+    "seeking": 61.194766007363796,
+    "starting": 3.9232777543365955,
+    "waiting_obs": 392.60326960776,
+    "running": 670.7129189223051
+  },
+  "phase_seconds_scope": "current attempt only; legacy episodes and interrupted attempts may lack phase timing",
+  "paired_seed_manifest_sha256": "715ec352664e186958d1faa9be91bee1de07ede2f26a355d8633b94ece3c436b",
+  "recovery": {
+    "preserved_episodes": 0,
+    "interrupted_seed": null,
+    "legacy_perf_incomplete": false
+  },
+  "episodes": [
+    {
+      "slot_id": 0,
+      "episode_id": 0,
+      "seed": 100001,
+      "success": true,
+      "steps": 158
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 1,
+      "seed": 100002,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 2,
+      "seed": 100003,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 3,
+      "seed": 100004,
+      "success": true,
+      "steps": 244
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 4,
+      "seed": 100005,
+      "success": true,
+      "steps": 125
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 5,
+      "seed": 100006,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 6,
+      "seed": 100007,
+      "success": true,
+      "steps": 114
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 7,
+      "seed": 100008,
+      "success": false,
+      "steps": 400
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 8,
+      "seed": 100009,
+      "success": true,
+      "steps": 147
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 9,
+      "seed": 100010,
+      "success": true,
+      "steps": 154
+    }
+  ]
+}

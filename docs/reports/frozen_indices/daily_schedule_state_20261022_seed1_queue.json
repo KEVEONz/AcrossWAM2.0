@@ -1,0 +1,69 @@
+{
+  "updated_at": "2026-10-22T00:13:53.813681+08:00",
+  "prior_snapshot": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/daily_schedule_state_20261022.json",
+  "qwen_five_arm_queue": {
+    "arm": "flow_h12_none",
+    "run": "/data/models/AcrossWAM2.0/results/acrosswam2_robotwin/study_20261012/formal_study_flow_h12_none_20261012_s0+robotwin_study_flow_h12_none_budget75k_s0",
+    "status": "RUN_FORMAL",
+    "steps": 75000,
+    "time": "2026-10-21T06:20:49.855971+08:00"
+  },
+  "seed1_pair_queue": {
+    "state_source": "/data/vam2_backbone_swap_20261018/logs/flow36_seed1_pair_20261022/state.json",
+    "state_at_snapshot": {
+      "observed_status": "RUN_FORMAL",
+      "status": "WAIT_SEED0_QUEUE",
+      "time": "2026-10-22T00:13:17.784589+08:00"
+    },
+    "manifest": "/data/vam2_backbone_swap_20261018/experiments/manifests/flow36_seed1_pair_20261022.json",
+    "manifest_sha256": "3f1703f665cf38b62558fcde3f9d5d5c9bfa20022310a7ea00f04ffbd08442f8",
+    "launcher_pid": 2578294,
+    "arm_order": [
+      "flow_h36_none",
+      "flow_h36_direct"
+    ],
+    "seed": 1,
+    "planned_steps_per_arm": 75000,
+    "gpu_ids": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "effective_batch": 96,
+    "target_root": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/flow36_seed1_pair_20261022"
+  },
+  "eval_schedulers": {
+    "vam2_10x2": {
+      "source": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_vam2_full75k_screen_20261021/vam2_multiview_full75k_s0_best__demo_randomized/screen_sys10x2_20261021/.task_scheduler.json",
+      "completed_tasks": 2,
+      "failed_tasks": 0,
+      "in_progress_tasks": [
+        "move_can_pot"
+      ],
+      "pending_tasks": 7,
+      "last_update": "2026-10-22T00:13:27"
+    },
+    "qwen_flow36_direct_50x2": {
+      "source": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_direct_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json",
+      "completed_tasks": 2,
+      "failed_tasks": 0,
+      "in_progress_tasks": [
+        "blocks_ranking_rgb"
+      ],
+      "pending_tasks": 47,
+      "last_update": "2026-10-22T00:13:45"
+    },
+    "qwen_flow36_none_50x2": {
+      "source": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/robotwin_qwen_flow36_full50x2_20261022/qwen_flow36_none_75k_best__demo_randomized/coverage_full50x2_20261022/.task_scheduler.json",
+      "completed_tasks": 2,
+      "failed_tasks": 0,
+      "in_progress_tasks": [
+        "blocks_ranking_rgb"
+      ],
+      "pending_tasks": 47,
+      "last_update": "2026-10-22T00:13:24"
+    }
+  },
+  "result_boundary": "Queue waiting is not training completion. MSE measures held-out open-loop action error; closed-loop success must be measured independently. 50x2 screens are not 50x50 formal results."
+}

@@ -1,0 +1,141 @@
+{
+  "run_id": "libero10_vam2_multiview_pad_qwen_head_init_100000_lowlr_s0_20261027",
+  "run_root_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/runs",
+  "seed": 0,
+  "trackers": [],
+  "wandb_entity": null,
+  "wandb_project": "AcrossWAM2",
+  "is_debug": false,
+  "framework": {
+    "name": "AcrossWAM2",
+    "acrosswam2": {
+      "experiment_id": "LIBERO10-VAM2-MULTIVIEW-PAD-QWEN-HEAD-INIT-100000-LOWLR-S0",
+      "comparison_group": "libero10_vam2_qwen_head_init_20261026",
+      "formal_run": false,
+      "deployment_parameter_budget": 12000000000,
+      "dataset_manifest": "manifests/libero_task_stratified_seed2026.json",
+      "vlm": {
+        "family": "vam2_multiview",
+        "model_path": "/data/models/vam2-data-2/training_runs/vam2_robotwin_conditioned_prompt_aligned_20261015/checkpoints/step-00010000",
+        "freeze_vision": true,
+        "freeze_text": true,
+        "gradient_checkpointing": false
+      },
+      "context": {
+        "dim": 512,
+        "num_tokens": 64,
+        "num_layers": 2,
+        "num_heads": 8,
+        "dropout": 0.0,
+        "num_language_tokens": 8
+      },
+      "world": {
+        "mode": "none",
+        "depth": 4,
+        "num_heads": 8,
+        "ffn_ratio": 4.0,
+        "num_tokens": 64,
+        "target_times_s": [
+          0.2,
+          0.4
+        ],
+        "gate_init": -4.0
+      },
+      "target": {
+        "encoder_name": "openclip_convnext_large_d_320",
+        "checkpoint": "/data/models/AcrossWAM2.0/CLIP-convnext_large_d_320.laion2B-s29B-b131K-ft-soup/open_clip_pytorch_model.bin",
+        "encoder_dim": 1536,
+        "num_slots": 64,
+        "max_time_error_s": 0.026
+      },
+      "action": {
+        "kind": "l1",
+        "action_dim": 32,
+        "state_dim": 32,
+        "horizon": 50,
+        "hidden_dim": 512,
+        "depth": 4,
+        "num_heads": 8,
+        "flow_steps": 4,
+        "language_fusion": "none"
+      },
+      "loss": {
+        "future_weight": 0.0,
+        "anchor_weight": 0.0,
+        "teacher_weight": 0.0,
+        "gate_weight": 0.0,
+        "future_kind": "mse_cosine",
+        "language_rank_weight": 0.0,
+        "language_rank_margin": 0.0
+      },
+      "vam2": {
+        "enabled": false,
+        "mode": "disabled",
+        "schema_version": "across-vam/2.0"
+      }
+    }
+  },
+  "datasets": {
+    "vla_data": {
+      "data_root_dir": "/data/models/AcrossWAM2.0/dataset",
+      "data_mix": "libero",
+      "image_resolution": 256,
+      "per_device_batch_size": 2,
+      "val_tail_ratio": 0.01,
+      "val_split_strategy": "task_stratified",
+      "val_split_seed": 2026,
+      "train_split_all": false,
+      "video_backend": "pyav",
+      "num_frames": 3,
+      "sec_chunk": 0.4,
+      "lang_dropout_prob": 0.1,
+      "uncond_instruction": "Perform the default behavior.",
+      "enable_primary_video_aug": false,
+      "enable_primary_random_resized_crop": false,
+      "enable_video_frame_cache": false,
+      "num_workers": 2,
+      "val_num_workers": 1,
+      "persistent_workers": false,
+      "drop_last": true,
+      "policy_views": "all"
+    }
+  },
+  "trainer": {
+    "max_train_steps": 100000,
+    "num_warmup_steps": 150,
+    "save_interval": 5000,
+    "eval_interval": 2500,
+    "eval_batches": 20,
+    "selection_metric": "val/action_mse",
+    "selection_mode": "min",
+    "selection_min_delta": 0.0,
+    "resume_from_checkpoint": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/runs/qwen_head_init_20000_20261026+libero10_vam2_multiview_pad_qwen_head_init_20000_s0_20261026/checkpoints/steps_20000",
+    "learning_rate": {
+      "base": 1e-05
+    },
+    "lr_scheduler_type": "cosine_with_min_lr",
+    "scheduler_specific_kwargs": {
+      "min_lr": 5e-07
+    },
+    "freeze": {
+      "vlm_mode": "adapter-only"
+    },
+    "logging_frequency": 50,
+    "gradient_clipping": 1.0,
+    "gradient_accumulation_steps": 2,
+    "ddp_find_unused_parameters": false,
+    "optimizer": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "weight_decay": 1e-08
+    },
+    "pretrained_checkpoint": null,
+    "load_pretrained_policy_flow": true,
+    "use_pretrained_dataset_statistics": false
+  },
+  "output_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/runs/1027_001919+libero10_vam2_multiview_pad_qwen_head_init_100000_lowlr_s0_20261027",
+  "log_dir": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/libero_vam2_20261026/runs/1027_001919+libero10_vam2_multiview_pad_qwen_head_init_100000_lowlr_s0_20261027/logs"
+}

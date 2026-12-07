@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import multiprocessing as mp
 from multiprocessing.connection import wait as mp_wait
@@ -110,6 +111,52 @@ def build_save_dir(usr_args: dict[str, Any], current_time: str) -> Path:
     return eval_root / run_group / run_tag / "tasks" / task_name
 
 
+def load_paired_seed_schedule(task_name: str, test_num: int) -> tuple[list[int] | None, str | None]:
+    """Load a frozen direct-arm seed schedule for exact paired policy rollouts.
+
+    The expert feasibility probe still runs for every seed. An intermittent
+    rejection retries the same seed; it never silently substitutes another.
+    """
+    raw_path = os.getenv("ROBOTWIN_PAIRED_SEED_MANIFEST", "").strip()
+    if not raw_path:
+        return None, None
+    path = Path(raw_path).expanduser().resolve()
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    recorded = payload.pop("manifest_sha256", None)
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+    if not isinstance(recorded, str) or hashlib.sha256(encoded).hexdigest() != recorded:
+        raise ValueError("Paired seed manifest checksum mismatch")
+    if payload.get("schema") != "robotwin-paired-accepted-seeds/1":
+        raise ValueError("Unsupported paired seed manifest schema")
+    if payload.get("episodes_per_task") != test_num:
+        raise ValueError("Paired seed manifest episode count differs from this run")
+    rows = payload.get("tasks", {}).get(task_name)
+    if (not isinstance(rows, list) or len(rows) != test_num
+            or any(type(seed) is not int or seed < 100000 for seed in rows)
+            or len(set(rows)) != test_num):
+        raise ValueError(f"Invalid paired seed schedule for {task_name}")
+    return rows, recorded
+
+
+def paired_seed_candidate(
+    seeds: list[int], completed: int, outstanding: int,
+    retry_seed: int | None, attempts: dict[int, int], max_attempts: int,
+) -> int:
+    index = completed + outstanding
+    if index >= len(seeds):
+        raise EvaluationInfrastructureError("Paired seed schedule exhausted early")
+    candidate = seeds[index]
+    if retry_seed is not None and int(retry_seed) != candidate:
+        raise EvaluationInfrastructureError("Recovery seed differs from paired schedule")
+    attempts[candidate] = attempts.get(candidate, 0) + 1
+    if attempts[candidate] > max_attempts:
+        raise EvaluationInfrastructureError(
+            f"Paired seed {candidate} rejected after {max_attempts} expert/setup attempts; "
+            "refusing to substitute a seed"
+        )
+    return candidate
+
+
 def write_eval_meta(save_dir: Path, usr_args: dict[str, Any], current_time: str, num_slots: int) -> None:
     meta = {
         "timestamp": current_time,
@@ -123,6 +170,8 @@ def write_eval_meta(save_dir: Path, usr_args: dict[str, Any], current_time: str,
         "instruction_type": usr_args.get("instruction_type"),
         "instruction_override": os.environ.get("ROBOTWIN_INSTRUCTION_OVERRIDE", "") or None,
         "instruction_pool_json": os.environ.get("ROBOTWIN_INSTRUCTION_POOL_JSON", "") or None,
+        "paired_seed_manifest_sha256": usr_args.get("paired_seed_manifest_sha256"),
+        "flow_sampling": "episode_seed_query_index_v1" if os.getenv("ROBOTWIN_DETERMINISTIC_FLOW_SAMPLING", "0") == "1" else "legacy_stream",
         "seed": usr_args.get("seed"),
         "policy_ckpt_path": usr_args.get("policy_ckpt_path"),
         "host": usr_args.get("host"),
@@ -304,9 +353,19 @@ def _select_instruction(
                 )
         return template
 
+    import random
+
     from generate_episode_instructions import generate_episode_descriptions  # type: ignore
 
-    descriptions = generate_episode_descriptions(task_name, [episode_info], 1)
+    # RoboTwin shuffles templates and samples object descriptions with the
+    # module-global Python RNG. Bind that work to the accepted episode seed,
+    # then restore the worker's RNG state for unrelated simulator operations.
+    rng_state = random.getstate()
+    try:
+        random.seed(int(seed))
+        descriptions = generate_episode_descriptions(task_name, [episode_info], 1)
+    finally:
+        random.setstate(rng_state)
     if not descriptions:
         return ""
     instruction_pool = descriptions[0].get(str(instruction_type), [])
@@ -702,6 +761,21 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
     slot_processes: list[mp.Process] = []
     try:
         task_args, video_size = prepare_task_args(usr_args, save_dir=save_dir, robotwin_path=robotwin_path)
+        paired_seeds, paired_manifest_sha = load_paired_seed_schedule(
+            str(usr_args["task_name"]), test_num,
+        )
+        if paired_seeds is not None:
+            if num_slots != 1:
+                raise ValueError("Paired seed replay requires exactly one evaluation slot")
+            old_meta_path = save_dir / "meta.json"
+            if old_meta_path.is_file() and any(
+                (save_dir / name).is_file()
+                for name in ("recovery_state.json", "partial_episodes.json", "summary.json")
+            ):
+                old_meta = json.loads(old_meta_path.read_text(encoding="utf-8"))
+                if old_meta.get("paired_seed_manifest_sha256") != paired_manifest_sha:
+                    raise ValueError("Paired seed manifest changed across an episode resume")
+            usr_args["paired_seed_manifest_sha256"] = paired_manifest_sha
         model = get_model(usr_args)
         usr_args["resolved_robotwin_mode"] = getattr(model, "robotwin_mode", None)
         usr_args["resolved_env_action_type"] = getattr(model, "env_action_type", None)
@@ -713,6 +787,13 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
             save_dir, usr_args, num_slots=num_slots, test_num=test_num,
             enabled=normalize_bool_env(os.getenv("ROBOTWIN_RESUME_EPISODES"), default=num_slots == 1),
         )
+        if paired_seeds is not None:
+            observed = [int(row["seed"]) for row in resume.episodes]
+            if observed != paired_seeds[:len(observed)]:
+                raise ValueError("Completed episode seeds differ from the frozen paired prefix")
+            if (resume.retry_seed is not None and len(observed) < test_num
+                    and int(resume.retry_seed) != paired_seeds[len(observed)]):
+                raise ValueError("Interrupted episode seed differs from the frozen paired schedule")
         write_eval_meta(save_dir, usr_args, current_time, num_slots)
         _print_task_config(task_args)
         print(f"skip_get_obs_within_replan: {skip_get_obs_within_replan}")
@@ -751,6 +832,10 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
         pending_observation_requests: dict[int, ObservationRequest] = {}
         episode_records: list[dict[str, Any]] = list(resume.episodes)
         invalid_seed_counts: dict[int, int] = {slot_id: 0 for slot_id in range(num_slots)}
+        forced_seed_attempts: dict[int, int] = {}
+        forced_seed_max_attempts = int(os.getenv("ROBOTWIN_PAIRED_SEED_MAX_ATTEMPTS", "8"))
+        if paired_seeds is not None and forced_seed_max_attempts < 1:
+            raise ValueError("ROBOTWIN_PAIRED_SEED_MAX_ATTEMPTS must be positive")
         start_time = time.time() - resume.elapsed_sec
         perf_counters = {
             "model_queries": 0,
@@ -809,9 +894,16 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
 
         def issue_try_seed(slot_id: int) -> None:
             nonlocal next_seed, retry_seed
-            candidate_seed = next_seed if retry_seed is None else retry_seed
-            if retry_seed is None:
-                next_seed += 1
+            if paired_seeds is None:
+                candidate_seed = next_seed if retry_seed is None else retry_seed
+                if retry_seed is None:
+                    next_seed += 1
+            else:
+                candidate_seed = paired_seed_candidate(
+                    paired_seeds, completed_episodes, outstanding_episodes,
+                    retry_seed, forced_seed_attempts, forced_seed_max_attempts,
+                )
+                next_seed = max(next_seed, candidate_seed + 1)
             retry_seed = None
             slot_state[slot_id] = {"mode": "seeking", "episode_id": None, "seed": candidate_seed}
             command = {"cmd": "try_seed", "seed": candidate_seed}
@@ -880,7 +972,7 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
                     outstanding_episodes += 1
                     journal.slots[str(slot_id)].update(accepted=True, episode_id=episode_id)
                     journal.stage(slot_id, "policy_reset", journal_state())
-                    model.reset(slot_id=slot_id)
+                    model.reset(slot_id=slot_id, episode_seed=int(message["seed"]))
                     send_slot_command(slot_id, {"cmd": "accept_candidate", "episode_id": episode_id})
                     slot_state[slot_id] = {
                         "mode": "starting",
@@ -896,7 +988,8 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
                     slot_state[slot_id] = {"mode": "seeking", "episode_id": None, "seed": None}
                     print(
                         f"[slot={slot_id}] seed={message['seed']} rejected during episode setup; "
-                        "retrying with a new seed"
+                        + ("retrying the same paired seed" if paired_seeds is not None
+                         else "retrying with a new seed")
                     )
                     if message.get("error"):
                         print(str(message["error"]).rstrip())
@@ -1081,6 +1174,8 @@ def run_batched_eval(usr_args: dict[str, Any]) -> int:
             "infer_wait_sec": float(perf_counters["infer_wait_sec"]),
             "phase_seconds": journal.phase_seconds,
             "phase_seconds_scope": "current attempt only; legacy episodes and interrupted attempts may lack phase timing",
+            "paired_seed_manifest_sha256": paired_manifest_sha,
+            "flow_sampling": "episode_seed_query_index_v1" if os.getenv("ROBOTWIN_DETERMINISTIC_FLOW_SAMPLING", "0") == "1" else "legacy_stream",
             "recovery": {"preserved_episodes": len(resume.episodes), "interrupted_seed": resume.retry_seed, "legacy_perf_incomplete": resume.legacy_import},
             "episodes": sorted(episode_records, key=lambda item: int(item["episode_id"])),
         }

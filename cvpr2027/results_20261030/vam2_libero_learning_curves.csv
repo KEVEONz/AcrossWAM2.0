@@ -1,0 +1,9 @@
+route,base_learning_rate,resume_step,step,successes,episodes
+higher_rate_restart,0.0001,17500,30000,0,100
+higher_rate_restart,0.0001,17500,50000,0,100
+higher_rate_restart,0.0001,17500,75000,9,100
+higher_rate_restart,0.0001,17500,100000,5,100
+lower_rate_continuation,1e-05,20000,30000,0,100
+lower_rate_continuation,1e-05,20000,50000,1,100
+lower_rate_continuation,1e-05,20000,75000,8,100
+lower_rate_continuation,1e-05,20000,100000,10,100

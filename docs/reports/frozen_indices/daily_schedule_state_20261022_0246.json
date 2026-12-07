@@ -1,0 +1,47 @@
+{
+  "schema": "acrosswam2-daily-state/20261022-coverage-prefix-audit",
+  "time": "2026-10-22T02:46:51.034824+08:00",
+  "flow12": {
+    "step": 52788,
+    "total": 75000,
+    "log_age_s": 0.1,
+    "best_step": 52000,
+    "best_val_action_mse": 0.00249629423152429,
+    "screen_queue_status": "WAIT_TRAINING"
+  },
+  "coverage": {
+    "qwen_direct": {
+      "completed": 34,
+      "in_progress": 1,
+      "pending": 15,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:46:01"
+    },
+    "qwen_none": {
+      "completed": 27,
+      "in_progress": 1,
+      "pending": 22,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:46:48"
+    },
+    "vam2_l1": {
+      "completed": 20,
+      "in_progress": 2,
+      "pending": 28,
+      "failed": 0,
+      "updated_at": "2026-10-22T02:46:17"
+    }
+  },
+  "qwen_formal": "WAIT_COVERAGE",
+  "vam2_flow36_full75k": {
+    "status": "WAIT_HIGHER_PRIORITY",
+    "trainer_started": false
+  },
+  "controller_live": {
+    "qwen_formal": true,
+    "vam2_flow36_queue": true,
+    "vam2_gpu7_sidecar": true
+  },
+  "coverage_prefix_outcome_audit": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/robotwin_coverage_prefix_outcomes_20261022_0245.json",
+  "interpretation": "Coverage prefix and selected10 seed disagreement are descriptive; registered Qwen paired 50x50 is not complete."
+}

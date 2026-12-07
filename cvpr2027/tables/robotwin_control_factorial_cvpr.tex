@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Completed RoboTwin control diagnostic, successes/10 accepted seeds per task. One Qwen Direct checkpoint is shared by all arms; flow noise is seeded by episode and query. Columns cross replanning interval (12/24 steps) with action ensembling (off/on). These selected tasks use an earlier evaluator, separate from the completed full default-raster benchmark.}
+\label{tab:robotwin_controls}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Task & 12/off & 12/on & 24/off & 24/on \\
+\midrule
+\texttt{beat\_block\_hammer} & 4 & 8 & 8 & 9 \\
+\texttt{press\_stapler} & 3 & 5 & 7 & 7 \\
+\texttt{move\_stapler\_pad} & 4 & 4 & 3 & 0 \\
+\midrule
+Total (out of 30) & 11 & 17 & 18 & 16 \\
+\bottomrule
+\end{tabular}
+\end{table}

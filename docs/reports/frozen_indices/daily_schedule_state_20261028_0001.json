@@ -1,0 +1,117 @@
+{
+  "schema": "acrosswam2-daily-schedule-state/1",
+  "captured_at_cst": "2026-10-28T00:02:02.704409+08:00",
+  "sources": {
+    "formal_progress": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_deterministic_formal_v5_20261027/formal_progress.json",
+      "sha256": "8c0071a5915d0e6b51e5b4c2e7108077cf923b7f470ad0c43101f61f5f4a613e",
+      "state": {
+        "status": "RUNNING",
+        "updated_at_utc": "2026-10-27T15:58:50.262527+00:00",
+        "arms": {
+          "baseline12": {
+            "tasks_complete": 2,
+            "episodes_complete": 151,
+            "successes_complete": 81
+          },
+          "ensemble12": {
+            "tasks_complete": 2,
+            "episodes_complete": 124,
+            "successes_complete": 100
+          },
+          "replan24": {
+            "tasks_complete": 2,
+            "episodes_complete": 122,
+            "successes_complete": 103
+          }
+        },
+        "audits": {
+          "audit_qwen_deterministic_formal50x50_20261027.py": "PENDING",
+          "audit_qwen_deterministic_candidate_replan24_20261027.py": "PENDING"
+        },
+        "failed_tasks": {
+          "baseline12": [],
+          "ensemble12": [],
+          "replan24": []
+        },
+        "scope": "50 tasks × 50 independently accepted episodes per arm"
+      }
+    },
+    "seed1_training": {
+      "path": "/data/vam2_backbone_swap_20261018/logs/flow36_seed1_pair_20261022/state.json",
+      "sha256": "dcd04fce5df4a050672aa3fb213c4b44e5f02b9ec78feb6a4dfa99e8d099b520",
+      "state": {
+        "status": "COMPLETE",
+        "time": "2026-10-26T07:23:58.215452+08:00"
+      }
+    },
+    "seed1_paired_evaluation": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_seed1_detflow_formal_20261027/queue/state.json",
+      "sha256": "2eafe73ed1164337e1e03f5f77e715157f65845f7f000911c7096ebd0aad0567",
+      "state": {
+        "status": "WAIT_TRAINING_AND_REFERENCE",
+        "updated_at_utc": "2026-10-27T16:01:40.558714+00:00",
+        "training": "COMPLETE",
+        "reference": "RUNNING"
+      }
+    },
+    "seed2_training": {
+      "path": "/data/vam2_backbone_swap_20261018/logs/flow36_seed2_pair_20261022/state.json",
+      "sha256": "3596116f8487a17c8794a2bdcec615cb0b62b3f70a33ea4feaf80a5c1cb2802d",
+      "state": {
+        "arm_episodes": {
+          "baseline12": 151,
+          "ensemble12": 124,
+          "replan24": 122
+        },
+        "status": "WAIT_FORMAL_V5",
+        "time": "2026-10-28T00:01:39.277348+08:00"
+      }
+    },
+    "seed2_paired_evaluation": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/eval_runs/qwen_seed2_detflow_formal_20261027/queue/state.json",
+      "sha256": "e4f12d8b684c2fc4d0989a0e571603a7d48920a013c07d54d5c3ef19199fe6cf",
+      "state": {
+        "status": "WAIT_TRAINING_AND_REFERENCE",
+        "updated_at_utc": "2026-10-27T16:01:10.258011+00:00",
+        "training": "WAIT_FORMAL_V5",
+        "reference": "RUNNING"
+      }
+    },
+    "vam2_idle_wait_retry": {
+      "path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/diagnostics/vam2_flow36_seed1_early_trace_retry1_20261027/queue/state.json",
+      "sha256": "c1d72fc30419517100040790c147059574d323407139d0b95dd683252e3c6e79",
+      "state": {
+        "controller_pid": 1208535,
+        "first": {
+          "0": {
+            "free_mib": 29132,
+            "used_mib": 11310,
+            "util_pct": 55
+          },
+          "4": {
+            "free_mib": 30010,
+            "used_mib": 10432,
+            "util_pct": 49
+          },
+          "6": {
+            "free_mib": 38519,
+            "used_mib": 1923,
+            "util_pct": 27
+          },
+          "7": {
+            "free_mib": 30280,
+            "used_mib": 10162,
+            "util_pct": 48
+          }
+        },
+        "reason": "requires_120_seconds_continuous_exclusive_idle",
+        "second": null,
+        "status": "WAIT_IDLE_GPU",
+        "updated_at_utc": "2026-10-27T16:01:50.402276+00:00"
+      }
+    }
+  },
+  "resource_plan": "Seed-1 paired formal evaluation uses GPUs 0/4 and 6/7; seed-2 frozen training uses GPUs 1/2/3/5. Both wait for all current formal-v5 arms to pass audit, and each checks idle GPUs and disk before starting.",
+  "inference_boundary": "No new 50x50 formal result or seed-1/seed-2 paired success rate yet."
+}

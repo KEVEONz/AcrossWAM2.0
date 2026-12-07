@@ -1,0 +1,56 @@
+{
+  "schema": "robotwin-instruction-seed-reproduction/1",
+  "status": "BUG_REPRODUCED",
+  "time": "2026-10-22T02:50:20.014556+08:00",
+  "accepted_episode_seed": 100000,
+  "task": "grab_roller",
+  "distinct_instructions": 10,
+  "rows": [
+    {
+      "external_python_rng_seed": 0,
+      "instruction": "Secure the palm-length roller using your arms."
+    },
+    {
+      "external_python_rng_seed": 1,
+      "instruction": "Grab the roller with smooth and shiny texture directly from the table."
+    },
+    {
+      "external_python_rng_seed": 2,
+      "instruction": "Reach for the cylindrical roller with tapered ends and hold it firmly"
+    },
+    {
+      "external_python_rng_seed": 3,
+      "instruction": "Lift the medium roller with narrower tips from its place on the table"
+    },
+    {
+      "external_python_rng_seed": 4,
+      "instruction": "Take hold of the wood roller with arms."
+    },
+    {
+      "external_python_rng_seed": 5,
+      "instruction": "Take hold of the wooden rolling tool with both arms."
+    },
+    {
+      "external_python_rng_seed": 6,
+      "instruction": "Grasp the solid wood roller on the table."
+    },
+    {
+      "external_python_rng_seed": 7,
+      "instruction": "Reach for the wooden rolling tool and hold it firmly"
+    },
+    {
+      "external_python_rng_seed": 8,
+      "instruction": "Secure the roller with smooth and shiny texture using your arms."
+    },
+    {
+      "external_python_rng_seed": 9,
+      "instruction": "Bring both arms to grab the roller with smooth and shiny texture."
+    }
+  ],
+  "source_sha256": {
+    "/data/models/AcrossWAM2.0/examples/Robotwin/eval_files/robotwin_batch_bridge.py": "11454278a50a21ff1ead24af422a64b7c02471dc3998cf9fea5668c863c87960",
+    "/data/models/robotwin/RoboTwin_protocol/description/utils/generate_episode_instructions.py": "ef428fa9066c3025d41e2fabcbf894d1d4313bd12bee0a300d19d3d7d1158f24",
+    "/data/models/robotwin/RoboTwin_protocol/description/task_instruction/grab_roller.json": "8913870868d6a7549e80241272e840279157fb421fca0de25f2754be29552d73"
+  },
+  "note": "Before fix, same task/episode seed selected different instructions as global Python random state changed; no robot rollout inference is made from this CPU reproduction."
+}

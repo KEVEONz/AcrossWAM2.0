@@ -148,13 +148,17 @@ def build_robotwin_example(
 @dataclass
 class _SlotState:
     task_description: str | None = None
+    episode_seed: int | None = None
+    query_count: int = 0
     raw_actions: Optional[np.ndarray] = None
     action_cursor: int = 0
     executed_steps: int = 0
     action_ensemble_history: list[dict[str, Any]] = field(default_factory=list)
 
-    def reset(self, task_description: str | None = None) -> None:
+    def reset(self, task_description: str | None = None, episode_seed: int | None = None) -> None:
         self.task_description = task_description
+        self.episode_seed = episode_seed
+        self.query_count = 0
         self.raw_actions = None
         self.action_cursor = 0
         self.executed_steps = 0
@@ -232,6 +236,9 @@ class ModelClient:
         if self.action_ensemble and self.replan_steps is None:
             raise ValueError("`action_ensemble` requires a positive `replan_steps` value.")
         self.action_reorder = self._resolve_action_reorder(action_reorder, action_dim=self.action_dim)
+        self.deterministic_flow_sampling = os.getenv("ROBOTWIN_DETERMINISTIC_FLOW_SAMPLING", "0") == "1"
+        if self.deterministic_flow_sampling and self.framework_name.lower() != "acrosswam2":
+            raise ValueError("deterministic flow sampling requires AcrossWAM2")
         self.embodiment_id = int(self._DEFAULT_EMBODIMENT_ID)
         self.client = WebsocketClientPolicy(host, port)
         self._validate_server_metadata()
@@ -250,6 +257,7 @@ class ModelClient:
             f"action_ensemble: {self.action_ensemble}, "
             f"action_ensemble_alpha: {self.action_ensemble_alpha}, "
             f"action_reorder: {self.action_reorder}, "
+            f"deterministic_flow_sampling: {self.deterministic_flow_sampling}, "
             f"embodiment_id: {self.embodiment_id}, "
             f"env_action_type: {self.env_action_type}, "
             f"state_gripper_indices: {self.state_gripper_indices}, "
@@ -262,8 +270,10 @@ class ModelClient:
     def close(self) -> None:
         self.client.close()
 
-    def reset(self, task_description: str = "", slot_id: int = 0) -> None:
-        self._get_slot_state(slot_id).reset(task_description=task_description)
+    def reset(self, task_description: str = "", slot_id: int = 0, episode_seed: int | None = None) -> None:
+        if self.deterministic_flow_sampling and episode_seed is None:
+            raise ValueError("deterministic flow sampling requires an episode seed")
+        self._get_slot_state(slot_id).reset(task_description=task_description, episode_seed=episode_seed)
 
     def reset_slots(self, slot_ids: Optional[Iterable[int]] = None) -> None:
         if slot_ids is None:
@@ -277,7 +287,7 @@ class ModelClient:
         if task_description is not None:
             resolved_task = str(task_description)
             if resolved_task != slot_state.task_description:
-                slot_state.reset(task_description=resolved_task)
+                slot_state.reset(task_description=resolved_task, episode_seed=slot_state.episode_seed)
         return slot_state.needs_query()
 
     def step_cached(self, slot_id: int = 0, task_description: Optional[str] = None) -> np.ndarray:
@@ -322,14 +332,24 @@ class ModelClient:
             prepared_examples.append(prepared)
             task_description = str(prepared["lang"])
             if task_description != slot_state.task_description:
-                slot_state.reset(task_description=task_description)
+                slot_state.reset(task_description=task_description, episode_seed=slot_state.episode_seed)
 
             if slot_state.needs_query():
                 slots_to_query.append(idx)
                 query_examples.append(self._build_infer_example(prepared))
 
         if query_examples:
-            response = self.client.predict_action({"examples": query_examples})
+            request: dict[str, Any] = {"examples": query_examples}
+            if self.deterministic_flow_sampling:
+                if len(slots_to_query) != 1:
+                    raise ValueError("deterministic flow sampling currently requires one queried slot")
+                slot_state = self._get_slot_state(int(slot_ids[slots_to_query[0]]))
+                if slot_state.episode_seed is None:
+                    raise ValueError("deterministic flow sampling requires an episode seed")
+                # The query index makes the noise reproducible per episode without
+                # coupling it to the lengths or outcomes of earlier episodes.
+                request["flow_sample_seed"] = int(slot_state.episode_seed) * 1_000_000 + slot_state.query_count
+            response = self.client.predict_action(request)
             try:
                 normalized_actions = response["data"]["normalized_actions"]
             except KeyError as exc:
@@ -366,6 +386,7 @@ class ModelClient:
                     raise RuntimeError("Inference returned empty action chunk.")
                 slot_state.raw_actions = raw_actions
                 slot_state.action_cursor = 0
+                slot_state.query_count += 1
 
         for idx, slot_id in enumerate(slot_ids):
             output_actions[idx] = self._pop_slot_action(int(slot_id))

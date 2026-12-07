@@ -63,6 +63,16 @@ class AcrossWAM2Framework(baseframework):
         examples: Sequence[AcrossWAM2InferExample],
         **kwargs: Any,
     ) -> dict[str, Any]:
+        request_seed = kwargs.pop("flow_sample_seed", None)
+        if request_seed is not None:
+            if self.policy_cfg.action.kind != "flow":
+                raise ValueError("flow_sample_seed requires a flow action head")
+            if kwargs.get("generator") is not None:
+                raise ValueError("flow_sample_seed and generator cannot both be set")
+            if type(request_seed) is not int or request_seed < 0 or request_seed >= 2**63:
+                raise ValueError("flow_sample_seed must be an integer in [0, 2**63)")
+            device = next(self.policy_backend.parameters()).device
+            kwargs["generator"] = torch.Generator(device=device).manual_seed(request_seed)
         if (
             self.policy_cfg.action.kind == "flow"
             and self._flow_sampling_seed is not None

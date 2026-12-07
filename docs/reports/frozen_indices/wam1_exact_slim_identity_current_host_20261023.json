@@ -1,0 +1,46 @@
+{
+  "schema_version": "acrosswam2-wam1-exact-slim-identity/1.0",
+  "timestamp": "2026-10-23T22:24:45+08:00",
+  "status": "PASS_EXACT_WAM1_SLIM_IDENTITY_AND_CURRENT_HOST_LOADER_SMOKE",
+  "checkpoint": {
+    "path": "/data/models/AcrossWAM2.0/pytorch_model.pt",
+    "bytes": 4184989936,
+    "sha256": "02978af5846a4205939b9e37655b42968e90e58c13ae4d98e3bcac5549073578",
+    "state_dict_keys": 1078,
+    "policy_backend_elements": 1472646976
+  },
+  "historical_wam1_slim_contract": {
+    "expected_bytes": 4184989936,
+    "expected_sha256": "02978af5846a4205939b9e37655b42968e90e58c13ae4d98e3bcac5549073578",
+    "expected_unique_parameters": 1472646976,
+    "identity_match": true
+  },
+  "current_host_loader_smoke": {
+    "status": "PASS",
+    "loader": "AcrossWAM2.0 deployment.model_server.server_policy.load_policy_from_checkpoint",
+    "policy_class": "LaWAMFramework",
+    "unique_parameters": 1472646976,
+    "trainable_parameters": 1386986560,
+    "required_components": [
+      "policy_backend.vlm",
+      "policy_backend.lam.decoder",
+      "policy_backend.flow",
+      "policy_backend.vlm_to_lam",
+      "policy_backend.act_query",
+      "policy_backend.flow_action_query"
+    ],
+    "raw_report": "/tmp/wam1_slim_loader_check_20261023/smoke.json",
+    "config_scope": "isolated diagnostic config and normalization statistics; not claimed as the original WAM1 source-run config"
+  },
+  "evaluation_scope": {
+    "closed_loop_libero10": "PENDING",
+    "original_wam1_loader": "NOT_PRESENT_ON_CURRENT_HOST",
+    "historical_wam2_e1_episode_reference": "NOT_PRESENT_ON_CURRENT_HOST",
+    "claim_boundary": "Exact checkpoint identity and local loader materialization are verified; no LIBERO success rate or runtime comparison is inferred."
+  },
+  "supersedes": [
+    "frozen_indices/wam1_user_checkpoint_candidate_audit_20261022_1954.json",
+    "frozen_indices/wam1_user_checkpoint_slim_derivation_20261022_2000.json"
+  ],
+  "supersession_note": "Those earlier records audited a different 5,830,028,553-byte file at the same path before the exact historical slim file was restored."
+}

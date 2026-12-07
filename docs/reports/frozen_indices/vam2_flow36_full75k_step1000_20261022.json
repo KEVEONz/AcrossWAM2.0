@@ -1,0 +1,33 @@
+{
+  "schema": "vam2-flow36-full75k-validation-best/1",
+  "status": "BEST_VALIDATION_CHECKPOINT_VERIFIED",
+  "time": "2026-10-22T13:44:23.567585+08:00",
+  "run": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_full75k_20261022/after_formal_20261022+robotwin_vam2_multiview_flow36_full75k_s0",
+  "step": 1000,
+  "config_sha256": "a14d5f36d4956be04f57c34871c387f2f2cadaf17f05d3ab32161a8d929cfc55",
+  "queue_preflight_sha256": "ccd6622f17592d4806a5c72236a9459694b64021551304066e967cab46bc6c2a",
+  "run_config_sha256": "0ba66c1fe23646fe0586bdede14dd342229bcd81d76ed7378b1d6a48127f29d5",
+  "summary_jsonl_sha256_at_audit": "5b41b1936eeedb7efb421bb7129f0da2e82d907df9738836a7d4cea16c8547cb",
+  "best_pointer_sha256_at_audit": "00d9529534d6ef9dad9f7a6f46f2fb295d5b6234f882a4e0e74a3b69ad375ec7",
+  "val_action_mse": 0.09286514417164855,
+  "val_action_l1": 0.2172580811712477,
+  "rmse_model_space": 0.30473782858655496,
+  "prior_validation": {
+    "path": "/data/models/AcrossWAM2.0/docs/reports/frozen_indices/vam2_flow36_full75k_step500_20261022.json",
+    "sha256": "0c76b763df2f96ebf50dacd1983995f6d73c0e673e22676d0627f2dd203a1467",
+    "step": 500,
+    "val_action_mse": 0.10145322336918777,
+    "relative_mse_change": -0.0846506292489815
+  },
+  "best_checkpoint_path": "/data/models/vam2-data-1/AcrossWAM2.0_migrated/vam2_flow36_full75k_20261022/after_formal_20261022+robotwin_vam2_multiview_flow36_full75k_s0/checkpoints/best_step_1000",
+  "checkpoint_files_sha256": {
+    "model.safetensors": "ac0268d3efc34d3c91e847c0abbe777ec981e1b4a1166a6d8b478b2a3e5bb750",
+    "optimizer.bin": "841bad4b0e325e0eb24cf94d99340019cbd66744e9322206301af2bebbd66b96",
+    "custom_checkpoint_0.pkl": "6194b70cb1f6280840e57aa66299dd09270b1042dec065b2741e520322e3caa4",
+    "random_states_0.pkl": "ca6d12dd098d298788413ffb4c9807315ae209f9b94a144249538a745192a7e0",
+    "trainer_state.json": "81c31b3292a6f26888e4726d1ae7067f4ebe82d08cee2eaf3db5278b55d42ed3",
+    "checkpoint_complete.json": "608586dc36d6be00e15cb7aa930d9c26d5a9b2e723cbf5003eb7d67b04eb4758"
+  },
+  "queue_status_at_audit": "RUNNING_EARLY",
+  "interpretation": "Open-loop validation-best trend and full resume-state identity; not a RoboTwin closed-loop success rate or quality pass."
+}

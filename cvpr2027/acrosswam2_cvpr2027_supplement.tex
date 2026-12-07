@@ -1,0 +1,121 @@
+% AcrossWAM2 manuscript in the official CVPR 2027 author-kit review layout.
+% The source claims and values are inherited from the pinned ICLR-style draft.
+\documentclass[10pt,letterpaper]{article}
+\PassOptionsToPackage{table}{xcolor}
+\usepackage[review]{cvpr}
+\input{math_commands.tex}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{booktabs,graphicx,multirow,tabularx,makecell,xspace,url}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2027}
+\newcommand{\wam}{{\upshape\textsc{AcrossWAM2}}\xspace}
+\newcommand{\ctx}{\mathcal{C}}
+\newcommand{\feat}{\mathcal{F}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TO VERIFY: #1]}}}
+\title{AcrossWAM2: Supplementary Material}
+\author{Anonymous Authors}
+\begin{document}
+\maketitle
+\appendix
+\section{Experiment Registry and Evidence Boundary}
+\begin{table}[h]
+\centering
+\caption{Additional integration and evaluation gates. A fixture or static test is not a substitute for the corresponding real-model experiment.}
+\label{tab:integration}
+\small
+\begin{tabularx}{\linewidth}{lXc}
+\toprule
+Gate & Current evidence & Status \\
+\midrule
+Qwen3-VL C1 & Real 2B model forward, adapter conformance, serialization round-trip & PASS \\
+Qwen3-VL C2 & 2-step / 200-step / resume-to-201 and checkpoint round-trip & PASS (engineering) \\
+VAM2 C6 fixture & Schema, timestamp, leakage, mask, session/fallback tests & PASS (fixture only) \\
+VAM2 C6 real & Native import, real forward, two-sample golden and negative tests & PASS (bounded) \\
+VAM2 E3 teacher pilot & Matched 200-step action-quality gate versus OpenCLIP target & NOT MET \\
+VAM2 backbone replacement & LIBERO two 100k trajectories, eight complete 100-episode tests; RoboTwin L1 selected 3/20 and Flow36 paired 0/48; full50 pending & PARTIAL \\
+RoboTwin data & LeRobot-v3 indices, frames, camera shard integrity & PASS (data audit only) \\
+RoboTwin control factors & 75k Qwen Direct: 496/994/1000 successes out of 2500 each; exact accepted-seed pairing and source audit & PASS (one checkpoint) \\
+RoboTwin world route & Full same-key no-world comparator & PENDING \\
+Runtime efficiency & Same-A100 fixed request: warm-query p95 and PyTorch peak allocation; full loop open & PASS (bounded) \\
+WAM1 baseline & Same-key LIBERO-10 paired rerun & NOT RUN \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Per-task LIBERO-10 Results}
+\label{app:per_task}
+The entries below sum the 10 paired episodes from each of three training seeds, yielding 30 episodes per task and method. They are a descriptive task breakdown only; they do not make the 30 episodes independent training replicates. Exact task names and seed-wise counts are supplied in \path{docs/reports/frozen_indices/libero10_per_task_multiseed.csv} and the corresponding JSON file.
+
+\input{tables/libero10_per_task_multiseed_cvpr.tex}
+
+\section{Exact-Paired Episode Outcome Map}
+The visualization below contains every one of the 300 exact-paired E1--E2D task--episode keys across the three training seeds used in the main paper. The map provides task/seed-level context for the descriptive aggregate difference; episode cells are not independent training replicates.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/libero10_paired_outcomes_cvpr.pdf}
+    \caption{\textbf{Visualization of exact-paired LIBERO-10 outcomes.} Each cell is one task--episode key for no-world E1 and Direct E2D in the same training seed (10 tasks by 10 fixed episodes per seed). Green denotes both policies succeed, blue E2D only, orange E1 only, and gray both fail. All 300 paired keys are shown: 225 both succeed, 38 E2D only, 26 E1 only, and 11 both fail. Source JSONLs match the frozen evaluation hashes.}
+    \label{fig:paired_outcomes_supp}
+\end{figure}
+
+\clearpage
+\section{Extended RoboTwin Control Evaluation}
+\label{app:completed_results}
+These experiments are reported as extensions to the primary LIBERO comparison. They do not establish a world-route or backbone advantage.
+
+We completed all three Qwen Direct control arms on 50 \texttt{demo\_randomized} tasks with 50 episodes per task. Every arm uses the same validation-selected checkpoint from the seed-0 75k Flow36 run, default-raster rendering, and exactly paired accepted task--seed keys. Flow noise is seeded by episode and query index. The frozen controls compare 12-step execution, 12-step execution with uniform averaging of overlapping action predictions, and 24-step execution without ensembling. All 7,500 episodes passed final source, checkpoint, protocol, and accepted-seed audits.
+
+Both alternative inference settings yielded roughly 20 percentage points more success than the 12-step baseline (Table~\ref{tab:robotwin_full_controls}). The paired intervals exclude zero under task--seed resampling. Ensembling increased task-wise success counts on 46 tasks and decreased them on three; 24-step execution increased counts on 47 and decreased them on three. The settings were motivated by earlier small diagnostic screens, whose task-level reversals are retained in the supplement. This is a completed comparison conditional on one checkpoint, not a replication across training seeds. Since every arm has the same Direct world route, the gains isolate inference settings within this protocol rather than a world-model or backbone effect.
+
+\input{tables/robotwin_full_controls_cvpr.tex}
+
+A separate four-task diagnostic rejected simply replanning more frequently: four-step execution achieved 13/40 versus 26/40 for the concurrent 12-step control. On its three initial tasks, an unchanged 12-step setting varied from 7/30 historically to 22/30 on rerun. That repeatability gap motivates concurrent controls and is not a policy improvement. Earlier full-benchmark rates (25k no-world: 648/2,500; 75k Direct under another sampling protocol: 511/2,500) remain separate. The full paired no-world comparison has not passed postflight, so no world-route success gain is established.
+
+The earlier factorial shares one checkpoint and ten accepted seeds per task across four controls. Two tasks were held out from the initial ensemble screen; the final three-task set remains selected. Episode/query-index flow seeding does not make simulator execution deterministic. Its earlier evaluator differs from full raster-v6; records are not pooled.
+
+\input{tables/robotwin_control_factorial_cvpr.tex}
+
+\begin{table}[h]
+\centering
+\caption{Separate four-step replanning diagnostic, successes/10 episodes per task. The concurrent 12-step rerun is the relevant control. Historical outcomes expose repeatability variation, not a treatment effect. This experiment predates the deterministic-flow factorial reported above.}
+\label{tab:replan4_repeat}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Task & Historical 12-step & Concurrent 12-step & 4-step \\
+\midrule
+\texttt{grab\_roller} & 3 & 8 & 3 \\
+\texttt{beat\_block\_hammer} & 0 & 6 & 3 \\
+\texttt{place\_object\_stand} & 4 & 8 & 6 \\
+\texttt{press\_stapler} (held out) & --- & 4 & 1 \\
+\midrule
+Total & 7/30 & 26/40 & 13/40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Extended VAM2 Transfer and Integration}
+\paragraph{Longer adaptation did not close the LIBERO control gap.}
+We additionally completed two VAM2 adaptation trajectories to 100,000 steps (Table~\ref{tab:vam2_libero_budget}). Both froze the native DiT and UMT5, trained the adapter/resampler and L1 action modules, and inherited a Qwen-initialized action head. Evaluation used LIBERO-10, simulator seed 0, ten episodes per task, and execution chunk 8. Every listed checkpoint received a complete 100-episode evaluation; the table reports the trajectory rather than selecting a checkpoint by test success. The higher-rate route declined between 75k and 100k steps, while the lower-rate route remained at 10/100 at 100k. These single-seed trajectories establish limited transfer for the tested frozen-backbone recipe, not an intrinsic ranking of backbone families. Their optimization, trainable capacity, and inputs differ from the mature Qwen comparison.
+
+\input{tables/vam2_libero_long_budget_cvpr.tex}
+
+\paragraph{RoboTwin failure localization.}
+An independent frozen VAM2/L1-36 policy completed 75k updates, reached validation action MSE 0.00602, and achieved 3/20 on a selected task screen. A separate VAM2 Flow36 seed-1 policy completed 75k updates but achieved 0/48 across two disjoint exploratory screens, versus Qwen Direct's 16/48 on the same accepted task--seed keys. Expert-frame training and deployment actions agreed exactly on 24 frames with matched flow noise. In one matched \texttt{adjust\_bottle} scene, VAM2 closed its gripper 23.5\,cm and 81.8$^\circ$ from a successful expert grasp. Substituting expert grasp geometry through the same action interface produced contact and task success. This oracle replay localizes that scene's failure to the generated grasp trajectory; it is not a learned-policy success.
+
+These screens do not isolate backbone identity: VAM2 froze DiT/UMT5 and trained 41.1M stored student parameters; Qwen Direct tuned its backbone and trained 1.154B with world conditioning. The L1 screens also differ in evaluator revision and one of 20 accepted seeds. Full 50-task RoboTwin VAM2 performance remains unestablished.
+
+The VAM2 feature-teacher pilot failed its 200-step action-quality gate against OpenCLIP (validation MSE 0.111 versus 0.045). The conformance gates in Table~\ref{tab:integration} establish interface feasibility, without a cross-family policy or provider benefit.
+
+Both LIBERO routes use two views with aspect-preserving padding and cached text; effective batch size is four. They share earlier seed-0 training but resume different checkpoints. Their historical episode-file digests match with zero episode errors. Evaluations reuse the same 100 task--episode keys across checkpoints, rather than 800 independent initial states.
+
+\paragraph{Evidence bundle.}
+The source ZIP includes \path{audit_completed_results_20261030.py}, table sources, CSVs and \path{results_20261030/receipt.json}. The receipt indexes copied raw records, configurations, metadata and audits by SHA-256. The script recomputes all added counts and checks table cells. Full RoboTwin checkpoint/source hashes are freshly verified; historical VAM2 LIBERO checkpoint hashes are retained as metadata. The script requires the original experiment tree to rerun; copied records support inspection without it.
+
+Primary LIBERO provenance is indexed in \path{docs/manuscripts/reproducibility_index_20261028.json}. The recovered 12-file archive reproduces all 1,200 outcomes, exact pairing and bootstrap intervals. Historical feature JSONs remain unavailable; their rounded table is retained as a dated summary.
+
+\end{document}

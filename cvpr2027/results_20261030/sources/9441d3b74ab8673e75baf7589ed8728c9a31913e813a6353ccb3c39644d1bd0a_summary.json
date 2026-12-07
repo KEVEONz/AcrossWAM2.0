@@ -1,0 +1,1182 @@
+{
+  "task_name": "place_a2b_right",
+  "task_config": "demo_randomized",
+  "n_episodes": 50,
+  "num_slots": 1,
+  "successes": 14,
+  "success_rate": 0.28,
+  "elapsed_sec": 7669.940480470657,
+  "skip_get_obs_within_replan": true,
+  "model_queries": 1400,
+  "cached_action_hits": 15029,
+  "obs_fetch_count": 1400,
+  "obs_skip_count": 15029,
+  "obs_wait_sec": 257.8912873985246,
+  "infer_wait_sec": 286.62913542054594,
+  "phase_seconds": {
+    "seeking": 396.11690126825124,
+    "starting": 20.256460770964622,
+    "waiting_obs": 257.8580004507676,
+    "running": 6705.923209274188
+  },
+  "phase_seconds_scope": "current attempt only; legacy episodes and interrupted attempts may lack phase timing",
+  "paired_seed_manifest_sha256": "f30442beb2b9711c4ce17620fe0950d3f43f07ad8c0b9354b764c97a49092dd3",
+  "flow_sampling": "episode_seed_query_index_v1",
+  "recovery": {
+    "preserved_episodes": 0,
+    "interrupted_seed": null,
+    "legacy_perf_incomplete": false
+  },
+  "episodes": [
+    {
+      "slot_id": 0,
+      "episode_id": 0,
+      "seed": 100000,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.029629621654748917,
+          -0.12494204193353653
+        ],
+        "tgt_xy": [
+          -0.20449015498161316,
+          -0.013573967851698399
+        ],
+        "dx": 0.17486053332686424,
+        "dy": -0.11136807408183813,
+        "dist": 0.20731390218712586,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 1,
+      "seed": 100001,
+      "success": true,
+      "steps": 151,
+      "placement": {
+        "obj_xy": [
+          -0.0716027170419693,
+          -0.04394293203949928
+        ],
+        "tgt_xy": [
+          -0.21094612777233124,
+          -0.06475112587213516
+        ],
+        "dx": 0.13934341073036194,
+        "dy": 0.02080819383263588,
+        "dist": 0.1408884915262666,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 2,
+      "seed": 100002,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.03712806850671768,
+          -0.17959167063236237
+        ],
+        "tgt_xy": [
+          -0.19348058104515076,
+          -0.018129386007785797
+        ],
+        "dx": 0.15635251253843307,
+        "dy": -0.16146228462457657,
+        "dist": 0.22475804219931408,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 3,
+      "seed": 100004,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.19314531981945038,
+          -0.03920326381921768
+        ],
+        "tgt_xy": [
+          0.01556101068854332,
+          -0.15159659087657928
+        ],
+        "dx": 0.17758430913090706,
+        "dy": 0.1123933270573616,
+        "dist": 0.21016290542463628,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 4,
+      "seed": 100005,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.11545494198799133,
+          -0.12823355197906494
+        ],
+        "tgt_xy": [
+          -0.042428791522979736,
+          -0.022343697026371956
+        ],
+        "dx": 0.15788373351097107,
+        "dy": -0.10588985495269299,
+        "dist": 0.19010506223997742,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 5,
+      "seed": 100006,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.17158959805965424,
+          -0.19480851292610168
+        ],
+        "tgt_xy": [
+          -0.09803136438131332,
+          -0.035662274807691574
+        ],
+        "dx": 0.26962096244096756,
+        "dy": -0.1591462381184101,
+        "dist": 0.3130862317235227,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 6,
+      "seed": 100007,
+      "success": true,
+      "steps": 149,
+      "placement": {
+        "obj_xy": [
+          -0.08353069424629211,
+          -0.01409077923744917
+        ],
+        "tgt_xy": [
+          -0.19864247739315033,
+          -0.014435045421123505
+        ],
+        "dx": 0.11511178314685822,
+        "dy": 0.0003442661836743355,
+        "dist": 0.11511229794619918,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 7,
+      "seed": 100008,
+      "success": true,
+      "steps": 130,
+      "placement": {
+        "obj_xy": [
+          -0.07530027627944946,
+          -0.14372001588344574
+        ],
+        "tgt_xy": [
+          -0.19542373716831207,
+          -0.17436136305332184
+        ],
+        "dx": 0.12012346088886261,
+        "dy": 0.0306413471698761,
+        "dist": 0.12396990768853133,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 8,
+      "seed": 100011,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.20697304606437683,
+          -0.10053953528404236
+        ],
+        "tgt_xy": [
+          -0.04910524934530258,
+          -0.1992870271205902
+        ],
+        "dx": 0.2560782954096794,
+        "dy": 0.09874749183654785,
+        "dist": 0.2744579394441635,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 9,
+      "seed": 100012,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.2060590237379074,
+          -0.19776606559753418
+        ],
+        "tgt_xy": [
+          -0.08090946823358536,
+          -0.1850912719964981
+        ],
+        "dx": -0.12514955550432205,
+        "dy": -0.012674793601036072,
+        "dist": 0.1257897517119668,
+        "placed_in_band": true,
+        "side": "left",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 10,
+      "seed": 100014,
+      "success": true,
+      "steps": 160,
+      "placement": {
+        "obj_xy": [
+          -0.0997774600982666,
+          -0.02639356069266796
+        ],
+        "tgt_xy": [
+          -0.18309223651885986,
+          -0.028835609555244446
+        ],
+        "dx": 0.08331477642059326,
+        "dy": 0.0024420488625764847,
+        "dist": 0.08335055832242909,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 11,
+      "seed": 100015,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.04305219650268555,
+          -0.22331377863883972
+        ],
+        "tgt_xy": [
+          -0.20251527428627014,
+          -0.010508532635867596
+        ],
+        "dx": 0.1594630777835846,
+        "dy": -0.21280524600297213,
+        "dist": 0.2659220673479338,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 12,
+      "seed": 100016,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.04781187325716019,
+          -0.182718425989151
+        ],
+        "tgt_xy": [
+          0.0989488735795021,
+          -0.03188204765319824
+        ],
+        "dx": -0.1467607468366623,
+        "dy": -0.15083637833595276,
+        "dist": 0.2104526783900874,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 13,
+      "seed": 100017,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.1924809068441391,
+          -0.0009311845642514527
+        ],
+        "tgt_xy": [
+          -0.18602705001831055,
+          -0.12759968638420105
+        ],
+        "dx": -0.006453856825828552,
+        "dy": 0.1266685018199496,
+        "dist": 0.12683280971908992,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 14,
+      "seed": 100018,
+      "success": true,
+      "steps": 146,
+      "placement": {
+        "obj_xy": [
+          0.058685168623924255,
+          0.00020948669407516718
+        ],
+        "tgt_xy": [
+          -0.06551061570644379,
+          -0.0023280398454517126
+        ],
+        "dx": 0.12419578433036804,
+        "dy": 0.00253752653952688,
+        "dist": 0.1242217045703934,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 15,
+      "seed": 100021,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.1903672218322754,
+          -0.1827048510313034
+        ],
+        "tgt_xy": [
+          0.03737735003232956,
+          0.011833171360194683
+        ],
+        "dx": 0.15298987179994583,
+        "dy": -0.1945380223914981,
+        "dist": 0.24748927861497128,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 16,
+      "seed": 100022,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.07729978114366531,
+          -0.02321394346654415
+        ],
+        "tgt_xy": [
+          -0.22530335187911987,
+          -0.1923707127571106
+        ],
+        "dx": 0.14800357073545456,
+        "dy": 0.16915676929056644,
+        "dist": 0.22476447572351513,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 17,
+      "seed": 100024,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.02930597774684429,
+          -0.011613886803388596
+        ],
+        "tgt_xy": [
+          0.06306751817464828,
+          -0.17393937706947327
+        ],
+        "dx": -0.03376154042780399,
+        "dy": 0.16232549026608467,
+        "dist": 0.16579929554187797,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 18,
+      "seed": 100025,
+      "success": true,
+      "steps": 135,
+      "placement": {
+        "obj_xy": [
+          -0.07597287744283676,
+          -0.15413232147693634
+        ],
+        "tgt_xy": [
+          -0.18655315041542053,
+          -0.17003831267356873
+        ],
+        "dx": 0.11058027297258377,
+        "dy": 0.015905991196632385,
+        "dist": 0.11171838401372662,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 19,
+      "seed": 100026,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.05084864795207977,
+          0.004616219084709883
+        ],
+        "tgt_xy": [
+          -0.21044090390205383,
+          -0.12946684658527374
+        ],
+        "dx": 0.15959225594997406,
+        "dy": 0.13408306566998363,
+        "dist": 0.20844173444553557,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 20,
+      "seed": 100027,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.010446860454976559,
+          -0.034528739750385284
+        ],
+        "tgt_xy": [
+          0.014074267819523811,
+          -0.15133832395076752
+        ],
+        "dx": -0.0036274073645472527,
+        "dy": 0.11680958420038223,
+        "dist": 0.11686589342171033,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 21,
+      "seed": 100030,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.10933370888233185,
+          -0.020291727036237717
+        ],
+        "tgt_xy": [
+          0.041449591517448425,
+          -0.1938559114933014
+        ],
+        "dx": 0.06788411736488342,
+        "dy": 0.17356418445706367,
+        "dist": 0.1863673241656243,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 22,
+      "seed": 100031,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.19693900644779205,
+          -0.11706161499023438
+        ],
+        "tgt_xy": [
+          0.03739272803068161,
+          0.0033811144530773163
+        ],
+        "dx": 0.15954627841711044,
+        "dy": -0.12044272944331169,
+        "dist": 0.19990364186903875,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 23,
+      "seed": 100033,
+      "success": true,
+      "steps": 140,
+      "placement": {
+        "obj_xy": [
+          -0.0862225666642189,
+          0.004648535046726465
+        ],
+        "tgt_xy": [
+          -0.22843396663665771,
+          -0.009808478876948357
+        ],
+        "dx": 0.1422113999724388,
+        "dy": 0.014457013923674822,
+        "dist": 0.14294435117803816,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 24,
+      "seed": 100034,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.046243831515312195,
+          -0.1799505352973938
+        ],
+        "tgt_xy": [
+          -0.21696244180202484,
+          -0.07258458435535431
+        ],
+        "dx": 0.17071861028671265,
+        "dy": -0.10736595094203949,
+        "dist": 0.20167372491208393,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 25,
+      "seed": 100035,
+      "success": true,
+      "steps": 139,
+      "placement": {
+        "obj_xy": [
+          -0.09257010370492935,
+          -0.02634790912270546
+        ],
+        "tgt_xy": [
+          -0.2278824895620346,
+          -0.03825294226408005
+        ],
+        "dx": 0.13531238585710526,
+        "dy": 0.011905033141374588,
+        "dist": 0.13583508965079444,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 26,
+      "seed": 100039,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.1475708782672882,
+          -0.08767075836658478
+        ],
+        "tgt_xy": [
+          0.046422168612480164,
+          -0.1985040307044983
+        ],
+        "dx": 0.10114870965480804,
+        "dy": 0.11083327233791351,
+        "dist": 0.1500502439916802,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 27,
+      "seed": 100040,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.16112540662288666,
+          -0.03295117989182472
+        ],
+        "tgt_xy": [
+          -0.08033175766468048,
+          -0.1780157834291458
+        ],
+        "dx": 0.24145716428756714,
+        "dy": 0.1450646035373211,
+        "dist": 0.28168298029031386,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 28,
+      "seed": 100042,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.2171153873205185,
+          -0.14260797202587128
+        ],
+        "tgt_xy": [
+          0.018758900463581085,
+          0.01381828635931015
+        ],
+        "dx": 0.1983564868569374,
+        "dy": -0.15642625838518143,
+        "dist": 0.2526152611989504,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 29,
+      "seed": 100043,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.21661317348480225,
+          -0.07128149271011353
+        ],
+        "tgt_xy": [
+          0.04973751679062843,
+          -0.17970940470695496
+        ],
+        "dx": 0.1668756566941738,
+        "dy": 0.10842791199684143,
+        "dist": 0.19900778099638855,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 30,
+      "seed": 100044,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.19652754068374634,
+          -0.1879740208387375
+        ],
+        "tgt_xy": [
+          0.08308768272399902,
+          -0.006652559153735638
+        ],
+        "dx": 0.11343985795974731,
+        "dy": -0.18132146168500185,
+        "dist": 0.21388331828712878,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 31,
+      "seed": 100045,
+      "success": true,
+      "steps": 142,
+      "placement": {
+        "obj_xy": [
+          0.08014731109142303,
+          0.0021839512046426535
+        ],
+        "tgt_xy": [
+          -0.0755997896194458,
+          -0.011667133308947086
+        ],
+        "dx": 0.15574710071086884,
+        "dy": 0.01385108451358974,
+        "dist": 0.15636179815429382,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 32,
+      "seed": 100046,
+      "success": true,
+      "steps": 134,
+      "placement": {
+        "obj_xy": [
+          -0.07497970014810562,
+          -0.16221022605895996
+        ],
+        "tgt_xy": [
+          -0.20271965861320496,
+          -0.1991206407546997
+        ],
+        "dx": 0.12773995846509933,
+        "dy": 0.036910414695739746,
+        "dist": 0.13296569370208536,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 33,
+      "seed": 100047,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.08026433736085892,
+          -0.017624659463763237
+        ],
+        "tgt_xy": [
+          -0.045126792043447495,
+          -0.18681113421916962
+        ],
+        "dx": 0.1253911294043064,
+        "dy": 0.16918647475540638,
+        "dist": 0.21058727068236882,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 34,
+      "seed": 100048,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.22850938141345978,
+          -0.11071939766407013
+        ],
+        "tgt_xy": [
+          3.669971920317039e-05,
+          -0.03192474693059921
+        ],
+        "dx": 0.2284726816942566,
+        "dy": -0.07879465073347092,
+        "dist": 0.24167822257037302,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 35,
+      "seed": 100050,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.07314930856227875,
+          -0.006384613923728466
+        ],
+        "tgt_xy": [
+          -0.05945241451263428,
+          -0.23217326402664185
+        ],
+        "dx": 0.13260172307491302,
+        "dy": 0.22578865010291338,
+        "dist": 0.2618467709896988,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 36,
+      "seed": 100051,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.10186375677585602,
+          -0.017235394567251205
+        ],
+        "tgt_xy": [
+          -0.21535727381706238,
+          -0.1712823212146759
+        ],
+        "dx": 0.11349351704120636,
+        "dy": 0.1540469266474247,
+        "dist": 0.19134062302579566,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 37,
+      "seed": 100052,
+      "success": true,
+      "steps": 154,
+      "placement": {
+        "obj_xy": [
+          0.09221790730953217,
+          -0.026454340666532516
+        ],
+        "tgt_xy": [
+          -0.06660684198141098,
+          -0.0064986590296030045
+        ],
+        "dx": 0.15882474929094315,
+        "dy": -0.019955681636929512,
+        "dist": 0.1600735150389515,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 38,
+      "seed": 100054,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.21701249480247498,
+          -0.0009417321416549385
+        ],
+        "tgt_xy": [
+          0.048129744827747345,
+          -0.17165572941303253
+        ],
+        "dx": 0.16888274997472763,
+        "dy": 0.1707139972713776,
+        "dist": 0.24013465410764495,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 39,
+      "seed": 100055,
+      "success": true,
+      "steps": 137,
+      "placement": {
+        "obj_xy": [
+          -0.0920495092868805,
+          -0.14512285590171814
+        ],
+        "tgt_xy": [
+          -0.2084532380104065,
+          -0.17914505302906036
+        ],
+        "dx": 0.116403728723526,
+        "dy": 0.034022197127342224,
+        "dist": 0.12127381398353053,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 40,
+      "seed": 100056,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.04648001492023468,
+          -0.146938756108284
+        ],
+        "tgt_xy": [
+          -0.18801461160182953,
+          -0.004782357718795538
+        ],
+        "dx": 0.14153459668159485,
+        "dy": -0.14215639838948846,
+        "dist": 0.20060030822731223,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 41,
+      "seed": 100057,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.1730278730392456,
+          -0.1943197399377823
+        ],
+        "tgt_xy": [
+          -0.0654991865158081,
+          -0.04107142984867096
+        ],
+        "dx": 0.2385270595550537,
+        "dy": -0.15324831008911133,
+        "dist": 0.28351402555279087,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 42,
+      "seed": 100058,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.030043698847293854,
+          -0.16323770582675934
+        ],
+        "tgt_xy": [
+          -0.22061415016651154,
+          -0.02531803771853447
+        ],
+        "dx": 0.19057045131921768,
+        "dy": -0.13791966810822487,
+        "dist": 0.23524228311911363,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 43,
+      "seed": 100059,
+      "success": true,
+      "steps": 151,
+      "placement": {
+        "obj_xy": [
+          0.1071333959698677,
+          -0.009639596566557884
+        ],
+        "tgt_xy": [
+          -0.07243846356868744,
+          -0.018411314114928246
+        ],
+        "dx": 0.17957185953855515,
+        "dy": 0.008771717548370361,
+        "dist": 0.17978597210817915,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 44,
+      "seed": 100060,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.02276042103767395,
+          -0.0719635859131813
+        ],
+        "tgt_xy": [
+          0.0287848562002182,
+          -0.17604318261146545
+        ],
+        "dx": -0.0060244351625442505,
+        "dy": 0.10407959669828415,
+        "dist": 0.1042538069708017,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 45,
+      "seed": 100061,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.0021865798626095057,
+          -0.12738235294818878
+        ],
+        "tgt_xy": [
+          0.0646362230181694,
+          -0.014973264187574387
+        ],
+        "dx": -0.0624496431555599,
+        "dy": -0.1124090887606144,
+        "dist": 0.12859145059547486,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 46,
+      "seed": 100062,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          -0.05500064790248871,
+          -0.18092194199562073
+        ],
+        "tgt_xy": [
+          -0.21926701068878174,
+          -0.041039496660232544
+        ],
+        "dx": 0.16426636278629303,
+        "dy": -0.13988244533538818,
+        "dist": 0.21575573330979156,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 47,
+      "seed": 100063,
+      "success": true,
+      "steps": 161,
+      "placement": {
+        "obj_xy": [
+          0.14508011937141418,
+          -0.09058716148138046
+        ],
+        "tgt_xy": [
+          0.07466992735862732,
+          -0.04259321093559265
+        ],
+        "dx": 0.07041019201278687,
+        "dy": -0.04799395054578781,
+        "dist": 0.08521158623256019,
+        "placed_in_band": true,
+        "side": "right",
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 48,
+      "seed": 100064,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.08222758769989014,
+          -0.04491829127073288
+        ],
+        "tgt_xy": [
+          0.11130242794752121,
+          -0.053954679518938065
+        ],
+        "dx": -0.029074840247631073,
+        "dy": 0.009036388248205185,
+        "dist": 0.03044671818107115,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": true
+      }
+    },
+    {
+      "slot_id": 0,
+      "episode_id": 49,
+      "seed": 100065,
+      "success": false,
+      "steps": 400,
+      "placement": {
+        "obj_xy": [
+          0.05829605087637901,
+          -0.1740666925907135
+        ],
+        "tgt_xy": [
+          -0.08798527717590332,
+          -0.05230297893285751
+        ],
+        "dx": 0.14628132805228233,
+        "dy": -0.12176371365785599,
+        "dist": 0.19032768821296545,
+        "placed_in_band": false,
+        "side": null,
+        "grippers_open": false
+      }
+    }
+  ]
+}

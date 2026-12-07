@@ -50,6 +50,8 @@ def evaluation_contract(args: dict, num_slots: int) -> dict:
     pool = os.getenv("ROBOTWIN_INSTRUCTION_POOL_JSON") or None
     contract["instruction_pool_sha256"] = hashlib.sha256(Path(pool).read_bytes()).hexdigest() if pool else None
     contract["world_gate_override"] = os.getenv("ACROSSWAM2_WORLD_GATE_OVERRIDE") or None
+    if os.getenv("ROBOTWIN_DETERMINISTIC_FLOW_SAMPLING", "0") == "1":
+        contract["flow_sampling"] = "episode_seed_query_index_v1"
     return contract
 
 
